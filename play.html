@@ -908,34 +908,38 @@ a.card:hover{transform:translateY(-2px);border-color:var(--accent-line)}
   }
 
   /* ===================== pipe cards (공용) ===================== */
-  function pipeCards(host) {
-    host.innerHTML =
-      '<a class="card primary" href="' + L.hub + '">' +
-        '<span class="ico" aria-hidden="true">🧭</span>' +
-        '<span class="body"><span class="kicker">통합 허브</span>' +
-          '<span class="title">상담 · 전자책 · 템플릿 · 꿀템 전체 메뉴</span>' +
-          '<span class="desc">내 유형에 맞는 다음 단계를 한 페이지에서 고르세요.</span>' +
-          '<span class="meta"><span class="badge live">전체 보기</span><span class="go">허브 열기 →</span></span>' +
-        '</span></a>' +
-      '<a class="card blue" href="' + L.home + '">' +
-        '<span class="ico" aria-hidden="true">🧮</span>' +
-        '<span class="body"><span class="kicker">무료 계산기 3종</span>' +
-          '<span class="title">인테리어 견적 · 실수령액 · 셀러 마진</span>' +
-          '<span class="desc">부업 수익을 숫자로 확인하고 시작하세요. 회원가입 없음.</span>' +
-          '<span class="meta"><span class="badge">바로 계산</span><span class="go">계산기 열기 →</span></span>' +
-        '</span></a>' +
-      '<a class="card amber" href="' + L.upaper + '" target="_blank" rel="noopener">' +
-        '<span class="ico" aria-hidden="true">📘</span>' +
-        '<span class="body"><span class="kicker">유페이퍼 전자책</span>' +
-          '<span class="title">「인테리어 견적 손해 안 보는 법」</span>' +
-          '<span class="desc">한 번 써서 계속 파는 ' +
-          '자료형 부업의 실제 예시입니다.</span>' +
-          '<span class="meta"><span class="badge">53쪽</span><span class="go">작가 페이지 →</span></span>' +
+  var PIPE_SETS = {
+    test: [
+      { cls: 'primary', ico: '🧭', k: '통합 허브', t: '상담 · 전자책 · 템플릿 · 꿀템 전체 메뉴', d: '내 유형에 맞는 다음 단계를 한 페이지에서 고르세요.', h: L.hub, badge: '전체 보기', go: '허브 열기 →', live: 1 },
+      { cls: 'blue', ico: '🧮', k: '무료 계산기 3종', t: '인테리어 견적 · 실수령액 · 셀러 마진', d: '부업 수익을 숫자로 확인하고 시작하세요. 회원가입 없음.', h: L.home, badge: '바로 계산', go: '계산기 열기 →' },
+      { cls: 'amber', ico: '📘', k: '유페이퍼 전자책', t: '「인테리어 견적 손해 안 보는 법」', d: '한 번 써서 계속 파는 자료형 부업의 실제 예시입니다.', h: L.upaper, badge: '53쪽', go: '작가 페이지 →', ext: 1 }
+    ],
+    reaction: [
+      { cls: 'primary', ico: '🧭', k: '통합 허브', t: '손 빠른 사람에게 맞는 일, 한 페이지에', d: '상담 · 전자책 · 템플릿 · 꿀템까지 단계별로 연결돼 있어요.', h: L.hub, badge: '전체 보기', go: '허브 열기 →', live: 1 },
+      { cls: 'amber', ico: '🛠️', k: '크몽 · 인테리어 상담', t: '현장에서 바로 결과물을 내는 일', d: '수전·문짝·도배처럼 손이 필요한 소수리는 반응 빠른 사람이 유리합니다.', h: L.kmong, badge: '상담 진행 중', go: '크몽에서 보기 →', ext: 1 },
+      { cls: 'violet', ico: '🛒', k: '쿠팡 꿀템 · 쇼츠', t: '찍어서 올리면 바로 링크 수익', d: '손 빠른 사람이 쇼츠 한 편을 빨리 뽑는 데도 강해요.', h: L.coupang, badge: '파트너스', go: '쿠팡에서 보기 →', ext: 1, spon: 1 }
+    ],
+    luck: [
+      { cls: 'primary', ico: '🧭', k: '통합 허브', t: '오늘 운 좋은 김에 둘러보기', d: '상담 · 전자책 · 템플릿 · 꿀템 전체 메뉴.', h: L.hub, badge: '전체 보기', go: '허브 열기 →', live: 1 },
+      { cls: 'blue', ico: '🧮', k: '무료 계산기 3종', t: '인테리어 견적 · 실수령액 · 셀러 마진', d: '오늘 쓸 돈, 벌 돈을 숫자로 먼저 확인하세요.', h: L.home, badge: '바로 계산', go: '계산기 열기 →' },
+      { cls: 'amber', ico: '📘', k: '유페이퍼 전자책', t: '「인테리어 견적 손해 안 보는 법」', d: '53쪽 · 체크리스트 6종. 읽고 나면 견적 협상이 쉬워집니다.', h: L.upaper, badge: '작가 페이지', go: '전자책 보기 →', ext: 1 }
+    ]
+  };
+  function pipeCards(host, key) {
+    host.innerHTML = (PIPE_SETS[key] || []).map(function (c) {
+      var attr = c.ext ? ' target="_blank" rel="' + (c.spon ? 'sponsored ' : '') + 'noopener"' : '';
+      return '<a class="card ' + c.cls + '" href="' + c.h + '"' + attr + '>' +
+        '<span class="ico" aria-hidden="true">' + c.ico + '</span>' +
+        '<span class="body"><span class="kicker">' + c.k + '</span>' +
+          '<span class="title">' + c.t + '</span>' +
+          '<span class="desc">' + c.d + '</span>' +
+          '<span class="meta"><span class="badge' + (c.live ? ' live' : '') + '">' + c.badge + '</span><span class="go">' + c.go + '</span></span>' +
         '</span></a>';
+    }).join('');
   }
-  pipeCards($('#testPipeCards'));
-  pipeCards($('#rPipeCards'));
-  pipeCards($('#lPipeCards'));
+  pipeCards($('#testPipeCards'), 'test');
+  pipeCards($('#rPipeCards'), 'reaction');
+  pipeCards($('#lPipeCards'), 'luck');
 
   /* ===================== 01. 부업 유형 테스트 ===================== */
   var QUESTIONS = [
