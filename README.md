@@ -3,6 +3,9 @@
 인테리어 평당 견적 · 연봉/프리랜서 실수령액 · 스마트스토어·쿠팡 마진 계산기를 한 페이지에 담은
 **단일 HTML 정적 사이트**입니다. 외부 CDN·프레임워크·서버가 필요 없습니다.
 
+> **라이브 주소: https://yjw530530-collab.github.io/**
+> GitHub Pages(저장소 `yjw530530-collab.github.io`, 브랜치 `main` / root)로 배포되어 있습니다.
+
 ```
 webtool-site/
 ├── index.html   ← 사이트 전체 (CSS·JS 포함, 이 파일 하나로 동작)
