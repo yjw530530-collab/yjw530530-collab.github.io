@@ -1297,7 +1297,10 @@ input,select{font:inherit;color:inherit}
     var withVat = $('#i-vat').checked;
 
     var lines = PROCS.filter(function (p) { return $('#i-p-' + p.id) && $('#i-p-' + p.id).checked; }).map(function (p) {
-      var qty = p.count ? clamp(int($('#i-c-' + p.id) ? $('#i-c-' + p.id).value : 1) || 1, 1, 10) : pyeong;
+      var qty;
+      if (p.unit === '평') qty = pyeong;
+      else if (p.count) qty = clamp(int($('#i-c-' + p.id) ? $('#i-c-' + p.id).value : 1) || 1, 1, 10);
+      else qty = 1;
       var k = grade.f * region.f;
       return {
         id: p.id, name: p.name, unit: p.unit, qty: qty,
