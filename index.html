@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>인테리어 평당 견적 계산기 · 연봉 실수령액 · 셀러 마진율 계산기 | 올인원 계산기</title>
+<meta name="description" content="2026년 기준 인테리어·리모델링 평당 견적, 연봉과 프리랜서 3.3% 실수령액, 스마트스토어·쿠팡 마진율과 손익분기 ROAS를 무료로 계산하세요. 회원가입 없이 모바일·PC에서 바로 계산됩니다.">
+<meta name="keywords" content="인테리어 견적 계산기, 평당 공사비, 리모델링 비용, 연봉 실수령액, 3.3% 계산기, 프리랜서 세금, 스마트스토어 마진 계산기, 쿠팡 수수료, 손익분기 ROAS, 부가세 계산">
+<meta name="author" content="올인원 계산기">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a7c5a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f0e" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://yjw530530-collab.github.io/">
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="올인원 계산기">
+<meta property="og:title" content="인테리어 평당 견적 · 연봉 실수령액 · 셀러 마진 계산기 (무료)">
+<meta property="og:description" content="2026년 요율 기준. 인테리어 공정별 견적 범위와 체크리스트, 4대보험·소득세 반영 실수령액, 마진율·손익분기 ROAS까지 한 페이지에서 계산하세요.">
+<meta property="og:image" content="https://yjw530530-collab.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="인테리어 평당 견적 · 연봉 실수령액 · 셀러 마진 계산기">
+<meta name="twitter:description" content="2026년 요율 기준 무료 계산기 3종. 회원가입 없이 바로.">
+<meta name="twitter:image" content="https://yjw530530-collab.github.io/og.png">
+<style>
+/* ===== Tokens ===== */
+:root{
+  color-scheme: light;
+  --bg:#f2f5f3;
+  --bg-grad-1:rgba(10,124,90,.10);
+  --bg-grad-2:rgba(180,99,10,.07);
+  --surface:#ffffff;
+  --surface-2:#f6f8f7;
+  --surface-3:#eef2f0;
+  --text:#0f1512;
+  --text-2:#2a3631;
+  --muted:#5f6c66;
+  --line:rgba(15,21,18,.10);
+  --line-strong:rgba(15,21,18,.18);
+  --accent:#0a7c5a;
+  --accent-2:#0da471;
+  --accent-ink:#ffffff;
+  --accent-soft:rgba(10,124,90,.09);
+  --accent-line:rgba(10,124,90,.26);
+  --amber:#a85c07;
+  --amber-soft:rgba(168,92,7,.10);
+  --amber-line:rgba(168,92,7,.24);
+  --danger:#b3261e;
+  --danger-soft:rgba(179,38,30,.09);
+  --shadow-sm:0 1px 2px rgba(12,20,16,.05);
+  --shadow:0 2px 4px rgba(12,20,16,.04),0 14px 34px -18px rgba(12,20,16,.28);
+  --shadow-lg:0 24px 60px -28px rgba(12,20,16,.34);
+  --r-sm:10px; --r:14px; --r-lg:20px; --r-xl:26px;
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+  --num: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0b0e0d;
+  --bg-grad-1:rgba(52,211,153,.10);
+  --bg-grad-2:rgba(245,176,65,.06);
+  --surface:#141a17;
+  --surface-2:#1a211d;
+  --surface-3:#212a25;
+  --text:#edf3ef;
+  --text-2:#d3ddd7;
+  --muted:#96a49d;
+  --line:rgba(255,255,255,.10);
+  --line-strong:rgba(255,255,255,.20);
+  --accent:#3ed69b;
+  --accent-2:#5ee6b0;
+  --accent-ink:#06231a;
+  --accent-soft:rgba(62,214,155,.13);
+  --accent-line:rgba(62,214,155,.34);
+  --amber:#f0b25b;
+  --amber-soft:rgba(240,178,91,.13);
+  --amber-line:rgba(240,178,91,.30);
+  --danger:#ff8b80;
+  --danger-soft:rgba(255,139,128,.12);
+  --shadow-sm:none;
+  --shadow:0 1px 0 rgba(255,255,255,.03);
+  --shadow-lg:0 1px 0 rgba(255,255,255,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0b0e0d;
+    --bg-grad-1:rgba(52,211,153,.10);
+    --bg-grad-2:rgba(245,176,65,.06);
+    --surface:#141a17;
+    --surface-2:#1a211d;
+    --surface-3:#212a25;
+    --text:#edf3ef;
+    --text-2:#d3ddd7;
+    --muted:#96a49d;
+    --line:rgba(255,255,255,.10);
+    --line-strong:rgba(255,255,255,.20);
+    --accent:#3ed69b;
+    --accent-2:#5ee6b0;
+    --accent-ink:#06231a;
+    --accent-soft:rgba(62,214,155,.13);
+    --accent-line:rgba(62,214,155,.34);
+    --amber:#f0b25b;
+    --amber-soft:rgba(240,178,91,.13);
+    --amber-line:rgba(240,178,91,.30);
+    --danger:#ff8b80;
+    --danger-soft:rgba(255,139,128,.12);
+    --shadow-sm:none;
+    --shadow:0 1px 0 rgba(255,255,255,.03);
+    --shadow-lg:0 1px 0 rgba(255,255,255,.04);
+  }
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 520px at 8% -8%, var(--bg-grad-1), transparent 62%),
+    radial-gradient(900px 480px at 100% 4%, var(--bg-grad-2), transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:var(--font);
+  font-size:15px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4{margin:0;line-height:1.3;letter-spacing:-.02em;font-weight:800}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select{font:inherit;color:inherit}
+::selection{background:var(--accent-soft)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 16px}
+@media (min-width:768px){ .wrap{padding:0 26px} }
+
+/* ===== Header ===== */
+.site-head{
+  position:sticky;top:0;z-index:50;
+  background:var(--bg);
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{
+  display:grid;place-items:center;width:32px;height:32px;border-radius:9px;flex:none;
+  background:linear-gradient(145deg,var(--accent-2),var(--accent));color:var(--accent-ink);
+  box-shadow:0 4px 12px -4px var(--accent-line);
+}
+.brand-mark svg{width:18px;height:18px;display:block}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-name{font-weight:800;font-size:15.5px;letter-spacing:-.02em;white-space:nowrap}
+.brand-sub{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.head-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:34px;padding:0 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);font-size:12.5px;font-weight:700;color:var(--text-2);
+  box-shadow:var(--shadow-sm);transition:border-color .16s, transform .16s, background .16s;
+}
+.icon-btn:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+.icon-btn svg{width:15px;height:15px}
+.icon-btn .lbl{display:none}
+@media (min-width:560px){ .icon-btn .lbl{display:inline} }
+
+/* ===== Hero ===== */
+.hero{padding:30px 0 8px}
+@media (min-width:768px){ .hero{padding:44px 0 10px} }
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:5px 11px;border-radius:999px;border:1px solid var(--accent-line);
+  background:var(--accent-soft);color:var(--accent);
+  font-size:11.5px;font-weight:800;letter-spacing:.02em;margin-bottom:14px;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px var(--accent-soft)}
+.hero h1{font-size:clamp(25px,4.6vw,38px);letter-spacing:-.035em;line-height:1.22}
+.hero h1 .hl{color:var(--accent)}
+.hero p.lead{margin-top:12px;color:var(--muted);font-size:14.5px;max-width:58ch}
+.hero p.lead b{color:var(--text-2);font-weight:700}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.fact{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:10px;
+  background:var(--surface);border:1px solid var(--line);font-size:12.5px;font-weight:650;color:var(--text-2);
+  box-shadow:var(--shadow-sm);
+}
+.fact svg{width:14px;height:14px;color:var(--accent);flex:none}
+
+/* ===== Tabs ===== */
+.tabs-bar{
+  position:sticky;top:58px;z-index:40;
+  padding:12px 0 10px;
+  background:var(--bg);
+  background:linear-gradient(to bottom,color-mix(in srgb, var(--bg) 92%, transparent) 55%,color-mix(in srgb, var(--bg) 0%, transparent));
+}
+.tabs{
+  display:flex;gap:6px;padding:5px;border-radius:16px;
+  background:var(--surface-3);border:1px solid var(--line);
+  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:1 1 0;min-width:max-content;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 12px;border:0;border-radius:12px;background:transparent;
+  font-size:13.5px;font-weight:750;color:var(--muted);white-space:nowrap;
+  transition:background .18s,color .18s,box-shadow .18s;
+}
+.tab .ico{font-size:15px;line-height:1}
+.tab:hover{color:var(--text-2)}
+.tab[aria-selected="true"]{
+  background:var(--surface);color:var(--text);
+  box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 16px -10px rgba(0,0,0,.3);
+}
+.tab[aria-selected="true"] .ico{filter:none}
+
+/* ===== Layout ===== */
+.panel{padding:6px 0 8px;animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){ .panel{animation:none} html{scroll-behavior:auto} }
+.tool-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin:6px 0 16px}
+.tool-head h2{font-size:clamp(20px,3.2vw,25px);letter-spacing:-.03em}
+.tool-head .sub{color:var(--muted);font-size:13px;margin-top:5px}
+.tool-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+@media (min-width:980px){
+  .tool-grid{grid-template-columns:minmax(0,412px) minmax(0,1fr);gap:20px}
+  .col-inputs{position:sticky;top:132px}
+}
+
+/* ===== Cards ===== */
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--shadow);padding:18px;
+}
+@media (min-width:768px){ .card{padding:20px} }
+.card + .card{margin-top:14px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.card-head h3{font-size:14.5px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:7px}
+.card-head h3 .n{
+  display:grid;place-items:center;width:19px;height:19px;border-radius:6px;flex:none;
+  background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:800;font-family:var(--num);
+}
+.card-head .note{font-size:11.5px;color:var(--muted);font-weight:600}
+
+/* ===== Form ===== */
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+.field > label,.field-label{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  font-size:12.5px;font-weight:750;color:var(--text-2);margin-bottom:7px;
+}
+.field-label .hint{font-weight:600;color:var(--muted);font-size:11px}
+.input-wrap{position:relative;display:flex;align-items:center}
+.input-wrap input,.input-wrap select{
+  width:100%;height:46px;padding:0 14px;border-radius:var(--r-sm);
+  border:1px solid var(--line-strong);background:var(--surface-2);
+  font-size:15.5px;font-weight:700;font-variant-numeric:tabular-nums;
+  transition:border-color .15s, box-shadow .15s, background .15s;
+  appearance:none;
+}
+.input-wrap input:focus,.input-wrap select:focus{
+  outline:none;border-color:var(--accent);background:var(--surface);
+  box-shadow:0 0 0 3.5px var(--accent-soft);
+}
+.input-wrap input::placeholder{font-weight:500;color:var(--muted)}
+.input-wrap .unit{
+  position:absolute;right:13px;font-size:12.5px;font-weight:700;color:var(--muted);pointer-events:none;
+}
+.input-wrap.has-unit input{padding-right:42px}
+.input-wrap select{padding-right:38px;cursor:pointer}
+.input-wrap .caret{position:absolute;right:13px;width:14px;height:14px;color:var(--muted);pointer-events:none}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 12px;border-radius:9px;border:1px solid var(--line-strong);
+  background:var(--surface-2);font-size:12.5px;font-weight:700;color:var(--muted);
+  transition:all .15s;cursor:pointer;
+}
+.chip span:hover{border-color:var(--line-strong);color:var(--text-2)}
+.chip input:checked + span{
+  background:var(--accent-soft);border-color:var(--accent);color:var(--accent);
+  box-shadow:inset 0 0 0 1px var(--accent-line);
+}
+.chip input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:11px;background:var(--surface-3);border:1px solid var(--line)}
+.seg .chip{flex:1}
+.seg .chip span{width:100%;justify-content:center;border-color:transparent;background:transparent}
+.seg .chip input:checked + span{background:var(--surface);border-color:var(--line);color:var(--text);box-shadow:var(--shadow-sm)}
+
+/* process grid */
+.proc-grid{display:grid;grid-template-columns:1fr;gap:6px}
+@media (min-width:440px){ .proc-grid{grid-template-columns:1fr 1fr} }
+.proc{
+  display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:10px;
+  border:1px solid var(--line);background:var(--surface-2);cursor:pointer;
+  transition:border-color .15s,background .15s;
+}
+.proc:hover{border-color:var(--line-strong)}
+.proc input{appearance:none;width:17px;height:17px;flex:none;border-radius:5px;border:1.5px solid var(--line-strong);background:var(--surface);position:relative;cursor:pointer;transition:all .15s}
+.proc input:checked{background:var(--accent);border-color:var(--accent)}
+.proc input:checked::after{content:"";position:absolute;left:4.5px;top:1.5px;width:5px;height:9px;border:solid var(--accent-ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.proc:has(input:checked){border-color:var(--accent-line);background:var(--accent-soft)}
+.proc .pname{font-size:12.5px;font-weight:700;color:var(--text-2);line-height:1.25}
+.proc .pname small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.proc-count{display:flex;align-items:center;gap:5px;margin-left:auto;flex:none}
+.proc-count input{
+  width:42px;height:28px;padding:0 4px;text-align:center;border-radius:7px;
+  border:1px solid var(--line-strong);background:var(--surface);font-size:12px;font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+.proc-count label{font-size:10.5px;color:var(--muted);font-weight:700}
+
+.helper{display:flex;align-items:flex-start;gap:7px;margin-top:10px;padding:9px 11px;border-radius:9px;background:var(--surface-2);border:1px dashed var(--line-strong);font-size:11.5px;color:var(--muted);line-height:1.5}
+.helper svg{width:14px;height:14px;flex:none;margin-top:2px;color:var(--accent)}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.switch-row:first-of-type{border-top:0}
+.switch-row .st{font-size:12.5px;font-weight:700;color:var(--text-2)}
+.switch-row .sd{font-size:11px;color:var(--muted);margin-top:1px}
+.switch{position:relative;display:inline-flex;flex:none}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch span{width:42px;height:24px;border-radius:999px;background:var(--surface-3);border:1px solid var(--line-strong);position:relative;transition:background .16s,border-color .16s;display:block;cursor:pointer}
+.switch span::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .16s}
+.switch input:checked + span{background:var(--accent);border-color:var(--accent)}
+.switch input:checked + span::after{transform:translateX(18px);background:#fff}
+.switch input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ===== Results ===== */
+.result-hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(150deg,#0a7c5a 0%,#0a6a51 46%,#0c4f3f 100%);
+  border:0;padding:22px;
+}
+@media (min-width:768px){ .result-hero{padding:26px 26px 22px} }
+.result-hero::after{
+  content:"";position:absolute;inset:auto -60px -120px auto;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.18),transparent 66%);
+}
+.result-hero .rh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.result-hero .rh-label{font-size:12px;font-weight:750;color:rgba(255,255,255,.78);letter-spacing:.02em}
+.result-hero .rh-badge{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);
+  font-size:10.5px;font-weight:800;letter-spacing:.02em;
+}
+.result-hero .rh-main{position:relative;z-index:1;margin-top:8px;display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px 10px}
+.result-hero .rh-num{
+  font-size:clamp(30px,7.4vw,46px);font-weight:850;letter-spacing:-.045em;line-height:1.06;
+  font-variant-numeric:tabular-nums;
+}
+.result-hero .rh-unit{font-size:17px;font-weight:800;color:rgba(255,255,255,.86);padding-bottom:5px}
+.result-hero .rh-sub{position:relative;z-index:1;margin-top:7px;font-size:12.5px;color:rgba(255,255,255,.8);font-weight:600}
+.result-hero .rh-stats{
+  position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:18px;
+  background:rgba(255,255,255,.16);border-radius:12px;overflow:hidden;
+}
+.result-hero .rh-stat{background:rgba(255,255,255,.07);padding:11px 12px}
+.result-hero .rh-stat .k{font-size:10.5px;font-weight:750;color:rgba(255,255,255,.72)}
+.result-hero .rh-stat .v{font-size:15px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.result-hero.is-negative{background:linear-gradient(150deg,#b3261e 0%,#8f1d17 60%,#6d1611 100%)}
+
+/* kpi grid */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.kpi{background:var(--surface);padding:12px 14px}
+.kpi .k{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.01em}
+.kpi .v{font-size:17px;font-weight:820;letter-spacing:-.03em;margin-top:3px;font-variant-numeric:tabular-nums;color:var(--text)}
+.kpi .v small{font-size:11.5px;font-weight:700;color:var(--muted);margin-left:2px}
+.kpi .v.pos{color:var(--accent)}
+.kpi .v.neg{color:var(--danger)}
+@media (min-width:560px){ .kpis{grid-template-columns:repeat(4,1fr)} }
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl caption{caption-side:top;text-align:left;font-size:11.5px;color:var(--muted);font-weight:600;padding-bottom:8px}
+.tbl th{font-size:11px;font-weight:750;color:var(--muted);text-align:right;padding:7px 6px;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+.tbl th:first-child{text-align:left}
+.tbl td{font-size:12.5px;padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl td:first-child{text-align:left;white-space:normal;font-weight:700;color:var(--text-2)}
+.tbl td .u{font-size:10.5px;color:var(--muted);font-weight:600;margin-left:2px}
+.tbl tr.total td{border-bottom:0;border-top:1.5px solid var(--line-strong);font-weight:850;color:var(--text);font-size:13.5px;padding-top:10px}
+.tbl tr.total td:first-child{color:var(--text)}
+.tbl tr.muted td{color:var(--muted);font-size:11.5px}
+.tbl .neg{color:var(--danger)}
+.tbl-wrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
+.tbl-wrap::-webkit-scrollbar{height:6px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:3px}
+
+/* bar chart */
+.bars{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.bar-row{display:grid;grid-template-columns:96px minmax(0,1fr) 70px;align-items:center;gap:9px}
+.bar-row .bl{font-size:11.5px;font-weight:700;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{height:8px;border-radius:999px;background:var(--surface-3);overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent-2),var(--accent));min-width:2px}
+.bar-row .bv{font-size:11.5px;font-weight:750;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+
+/* checklist */
+.check-list{display:grid;grid-template-columns:1fr;gap:7px}
+@media (min-width:700px){ .check-list{grid-template-columns:1fr 1fr;gap:7px 16px} }
+.check-item{display:flex;gap:8px;font-size:12.5px;color:var(--text-2);line-height:1.5}
+.check-item svg{width:15px;height:15px;flex:none;margin-top:2.5px;color:var(--accent)}
+.check-item b{font-weight:800}
+.check-group-title{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.04em;margin:12px 0 7px;text-transform:uppercase}
+.check-group-title:first-child{margin-top:0}
+
+/* CTA */
+.cta-wrap{margin:22px 0 4px}
+.cta-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:720px){ .cta-grid{grid-template-columns:1fr 1fr} }
+.cta{
+  position:relative;display:flex;gap:13px;padding:16px;border-radius:var(--r-lg);
+  border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm);
+  transition:transform .18s, box-shadow .18s, border-color .18s;overflow:hidden;
+}
+.cta:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--line-strong)}
+.cta .cta-ico{
+  display:grid;place-items:center;width:42px;height:42px;border-radius:12px;flex:none;font-size:19px;
+  background:var(--accent-soft);border:1px solid var(--accent-line);
+}
+.cta.amber .cta-ico{background:var(--amber-soft);border-color:var(--amber-line)}
+.cta .cta-body{min-width:0;flex:1}
+.cta .cta-kicker{font-size:10.5px;font-weight:800;letter-spacing:.05em;color:var(--accent);text-transform:uppercase}
+.cta.amber .cta-kicker{color:var(--amber)}
+.cta .cta-title{font-size:14px;font-weight:820;color:var(--text);margin-top:2px;letter-spacing:-.02em}
+.cta .cta-desc{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.cta .cta-go{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--accent);margin-top:8px}
+.cta.amber .cta-go{color:var(--amber)}
+.cta .cta-go svg{width:13px;height:13px;transition:transform .18s}
+.cta:hover .cta-go svg{transform:translateX(3px)}
+
+/* ad slot */
+.ad-slot{margin:18px 0;min-height:0}
+.ad-slot[data-filled="true"]{padding:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.ad-label{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+
+/* FAQ */
+.faq{margin:34px 0 10px}
+.faq h2{font-size:clamp(19px,3vw,23px);margin-bottom:4px;letter-spacing:-.03em}
+.faq .faq-sub{font-size:13px;color:var(--muted);margin-bottom:16px}
+.faq-list{display:grid;gap:8px}
+.qa{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.qa summary{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 16px;font-size:13.5px;font-weight:750;cursor:pointer;list-style:none;color:var(--text);
+}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .plus{position:relative;width:16px;height:16px;flex:none;color:var(--muted)}
+.qa summary .plus::before,.qa summary .plus::after{content:"";position:absolute;background:currentColor;border-radius:2px;transition:transform .2s}
+.qa summary .plus::before{left:0;top:7px;width:16px;height:2px}
+.qa summary .plus::after{left:7px;top:0;width:2px;height:16px}
+.qa[open] summary .plus::after{transform:scaleY(0)}
+.qa[open] summary{color:var(--accent)}
+.qa .a{padding:0 16px 15px;font-size:12.8px;color:var(--muted);line-height:1.68}
+.qa .a b{color:var(--text-2);font-weight:750}
+.qa .a .tbl-wrap{margin-top:8px}
+
+/* footer */
+.site-foot{margin-top:34px;border-top:1px solid var(--line);padding:26px 0 calc(34px + env(safe-area-inset-bottom));color:var(--muted);font-size:12px}
+.site-foot .frow{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:flex-start}
+.site-foot a{color:var(--text-2);font-weight:700;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+.site-foot .fnote{margin-top:12px;line-height:1.65;max-width:78ch;font-size:11.5px}
+.site-foot .fmeta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:11px}
+.badge-soft{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-weight:700}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+  background:#0f1512;color:#fff;padding:11px 18px;border-radius:999px;font-size:12.5px;font-weight:700;
+  box-shadow:0 12px 30px -10px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+[data-theme="dark"] .toast{background:#e8f2ec;color:#0b0e0d}
+
+/* print */
+@media print{
+  .site-head,.tabs-bar,.cta-wrap,.ad-slot,.toast,.icon-btn{display:none!important}
+  body{background:#fff}
+  .card{box-shadow:none;border-color:#ccc}
+  .result-hero{background:#0a7c5a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tool-grid{display:block}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://yjw530530-collab.github.io/#website",
+      "url": "https://yjw530530-collab.github.io/",
+      "name": "올인원 계산기",
+      "alternateName": "인테리어 견적 · 연봉 실수령액 · 셀러 마진 계산기",
+      "description": "인테리어·리모델링 평당 견적, 연봉과 프리랜서 3.3% 실수령액, 스마트스토어·쿠팡 마진율과 손익분기 ROAS를 계산하는 무료 도구 모음",
+      "inLanguage": "ko-KR"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "인테리어·연봉·셀러 마진 계산기 3종",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "browserRequirements": "JavaScript 필요",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "인테리어·리모델링 공정별 평당 견적 범위와 체크리스트",
+        "연봉·프리랜서 3.3% 실수령액 (2026년 4대보험·소득세 반영)",
+        "스마트스토어·쿠팡 마진율, 부가세, 손익분기 ROAS"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "인테리어 평당 견적은 어느 정도인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 공개된 실제 견적 사례 기준으로 30령대 전체 리모델링은 평당 100만~200만원(자재·시공 포함, 부가세 별도)입니다. 도배와 장판만 바꾸면 평당 20만~40만원, 욕실 1개는 300만~600만원, 주방은 150만~600만원 정도입니다. 평수가 작을수록 면적과 무관한 공정의 비중이 커져 평당 단가가 올라갑니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "연봉 실수령액은 어떤 요율로 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 근로자 부담분 기준으로 국민연금 4.75%(기준소득월액 상한 659만원), 건강보험 3.595%, 장기요양 0.4724%, 고용보험 0.9%를 빼고, 연간 소득세를 근로소득공제·기본공제·보험료공제·근로소득세액공제·표준세액공제 순서로 계산해 12로 나뉜습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "프리랜서는 3.3%만 떼면 끝인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 3.3%는 소득세 3%와 지방소득세 0.3%를 미리 떼는 원천징수입니다. 다음 해 5월 종합소득세 신고에서 1년 수입을 합쳐 경비와 공제를 반영한 세금을 다시 계산하고, 이미 낸 3.3%와 차액을 환급받거나 더 납니다. 수입이 여러 곳이거나 연 소득이 커지면 추가 납부가 생길 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "스마트스토어 수수료율은 몇 %인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주문관리(네이버페이) 수수료가 신고 매출 등급에 따라 영세 1.947%, 중소1 2.563%, 중소2 2.728%, 중소3 3.003%, 일반 3.63%(VAT 포함)이고, 판매수수료가 기본 3%, 판매자 마케팅 링크 유입은 1%입니다. 일반 등급 기본 판매 기준 약 6.6%가 차감됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "쿠팡 판매수수료는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "쿠팡 마켓플레이스는 카테고리별 4~10.9%(VAT 별도)의 판매수수료가 붙습니다. 표기 요율에 부가세 10%를 더한 값이 실제 차감액이라 10.8% 카테고리는 정산 시 11.88%가 빠집니다. 배송비를 뺀 월 매출이 100만원을 넘으면 월 55,000원 서비스 이용료도 별도로 나갑니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "손익분기 ROAS가 무슨 뜻인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "광고비를 써서 겨우 본전이 되는 매출 나누기 광고비 비율입니다. 마진율이 25%라면 손익분기 ROAS는 400%이고, 1만원짜리 상품에 광고비 2,500원을 쓰면 본전입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "부가세는 마진에 어떻게 반영되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일반과세자는 판매 시 매출세액(판매가 ÷ 1.1 × 10%)이 생기고, 매입한 원가·택배비·수수료의 매입세액을 빼고 납부합니다. 이 계산기는 건당 기준으로 매출세액에서 매입세액을 뺀 금액을 마진에서 차감합니다. 면세·간이과세자는 부가세를 빼지 않습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+<a class="sr-only" href="#main">본문으로 바로가기</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="올인원 계산기 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 12h2M12 12h2M16 12h.01M8 16h2M12 16h2M16 16h.01"/></svg>
+      </span>
+      <span class="brand-txt">
+        <span class="brand-name">올인원 계산기</span>
+        <span class="brand-sub">인테리어 · 급여 · 셀러 마진</span>
+      </span>
+    </a>
+    <div class="head-actions">
+      <button class="icon-btn" id="shareBtn" type="button" aria-label="현재 계산기 링크 공유">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M12 16V4M8 8l4-4 4 4"/></svg>
+        <span class="lbl">공유</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="다크 모드 전환" aria-pressed="false">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span class="lbl">테마</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow"><span class="dot"></span>2026년 요율 기준 · 무료</span>
+    <h1>인테리어 견적부터 실수령액까지,<br><span class="hl">돈 계산 3종</span>을 한 페이지에서</h1>
+    <p class="lead">평수와 공정만 고르면 <b>공정별 견적 범위</b>와 자재 체크리스트가 나오고, 연봉·3.3% 실수령액과 스마트스토어 마진율·손익분기 ROAS까지 바로 계산됩니다. 회원가입도, 앱 설치도 필요 없어요.</p>
+    <div class="facts">
+      <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>입력값은 브라우저 안에서만 계산</span>
+      <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>모바일·PC 모두 최적화</span>
+      <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>계산 결과 바로 공유</span>
+    </div>
+  </section>
+
+  <div class="ad-slot" id="adTop" aria-hidden="true"><!-- AdSense Slot: top (responsive) --></div>
+
+  <div class="tabs-bar">
+    <div class="tabs" role="tablist" aria-label="계산기 선택">
+      <button class="tab" id="tab-interior" role="tab" aria-selected="true" aria-controls="panel-interior" data-panel="interior" type="button"><span class="ico" aria-hidden="true">🏠</span>인테리어 견적</button>
+      <button class="tab" id="tab-salary" role="tab" aria-selected="false" aria-controls="panel-salary" data-panel="salary" type="button"><span class="ico" aria-hidden="true">💰</span>연봉 실수령액</button>
+      <button class="tab" id="tab-margin" role="tab" aria-selected="false" aria-controls="panel-margin" data-panel="margin" type="button"><span class="ico" aria-hidden="true">🛒</span>셀러 마진</button>
+    </div>
+  </div>
+
+  <!-- ============ TOOL 1 : INTERIOR ============ -->
+  <section class="panel" id="panel-interior" role="tabpanel" aria-labelledby="tab-interior" tabindex="0">
+    <div class="tool-head">
+      <div>
+        <h2>인테리어·리모델링 평당 견적 계산기</h2>
+        <p class="sub">평수와 공정을 고르면 2026년 시세 기준 예상 견적 범위와 체크리스트가 나옵니다.</p>
+      </div>
+    </div>
+
+    <div class="tool-grid">
+      <div class="col-inputs">
+        <form class="card" id="interiorForm" autocomplete="off" onsubmit="return false">
+          <div class="card-head"><h3><span class="n">1</span>집 정보</h3><span class="note">실측 전 추정</span></div>
+
+          <div class="field">
+            <label for="i-pyeong">전용 면적 <span class="hint">(평)</span></label>
+            <div class="input-wrap has-unit">
+              <input id="i-pyeong" type="text" inputmode="numeric" value="24" aria-describedby="i-pyeong-help">
+              <span class="unit">평</span>
+            </div>
+            <div class="chips" style="margin-top:8px" id="i-pyeong-chips">
+              <label class="chip"><input type="radio" name="i-pyeong-q" value="9"><span>9평</span></label>
+              <label class="chip"><input type="radio" name="i-pyeong-q" value="17"><span>17평</span></label>
+              <label class="chip"><input type="radio" name="i-pyeong-q" value="24" checked><span>24평</span></label>
+              <label class="chip"><input type="radio" name="i-pyeong-q" value="34"><span>34평</span></label>
+              <label class="chip"><input type="radio" name="i-pyeong-q" value="45"><span>45평</span></label>
+            </div>
+            <p id="i-pyeong-help" class="helper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span>㎡로만 알고 있다면 ㎡ ÷ 3.3 = 평 이에요. 전용면적 84㎡는 약 25평입니다.</span></p>
+          </div>
+
+          <div class="field">
+            <span class="field-label">공사 유형 <span class="hint">프리셋으로 공정 자동 선택</span></span>
+            <div class="chips" id="i-preset">
+              <label class="chip"><input type="radio" name="i-preset" value="old" checked><span>구축 올수리</span></label>
+              <label class="chip"><input type="radio" name="i-preset" value="new"><span>신축·입주 전</span></label>
+              <label class="chip"><input type="radio" name="i-preset" value="partial"><span>부분 보수</span></label>
+              <label class="chip"><input type="radio" name="i-preset" value="bath"><span>욕실·주방만</span></label>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <span class="field-label">자재 등급</span>
+              <div class="seg" id="i-grade">
+                <label class="chip"><input type="radio" name="i-grade" value="basic"><span>기본</span></label>
+                <label class="chip"><input type="radio" name="i-grade" value="std" checked><span>중급</span></label>
+                <label class="chip"><input type="radio" name="i-grade" value="premium"><span>고급</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="i-region">지역</label>
+              <div class="input-wrap">
+                <select id="i-region">
+                  <option value="seoul">서울</option>
+                  <option value="metro" selected>경기·인천</option>
+                  <option value="local">지방</option>
+                </select>
+                <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-head" style="margin-top:6px"><h3><span class="n">2</span>공정 선택</h3><span class="note" id="i-procNote">9개 선택</span></div>
+          <div class="proc-grid" id="i-procs"><!-- JS --></div>
+
+          <div style="margin-top:14px">
+            <div class="switch-row">
+              <div><div class="st">부대비용 포함</div><div class="sd">보양·청소·폐기물·현장관리 8%</div></div>
+              <label class="switch"><input type="checkbox" id="i-burden" checked><span></span></label>
+            </div>
+            <div class="switch-row">
+              <div><div class="st">부가세 10% 포함해서 보기</div><div class="sd">기본은 부가세 별도(공급가액) 기준</div></div>
+              <label class="switch"><input type="checkbox" id="i-vat"><span></span></label>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="col-results">
+        <div class="result-hero card" id="i-hero">
+          <div class="rh-top"><span class="rh-label">예상 공사비 범위</span><span class="rh-badge">2026 시세</span></div>
+          <div class="rh-main"><span class="rh-num" id="i-range">-</span></div>
+          <div class="rh-sub" id="i-range-sub">-</div>
+          <div class="rh-stats">
+            <div class="rh-stat"><div class="k">기준 금액</div><div class="v" id="i-base">-</div></div>
+            <div class="rh-stat"><div class="k">평당 단가</div><div class="v" id="i-perpyeong">-</div></div>
+            <div class="rh-stat"><div class="k">선택 공정</div><div class="v" id="i-procCount">-</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>공정별 예상 금액</h3><span class="note">자재+시공 포함</span></div>
+          <div class="tbl-wrap">
+            <table class="tbl" id="i-table">
+              <caption id="i-table-cap">단가는 2026년 공개 견적 사례를 모은 참고값입니다.</caption>
+              <thead><tr><th>공정</th><th>수량</th><th>최소</th><th>기준</th><th>최대</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>비용 비중</h3><span class="note">기준 금액 기준</span></div>
+          <div class="bars" id="i-bars"></div>
+        </div>
+
+        <div class="card" id="i-material-card">
+          <div class="card-head"><h3>자재 수량 참고</h3><span class="note">여유분 포함</span></div>
+          <div class="kpis" id="i-materials" style="grid-template-columns:1fr 1fr 1fr"></div>
+          <p class="helper" style="margin-top:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span>벽지 1롤은 약 5평, 장판은 1.8m 폭 기준입니다. 정확한 발주표가 필요하면 아래 자재 수량 산출 서비스를 이용하세요.</span></p>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>견적서 받을 때 체크리스트</h3><span class="note" id="i-checkNote">-</span></div>
+          <div id="i-check"></div>
+        </div>
+
+        <div class="ad-slot" id="adInterior" aria-hidden="true"><!-- AdSense Slot: in-result / interior --></div>
+
+        <div class="cta-wrap">
+          <div class="cta-grid">
+            <a class="cta" data-link="kmong" href="#" target="_blank" rel="noopener">
+              <span class="cta-ico" aria-hidden="true">🧾</span>
+              <span class="cta-body">
+                <span class="cta-kicker">크몽 · 올인원리모델링</span>
+                <span class="cta-title">받은 견적서, 이 금액이 맞는지 검토받기</span>
+                <span class="cta-desc">견적서 1~3장을 항목별로 비교하고 빠진 항목·협상 포인트를 정리해 드립니다.</span>
+                <span class="cta-go">견적 검토 서비스 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </span>
+            </a>
+            <a class="cta amber" data-link="ebook" href="#" target="_blank" rel="noopener">
+              <span class="cta-ico" aria-hidden="true">📘</span>
+              <span class="cta-body">
+                <span class="cta-kicker">유페이퍼 전자책</span>
+                <span class="cta-title">인테리어 견적, 손해 안 보는 법</span>
+                <span class="cta-desc">공정별 단가 읽는 법과 업체와 협상하는 순서를 정리한 전자책입니다.</span>
+                <span class="cta-go">전자책 보러 가기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOOL 2 : SALARY ============ -->
+  <section class="panel" id="panel-salary" role="tabpanel" aria-labelledby="tab-salary" tabindex="0" hidden>
+    <div class="tool-head">
+      <div>
+        <h2>연봉 실수령액 · 프리랜서 3.3% 계산기</h2>
+        <p class="sub">2026년 4대보험 요율과 소득세를 반영한 세후 금액을 계산합니다.</p>
+      </div>
+    </div>
+
+    <div class="tool-grid">
+      <div class="col-inputs">
+        <form class="card" id="salaryForm" autocomplete="off" onsubmit="return false">
+          <div class="card-head"><h3><span class="n">1</span>계산 방식</h3></div>
+          <div class="seg" style="margin-bottom:16px" id="s-mode">
+            <label class="chip"><input type="radio" name="s-mode" value="employee" checked><span>직장인 연봉</span></label>
+            <label class="chip"><input type="radio" name="s-mode" value="freelance"><span>프리랜서 3.3%</span></label>
+          </div>
+
+          <div id="s-employee-fields">
+            <div class="field">
+              <label for="s-annual">연봉 <span class="hint">(세전, 만원)</span></label>
+              <div class="input-wrap has-unit">
+                <input id="s-annual" type="text" inputmode="numeric" value="4,000">
+                <span class="unit">만원</span>
+              </div>
+              <div class="chips" style="margin-top:8px" id="s-annual-chips">
+                <label class="chip"><input type="radio" name="s-annual-q" value="3000"><span>3,000</span></label>
+                <label class="chip"><input type="radio" name="s-annual-q" value="4000" checked><span>4,000</span></label>
+                <label class="chip"><input type="radio" name="s-annual-q" value="5000"><span>5,000</span></label>
+                <label class="chip"><input type="radio" name="s-annual-q" value="6000"><span>6,000</span></label>
+                <label class="chip"><input type="radio" name="s-annual-q" value="8000"><span>8,000</span></label>
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="s-nontax">월 비과세 <span class="hint">(만원)</span></label>
+                <div class="input-wrap has-unit">
+                  <input id="s-nontax" type="text" inputmode="numeric" value="0">
+                  <span class="unit">만원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="s-dep">부양가족 <span class="hint">(본인 포함)</span></label>
+                <div class="input-wrap">
+                  <select id="s-dep">
+                    <option value="1" selected>1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명</option><option value="6">6명</option>
+                  </select>
+                  <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="chips" style="margin:-4px 0 14px">
+              <label class="chip"><input type="radio" name="s-nontax-q" value="0" checked><span>비과세 없음</span></label>
+              <label class="chip"><input type="radio" name="s-nontax-q" value="20"><span>식대 20만</span></label>
+              <label class="chip"><input type="radio" name="s-nontax-q" value="40"><span>식대+차량 40만</span></label>
+            </div>
+            <div class="switch-row">
+              <div><div class="st">표준세액공제 13만원 반영</div><div class="sd">의료비·교육비 등 특별세액공제를 받지 않는 경우</div></div>
+              <label class="switch"><input type="checkbox" id="s-standard" checked><span></span></label>
+            </div>
+          </div>
+
+          <div id="s-freelance-fields" hidden>
+            <div class="field">
+              <label for="f-monthly">월 평균 수입 <span class="hint">(세전, 만원)</span></label>
+              <div class="input-wrap has-unit">
+                <input id="f-monthly" type="text" inputmode="numeric" value="300">
+                <span class="unit">만원</span>
+              </div>
+              <div class="chips" style="margin-top:8px" id="f-monthly-chips">
+                <label class="chip"><input type="radio" name="f-monthly-q" value="100"><span>100</span></label>
+                <label class="chip"><input type="radio" name="f-monthly-q" value="200"><span>200</span></label>
+                <label class="chip"><input type="radio" name="f-monthly-q" value="300" checked><span>300</span></label>
+                <label class="chip"><input type="radio" name="f-monthly-q" value="500"><span>500</span></label>
+                <label class="chip"><input type="radio" name="f-monthly-q" value="1000"><span>1,000</span></label>
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="f-expense">경비율 <span class="hint">(단순경비율)</span></label>
+                <div class="input-wrap has-unit">
+                  <input id="f-expense" type="text" inputmode="numeric" value="60">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="f-dep">부양가족 <span class="hint">(본인 포함)</span></label>
+                <div class="input-wrap">
+                  <select id="f-dep">
+                    <option value="1" selected>1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명</option>
+                  </select>
+                  <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="switch-row">
+              <div><div class="st">국민연금 지역가입자 납부 반영</div><div class="sd">소득월액의 9.5%를 본인이 전액 부담</div></div>
+              <label class="switch"><input type="checkbox" id="f-pension"><span></span></label>
+            </div>
+            <p class="helper" style="margin-top:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span>경비율은 업종마다 달라요(단순경비율 50~80%). 정확한 값은 국세청 신고 안내에서 확인하세요.</span></p>
+          </div>
+        </form>
+      </div>
+
+      <div class="col-results">
+        <div class="result-hero card" id="s-hero">
+          <div class="rh-top"><span class="rh-label" id="s-net-label">월 예상 실수령액</span><span class="rh-badge">2026 요율</span></div>
+          <div class="rh-main"><span class="rh-num" id="s-net">-</span><span class="rh-unit">원</span></div>
+          <div class="rh-sub" id="s-net-sub">-</div>
+          <div class="rh-stats">
+            <div class="rh-stat"><div class="k">연 실수령</div><div class="v" id="s-annual-net">-</div></div>
+            <div class="rh-stat"><div class="k">월 공제 합계</div><div class="v" id="s-deduct">-</div></div>
+            <div class="rh-stat"><div class="k">실효 부담률</div><div class="v" id="s-effrate">-</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3 id="s-breakdown-title">공제 내역</h3><span class="note">월 기준</span></div>
+          <div class="tbl-wrap">
+            <table class="tbl" id="s-table"><tbody></tbody></table>
+          </div>
+          <p class="helper" style="margin-top:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span id="s-note">국민연금 4.75% · 건강보험 3.595% · 장기요양 0.4724% · 고용보험 0.9% (2026년 근로자 부담분)</span></p>
+        </div>
+
+        <div class="card" id="s-freelance-card" hidden>
+          <div class="card-head"><h3>연간 종합소득세 예상</h3><span class="note">5월 신고 기준</span></div>
+          <div class="tbl-wrap">
+            <table class="tbl" id="f-table"><tbody></tbody></table>
+          </div>
+          <div class="kpis" style="margin-top:14px;grid-template-columns:1fr 1fr">
+            <div class="kpi"><div class="k">3.3% 원천징수 합계</div><div class="v" id="f-withheld">-</div></div>
+            <div class="kpi"><div class="k">예상 환급 / 추납</div><div class="v" id="f-diff">-</div></div>
+          </div>
+          <p class="helper" style="margin-top:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span>3.3%는 미리 떼는 원천징수일 뿐, 최종 세금이 아니에요. 5월 종합소득세 신고에서 경비·공제를 반영해 정산됩니다.</span></p>
+        </div>
+
+        <div class="ad-slot" id="adSalary" aria-hidden="true"><!-- AdSense Slot: in-result / salary --></div>
+
+        <div class="cta-wrap">
+          <div class="cta-grid">
+            <a class="cta" href="#interior" data-goto="interior">
+              <span class="cta-ico" aria-hidden="true">🏠</span>
+              <span class="cta-body">
+                <span class="cta-kicker">다른 계산기</span>
+                <span class="cta-title">인테리어 평당 견적 계산하기</span>
+                <span class="cta-desc">이사·수리 앞두고 있다면 공사비부터 확인해 보세요.</span>
+                <span class="cta-go">바로 계산 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </span>
+            </a>
+            <a class="cta amber" data-link="ebook" href="#" target="_blank" rel="noopener">
+              <span class="cta-ico" aria-hidden="true">📘</span>
+              <span class="cta-body">
+                <span class="cta-kicker">유페이퍼 전자책</span>
+                <span class="cta-title">인테리어 견적, 손해 안 보는 법</span>
+                <span class="cta-desc">공정별 단가와 협상 순서를 정리한 전자책.</span>
+                <span class="cta-go">전자책 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOOL 3 : MARGIN ============ -->
+  <section class="panel" id="panel-margin" role="tabpanel" aria-labelledby="tab-margin" tabindex="0" hidden>
+    <div class="tool-head">
+      <div>
+        <h2>스마트스토어·쿠팡 마진율 계산기</h2>
+        <p class="sub">수수료·배송비·부가세까지 반영한 건당 순마진과 손익분기 ROAS를 보여줍니다.</p>
+      </div>
+    </div>
+
+    <div class="tool-grid">
+      <div class="col-inputs">
+        <form class="card" id="marginForm" autocomplete="off" onsubmit="return false">
+          <div class="card-head"><h3><span class="n">1</span>가격과 원가</h3><span class="note">원 단위</span></div>
+          <div class="row-2">
+            <div class="field">
+              <label for="m-price">판매가 <span class="hint">(VAT 포함)</span></label>
+              <div class="input-wrap has-unit"><input id="m-price" type="text" inputmode="numeric" value="29,900"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="m-cost">매입 원가 <span class="hint">(VAT 포함)</span></label>
+              <div class="input-wrap has-unit"><input id="m-cost" type="text" inputmode="numeric" value="12,000"><span class="unit">원</span></div>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="m-ship">고객 배송비 <span class="hint">(무료면 0)</span></label>
+              <div class="input-wrap has-unit"><input id="m-ship" type="text" inputmode="numeric" value="0"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="m-shipcost">실제 택배·포장비</label>
+              <div class="input-wrap has-unit"><input id="m-shipcost" type="text" inputmode="numeric" value="2,500"><span class="unit">원</span></div>
+            </div>
+          </div>
+
+          <div class="card-head" style="margin-top:6px"><h3><span class="n">2</span>판매 채널</h3><span class="note" id="m-feeNote">자동</span></div>
+          <div class="field">
+            <label for="m-channel">채널</label>
+            <div class="input-wrap">
+              <select id="m-channel">
+                <option value="smart_yeongse">스마트스토어 · 영세 등급</option>
+                <option value="smart_general" selected>스마트스토어 · 일반 등급</option>
+                <option value="smart_marketing">스마트스토어 · 마케팅 링크 유입</option>
+                <option value="coupang">쿠팡 마켓플레이스</option>
+                <option value="own">자사몰 (PG 3.4%)</option>
+                <option value="custom">직접 입력</option>
+              </select>
+              <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </div>
+          <div class="field" id="m-cat-field" hidden>
+            <label for="m-cat">쿠팡 카테고리 <span class="hint">(판매수수료, VAT 별도)</span></label>
+            <div class="input-wrap">
+              <select id="m-cat">
+                <option value="7.8">생활용품·가전디지털 7.8%</option>
+                <option value="9.6">뷰티 9.6%</option>
+                <option value="10">출산·유아 10.0%</option>
+                <option value="10.5">패션·의류·신발 10.5%</option>
+                <option value="10.6">식품 10.6%</option>
+                <option value="10.8" selected>주방·가구·문구 10.8%</option>
+                <option value="10.9">면·라면 10.9%</option>
+                <option value="4.5">모니터 4.5%</option>
+              </select>
+              <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </div>
+          <div class="field">
+            <label for="m-fee">총 수수료율 <span class="hint">(정산 시 차감, VAT 포함)</span></label>
+            <div class="input-wrap has-unit"><input id="m-fee" type="text" inputmode="decimal" value="6.63" data-skip-format><span class="unit">%</span></div>
+          </div>
+          <div class="field">
+            <label for="m-ad">건당 광고비 <span class="hint">(선택)</span></label>
+            <div class="input-wrap has-unit"><input id="m-ad" type="text" inputmode="numeric" value="0"><span class="unit">원</span></div>
+          </div>
+
+          <div class="card-head" style="margin-top:6px"><h3><span class="n">3</span>세금과 목표</h3></div>
+          <div class="field">
+            <span class="field-label">과세 유형</span>
+            <div class="seg" id="m-tax">
+              <label class="chip"><input type="radio" name="m-tax" value="taxable" checked><span>일반과세자</span></label>
+              <label class="chip"><input type="radio" name="m-tax" value="exempt"><span>면세·간이</span></label>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="m-qty">월 판매 수량 <span class="hint">(선택)</span></label>
+              <div class="input-wrap has-unit"><input id="m-qty" type="text" inputmode="numeric" value="300"><span class="unit">건</span></div>
+            </div>
+            <div class="field">
+              <label for="m-target">목표 마진율</label>
+              <div class="input-wrap has-unit"><input id="m-target" type="text" inputmode="numeric" value="20"><span class="unit">%</span></div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="col-results">
+        <div class="result-hero card" id="m-hero">
+          <div class="rh-top"><span class="rh-label">건당 순마진</span><span class="rh-badge" id="m-rate-badge">-</span></div>
+          <div class="rh-main"><span class="rh-num" id="m-profit">-</span><span class="rh-unit">원</span></div>
+          <div class="rh-sub" id="m-profit-sub">-</div>
+          <div class="rh-stats">
+            <div class="rh-stat"><div class="k">정산금</div><div class="v" id="m-payout">-</div></div>
+            <div class="rh-stat"><div class="k">마진율</div><div class="v" id="m-rate">-</div></div>
+            <div class="rh-stat"><div class="k">손익분기 ROAS</div><div class="v" id="m-roas">-</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>건당 정산 내역</h3><span class="note">VAT 포함 기준</span></div>
+          <div class="tbl-wrap">
+            <table class="tbl" id="m-table"><tbody></tbody></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>월 예상</h3><span class="note" id="m-monthly-note">-</span></div>
+          <div class="kpis" id="m-monthly-kpis">
+            <div class="kpi"><div class="k">월 매출</div><div class="v" id="m-revenue">-</div></div>
+            <div class="kpi"><div class="k">월 순이익</div><div class="v" id="m-monthly">-</div></div>
+            <div class="kpi"><div class="k">월 광고비</div><div class="v" id="m-admonth">-</div></div>
+            <div class="kpi"><div class="k">연 순이익</div><div class="v" id="m-yearly">-</div></div>
+          </div>
+        </div>
+
+        <div class="card" id="m-suggest-card">
+          <div class="card-head"><h3>목표 마진을 위한 권장 판매가</h3><span class="note" id="m-suggest-note">-</span></div>
+          <div class="kpis" style="grid-template-columns:1fr 1fr">
+            <div class="kpi"><div class="k">권장 판매가</div><div class="v" id="m-suggest">-</div></div>
+            <div class="kpi"><div class="k">현재가와 차이</div><div class="v" id="m-suggest-gap">-</div></div>
+          </div>
+          <p class="helper" style="margin-top:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span>수수료·원가·배송비·부가세를 모두 반영한 계산이에요. 쿠폰·반품·무료배송 쿠폰 비용은 따로 잡아야 합니다.</span></p>
+        </div>
+
+        <div class="ad-slot" id="adMargin" aria-hidden="true"><!-- AdSense Slot: in-result / margin --></div>
+
+        <div class="cta-wrap">
+          <div class="cta-grid">
+            <a class="cta" data-link="coupang" href="#" target="_blank" rel="sponsored noopener">
+              <span class="cta-ico" aria-hidden="true">📦</span>
+              <span class="cta-body">
+                <span class="cta-kicker">쿠팡파트너스</span>
+                <span class="cta-title">지금 잘 팔리는 상품·키워드 확인</span>
+                <span class="cta-desc">판매량이 붙은 상품과 가격대를 먼저 보고 소싱을 정하세요.</span>
+                <span class="cta-go">추천 상품 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </span>
+            </a>
+            <a class="cta amber" data-link="mdmarket" href="#" target="_blank" rel="noopener">
+              <span class="cta-ico" aria-hidden="true">🤖</span>
+              <span class="cta-body">
+                <span class="cta-kicker">MDMarket 프롬프트 스토어</span>
+                <span class="cta-title">상세페이지·광고 문구 프롬프트</span>
+                <span class="cta-desc">셀러가 바로 쓰는 AI 프롬프트 묶음으로 상세페이지와 광고 소재를 만드세요.</span>
+                <span class="cta-go">프롬프트 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq" id="faq">
+    <h2>자주 묻는 질문</h2>
+    <p class="faq-sub">계산 기준과 결과를 어떻게 봐야 하는지 정리했어요.</p>
+    <div class="faq-list">
+      <details class="qa"><summary>인테리어 평당 견적은 어느 정도인가요?<span class="plus" aria-hidden="true"></span></summary><div class="a">2026년 공개된 실제 견적 사례를 모으면 <b>30평대 전체 리모델링은 평당 100만~200만원</b>(자재·시공 포함, 부가세 별도) 수준입니다. 도배와 장판만 바꾸면 평당 20만~40만원, 욕실 1개는 300만~600만원, 주방은 150만~600만원 정도로 봅니다. 평수가 작을수록 욕실·주방처럼 면적과 무관한 공정의 비중이 커져 평당 단가가 올라갑니다.</div></details>
+      <details class="qa"><summary>계산된 금액과 실제 견적이 많이 다른가요?<span class="plus" aria-hidden="true"></span></summary><div class="a">이 계산기는 <b>공정별 단가 × 수량</b>으로 범위를 보여주는 참고용 도구예요. 실제 금액은 철거 범위, 바닥 수평, 배관 상태, 자재 등급, 층수·양중 조건에 따라 달라집니다. 그래서 계산 결과는 <b>“이 범위를 크게 벗어나면 이유를 물어봐야 한다”</b>는 기준으로 쓰고, 계약 전에는 업체 2~3곳의 실측 견적을 비교하세요.</div></details>
+      <details class="qa"><summary>연봉 실수령액은 어떤 요율로 계산하나요?<span class="plus" aria-hidden="true"></span></summary><div class="a">2026년 근로자 부담분 기준입니다. <b>국민연금 4.75%</b>(기준소득월액 상한 659만원), <b>건강보험 3.595%</b>, <b>장기요양 0.4724%</b>(건강보험료의 13.14%), <b>고용보험 0.9%</b>를 빼고, 연간 소득세를 근로소득공제·기본공제·보험료공제·근로소득세액공제·표준세액공제 순서로 계산해 12로 나눕니다. 회사가 내는 몫은 계산에 포함되지 않아요.</div></details>
+      <details class="qa"><summary>프리랜서는 3.3%만 떼면 끝인가요?<span class="plus" aria-hidden="true"></span></summary><div class="a">아니요. 3.3%는 소득세 3%와 지방소득세 0.3%를 <b>미리 떼는 원천징수</b>일 뿐입니다. 다음 해 5월 종합소득세 신고에서 1년 수입을 합쳐 경비와 공제를 반영한 세금을 다시 계산하고, 이미 낸 3.3%와 차액을 환급받거나 더 냅니다. 수입이 여러 곳이거나 연 소득이 커지면 세율이 올라가 <b>추가 납부</b>가 생길 수 있어요.</div></details>
+      <details class="qa"><summary>스마트스토어 수수료율은 몇 %인가요?<span class="plus" aria-hidden="true"></span></summary><div class="a">두 층으로 빠집니다. <b>주문관리(네이버페이) 수수료</b>는 신고 매출 등급에 따라 영세 1.947%, 중소1 2.563%, 중소2 2.728%, 중소3 3.003%, 일반 3.63%(VAT 포함)이고, <b>판매수수료</b>는 기본 3%(VAT 포함), 내 블로그·SNS의 판매자 마케팅 링크로 들어온 주문은 1%입니다. 일반 등급 기본 판매 기준 <b>약 6.6%</b>가 차감됩니다.</div></details>
+      <details class="qa"><summary>쿠팡 판매수수료는 어떻게 계산하나요?<span class="plus"></span></summary><div class="a">쿠팡 마켓플레이스는 <b>카테고리별 4~10.9%</b>(VAT 별도)의 판매수수료가 붙습니다. 표기 요율에 부가세 10%를 더한 값이 실제 차감액이라 10.8% 카테고리는 정산 시 11.88%가 빠집니다. 배송비를 뺀 월 매출이 100만원을 넘으면 <b>월 55,000원 서비스 이용료</b>도 별도로 나갑니다.</div></details>
+      <details class="qa"><summary>손익분기 ROAS가 무슨 뜻인가요?<span class="plus"></span></summary><div class="a">광고비를 써서 겨우 본전이 되는 <b>매출 ÷ 광고비 비율</b>입니다. 마진율이 25%라면 손익분기 ROAS는 400%예요. 즉 1만원짜리 상품에 광고비 2,500원을 쓰면 본전, 그보다 적게 쓰면 이익입니다. 이 계산기는 부가세와 수수료를 반영한 <b>광고 전 마진</b>으로 이 값을 구합니다.</div></details>
+      <details class="qa"><summary>부가세는 마진에 어떻게 반영되나요?<span class="plus"></span></summary><div class="a">일반과세자는 판매할 때 매출세액(판매가 ÷ 1.1 × 10%)이 생기고, 매입한 원가·택배비·수수료의 매입세액을 빼고 납부합니다. 이 계산기는 건당 기준으로 <b>매출세액 − 매입세액</b>을 마진에서 차감해 보여줍니다. 실제 신고는 한 달(또는 반기) 합산이라 건당 금액과 조금 달라질 수 있고, 면세·간이과세자는 부가세를 빼지 않습니다.</div></details>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="frow">
+      <div>
+        <div style="font-weight:800;color:var(--text);font-size:13.5px">올인원 계산기</div>
+        <div style="margin-top:4px">인테리어 견적 · 급여 · 셀러 마진 무료 계산기</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 16px">
+        <a data-link="kmong" href="#" target="_blank" rel="noopener">크몽 @올인원리모델링</a>
+        <a data-link="ebook" href="#" target="_blank" rel="noopener">유페이퍼 전자책</a>
+        <a href="#interior" data-goto="interior">인테리어 계산기</a>
+        <a href="#salary" data-goto="salary">실수령액 계산기</a>
+      </div>
+    </div>
+    <p class="fnote">이 사이트의 계산 결과는 2026년 공개 자료(국세청 기본세율, 국민연금공단·건강보험공단 요율, 판매자센터 수수료 안내, 공개 견적 사례)를 기준으로 한 <b>참고용 추정치</b>입니다. 실제 금액은 개인 조건·업체·계약에 따라 달라지며, 세금 신고나 계약 전에는 전문가 확인을 권합니다.</p>
+    <div class="fmeta">
+      <span class="badge-soft">기준일 2026.12</span>
+      <span class="badge-soft">개인정보 저장 없음 · 브라우저에서만 계산</span>
+      <span class="badge-soft">제작 @올인원리모델링</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ==========================================================================
+   올인원 계산기 — single-file vanilla JS (no dependencies, no network calls)
+   수익 링크·광고 슬롯은 아래 CONFIG 한 곳에서 바꿉니다.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var CONFIG = {
+    brand: '올인원 계산기',
+    links: {
+      kmong: 'https://kmong.com/@올인원리모델링',
+      ebook: 'https://allinonemodeling.upaper.kr',
+      // ↓ 재욱님 쿠팡파트너스 추천 상품 링크로 교체하세요 (지금은 파트너스 홈)
+      coupang: 'https://partners.coupang.com/',
+      // ↓ MDMarket 프롬프트 스토어 링크
+      mdmarket: 'https://md-marketplace.com/'
+    },
+    adsense: {
+      client: '', // 예: 'ca-pub-1234567890123456'
+      slots: { top: '', interior: '', salary: '', margin: '' }
+    }
+  };
+
+  /* ---------- helpers ---------- */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var digits = function (v) { return String(v == null ? '' : v).replace(/[^0-9]/g, ''); };
+  var dec = function (v) { return parseFloat(String(v == null ? '' : v).replace(/[^0-9.]/g, '')) || 0; };
+  var int = function (v) { var d = digits(v); return d ? parseInt(d, 10) : 0; };
+  var clamp = function (n, a, b) { return Math.min(b, Math.max(a, n)); };
+  var comma = function (n) { return isFinite(n) ? Math.round(n).toLocaleString('ko-KR') : '-'; };
+  var setText = function (sel, txt) { var el = typeof sel === 'string' ? $(sel) : sel; if (el) el.textContent = txt; };
+  var setHTML = function (sel, html) { var el = typeof sel === 'string' ? $(sel) : sel; if (el) el.innerHTML = html; };
+  var checkedVal = function (name) { var el = $('input[name="' + name + '"]:checked'); return el ? el.value : null; };
+
+  // 금액 요약: 1억 이상 / 만원 단위 / 원
+  function short(n) {
+    if (!isFinite(n)) return '-';
+    var sign = n < 0 ? '-' : '';
+    n = Math.abs(n);
+    if (n >= 100000000) {
+      var e = n / 100000000;
+      return sign + (e >= 10 ? Math.round(e).toLocaleString('ko-KR') : e.toFixed(2).replace(/\.?0+$/, '')) + '억';
+    }
+    if (n >= 1000000) return sign + Math.round(n / 10000).toLocaleString('ko-KR') + '만';
+    return sign + comma(n);
+  }
+  function won(n) { return comma(n) + '원'; }
+
+  /* ---------- number input formatting (comma on blur, live calc on input) ---------- */
+  function bindNumberInputs(scope, onChange) {
+    $$('input[inputmode="numeric"], input[inputmode="decimal"]', scope).forEach(function (el) {
+      if (el.hasAttribute('data-skip-format')) return;
+      el.addEventListener('input', function () {
+        onChange();
+      });
+      el.addEventListener('blur', function () {
+        if (el.getAttribute('inputmode') === 'decimal') {
+          var v = dec(el.value);
+          el.value = el.value === '' ? '' : (Math.round(v * 100) / 100).toString();
+        } else {
+          var n = int(el.value);
+          el.value = el.value === '' ? '' : comma(n);
+        }
+        onChange();
+      });
+      el.addEventListener('focus', function () { el.select(); });
+    });
+  }
+
+  /* ======================================================================
+     TOOL 1 — 인테리어 견적
+     ====================================================================== */
+  var GRADES = { basic: { f: 0.82, label: '기본' }, std: { f: 1.0, label: '중급' }, premium: { f: 1.33, label: '고급' } };
+  var REGIONS = { seoul: { f: 1.03, label: '서울' }, metro: { f: 1.0, label: '경기·인천' }, local: { f: 0.94, label: '지방' } };
+
+  var PROCS = [
+    { id: 'demolish', name: '철거·폐기물', unit: '평', low: 70000, mid: 110000, high: 135000, note: '기존 마감재 철거 + 반출' },
+    { id: 'paper', name: '도배', unit: '평', low: 22000, mid: 33000, high: 45000, note: '합지~고급 실크' },
+    { id: 'vinyl', name: '바닥 · 장판', unit: '평', low: 18000, mid: 26000, high: 35000, note: '1.8T~2.2T' },
+    { id: 'wood', name: '바닥 · 강마루', unit: '평', low: 60000, mid: 75000, high: 95000, note: '강마루 기준' },
+    { id: 'bath', name: '욕실', unit: '개소', low: 3500000, mid: 4500000, high: 6000000, count: true, countLabel: '개', note: '철거·방수·타일·도기' },
+    { id: 'kitchen', name: '주방 · 싱크대', unit: '세대', low: 2000000, mid: 3000000, high: 5000000, note: '상하부장 + 상판' },
+    { id: 'window', name: '창호 · 샷시', unit: '평', low: 250000, mid: 300000, high: 450000, note: '세대 전체 교체' },
+    { id: 'carpentry', name: '목공 · 문', unit: '평', low: 90000, mid: 150000, high: 220000, note: '천장·몰딩·문틀' },
+    { id: 'tile', name: '타일', unit: '평', low: 35000, mid: 60000, high: 90000, note: '주방·현관·발코니' },
+    { id: 'paint', name: '도장 · 필름', unit: '평', low: 45000, mid: 80000, high: 110000, note: '페인트·문 필름' },
+    { id: 'elec', name: '전기 · 조명', unit: '세대', low: 1500000, mid: 2800000, high: 3500000, note: '배선·콘센트·등기구' },
+    { id: 'door', name: '중문', unit: '세대', low: 900000, mid: 1200000, high: 1700000, note: '3연동 기준' },
+    { id: 'closet', name: '붙박이장', unit: '개소', low: 1200000, mid: 1500000, high: 2200000, count: true, countLabel: '개', note: '방 1개 기준' }
+  ];
+  var PRESETS = {
+    old: ['demolish', 'paper', 'wood', 'bath', 'kitchen', 'window', 'carpentry', 'tile', 'paint', 'elec', 'closet'],
+    new: ['paper', 'wood', 'elec', 'door', 'closet', 'window'],
+    partial: ['paper', 'vinyl', 'paint'],
+    bath: ['bath', 'kitchen', 'tile']
+  };
+  var CHECKS = {
+    common: [
+      '통금액이 아니라 <b>공정별 내역서</b>로 받기 (비교가 가능해집니다)',
+      '자재는 브랜드·모델명·규격·두께까지 적어 달라고 하기',
+      '부가세·폐기물·양중(사다리차)·보양·청소 <b>포함 여부</b> 확인',
+      '1,500만원 이상 공사는 <b>실내건축공사업 등록 업체</b>인지 확인',
+      '하자 보수 기간(보통 1년)과 계약금·중도금·잔금 비율을 계약서에 적기',
+      '아파트는 관리사무소 공사 신고·이웃 동의·엘리베이터 보양비 확인'
+    ],
+    byProc: {
+      demolish: ['철거 범위(바닥·벽·천장)와 폐기물 반출량', '엘리베이터·계단 보양 포함 여부'],
+      paper: ['합지/실크 선택과 초배·퍼티 상태', '천장 포함 여부, 몰딩·걸레받이 포함 여부'],
+      vinyl: ['장판 두께(1.8T·2.0T·2.2T)', '바닥 수평(셀프레벨링) 필요 여부, 문턱 높이'],
+      wood: ['강마루 등급·두께, 기존 마루 철거 포함 여부', '걸레받이·문선 마감 포함 여부'],
+      bath: ['철거 후 방수·담수 테스트 포함 여부', '타일 덧방/철거 구분, 도기·수전 브랜드', '환풍기·배관 교체 범위'],
+      kitchen: ['상판 재질(인조대리석·세라믹)과 두께', '수전·후드·빌트인 규격, 철거·반출 포함 여부'],
+      window: ['로이유리·이중창 여부, 방충망 포함', '사다리차·양중비 별도인지'],
+      carpentry: ['문틀·몰딩 포함 여부, 목재 등급', '도장은 별도인지'],
+      tile: ['타일 등급(국산/수입)과 줄눈·실리콘 마감', '자재 로스(여유분) 반영 여부'],
+      paint: ['친환경 페인트 등급, 퍼티 횟수', '가구·문 필름 포함 여부'],
+      elec: ['콘센트·스위치 증설 수량', '조명 등기구가 금액에 포함인지, 분전함 용량'],
+      door: ['3연동/자동문, 유리 두께', '철거·반출 포함 여부'],
+      closet: ['자(尺)당 단가 기준인지, 도어 재질', '철거·반출·실리콘 마감 포함 여부']
+    }
+  };
+
+  function renderProcGrid() {
+    var html = PROCS.map(function (p) {
+      return '<label class="proc">' +
+        '<input type="checkbox" id="i-p-' + p.id + '" ' + (PRESETS.old.indexOf(p.id) > -1 ? 'checked' : '') + '>' +
+        '<span class="pname">' + p.name + '<small>' + p.unit + ' ' + short(p.mid) + '원~</small></span>' +
+        (p.count ? '<span class="proc-count"><input type="text" inputmode="numeric" id="i-c-' + p.id + '" value="1" aria-label="' + p.name + ' 수량"><label>' + p.countLabel + '</label></span>' : '') +
+        '</label>';
+    }).join('');
+    setHTML('#i-procs', html);
+  }
+
+  var interiorState = null;
+
+  function computeInterior() {
+    var pyeong = clamp(int($('#i-pyeong').value) || 24, 1, 400);
+    var gradeKey = checkedVal('i-grade') || 'std';
+    var grade = GRADES[gradeKey] || GRADES.std;
+    var regionKey = $('#i-region').value;
+    var region = REGIONS[regionKey] || REGIONS.metro;
+    var burden = $('#i-burden').checked;
+    var withVat = $('#i-vat').checked;
+
+    var lines = PROCS.filter(function (p) { return $('#i-p-' + p.id) && $('#i-p-' + p.id).checked; }).map(function (p) {
+      var qty = p.count ? clamp(int($('#i-c-' + p.id) ? $('#i-c-' + p.id).value : 1) || 1, 1, 10) : pyeong;
+      var k = grade.f * region.f;
+      return {
+        id: p.id, name: p.name, unit: p.unit, qty: qty,
+        low: p.low * qty * k, mid: p.mid * qty * k, high: p.high * qty * k
+      };
+    });
+
+    var sumL = 0, sumM = 0, sumH = 0;
+    lines.forEach(function (l) { sumL += l.low; sumM += l.mid; sumH += l.high; });
+    var burdenRate = burden ? 1.08 : 1;
+    var vatRate = withVat ? 1.1 : 1;
+    var totL = sumL * burdenRate * vatRate;
+    var totM = sumM * burdenRate * vatRate;
+    var totH = sumH * burdenRate * vatRate;
+
+    interiorState = {
+      pyeong: pyeong, gradeKey: gradeKey, grade: grade, region: region, regionKey: regionKey,
+      burden: burden, withVat: withVat, lines: lines,
+      low: totL, mid: totM, high: totH, count: lines.length
+    };
+    return interiorState;
+  }
+
+  function renderInterior() {
+    var s = computeInterior();
+
+    // hero
+    setText('#i-range', s.count ? short(Math.round(s.low / 10000) * 10000) + ' ~ ' + short(Math.round(s.high / 10000) * 10000) + '원' : '공정을 선택하세요');
+    setText('#i-range-sub', s.pyeong + '평 · ' + s.grade.label + ' 자재 · ' + s.count + '개 공정 · ' + (s.withVat ? 'VAT 포함' : 'VAT 별도') + (s.burden ? ' · 부대비용 8% 포함' : ''));
+    setText('#i-base', s.count ? short(s.mid) + '원' : '-');
+    setText('#i-perpyeong', s.count ? comma(s.mid / s.pyeong) + '원' : '-');
+    setText('#i-procCount', s.count + '개');
+    setText('#i-procNote', s.count + '개 선택');
+
+    // table
+    var rows = s.lines.map(function (l) {
+      return '<tr><td>' + l.name + '</td><td>' + comma(l.qty) + '<span class="u">' + l.unit + '</span></td>' +
+        '<td>' + comma(l.low) + '</td><td>' + comma(l.mid) + '</td><td>' + comma(l.high) + '</td></tr>';
+    });
+    rows.push('<tr class="total"><td>합계' + (s.burden ? ' (+부대비용 8%)' : '') + '</td><td></td><td>' + comma(s.low) + '</td><td>' + comma(s.mid) + '</td><td>' + comma(s.high) + '</td></tr>');
+    setHTML('#i-table tbody', rows.join(''));
+    setText('#i-table-cap', '단위: 원' + (s.withVat ? ' (VAT 포함)' : ' (VAT 별도)') + ' · ' + s.region.label + ' 기준 · ' + s.grade.label + ' 자재');
+
+    // bars
+    var maxMid = Math.max.apply(null, s.lines.map(function (l) { return l.mid; }).concat([1]));
+    var bars = s.lines.slice().sort(function (a, b) { return b.mid - a.mid; }).slice(0, 7).map(function (l) {
+      var pct = Math.max(2, Math.round(l.mid / maxMid * 100));
+      return '<div class="bar-row"><span class="bl">' + l.name + '</span>' +
+        '<span class="bar-track"><span class="bar-fill" style="width:' + pct + '%"></span></span>' +
+        '<span class="bv">' + Math.round(l.mid / s.mid * 100) + '%</span></div>';
+    });
+    setHTML('#i-bars', bars.join('') || '<p class="helper">공정을 선택하면 비중이 표시됩니다.</p>');
+
+    // materials
+    var hasPaper = s.lines.some(function (l) { return l.id === 'paper'; });
+    var hasFloor = s.lines.some(function (l) { return l.id === 'vinyl' || l.id === 'wood'; });
+    var rolls = Math.ceil(s.pyeong / 5 * 1.15);
+    var vinylM = Math.ceil(s.pyeong * 3.3 / 1.8 * 1.1);
+    var woodM2 = Math.ceil(s.pyeong * 3.3 * 1.05);
+    setHTML('#i-materials',
+      '<div class="kpi"><div class="k">벽지(실크)</div><div class="v">' + (hasPaper ? rolls + '<small>롤</small>' : '-') + '</div></div>' +
+      '<div class="kpi"><div class="k">장판(1.8m)</div><div class="v">' + (hasFloor ? vinylM + '<small>m</small>' : '-') + '</div></div>' +
+      '<div class="kpi"><div class="k">마루</div><div class="v">' + (hasFloor ? woodM2 + '<small>㎡</small>' : '-') + '</div></div>');
+
+    // checklist
+    var html = '<div class="check-group-title">계약 전 공통</div><div class="check-list">' +
+      CHECKS.common.map(function (t) { return checkItem(t); }).join('') + '</div>';
+    if (s.lines.length) {
+      html += '<div class="check-group-title">선택한 공정별 확인</div><div class="check-list">' +
+        s.lines.map(function (l) {
+          return (CHECKS.byProc[l.id] || []).map(function (t) { return checkItem('<b>' + l.name + '</b> — ' + t); }).join('');
+        }).join('') + '</div>';
+    }
+    setHTML('#i-check', html);
+    setText('#i-checkNote', s.count + '개 공정 · ' + (s.count ? (CHECKS.common.length + s.lines.reduce(function (a, l) { return a + (CHECKS.byProc[l.id] || []).length; }, 0)) : CHECKS.common.length) + '항목');
+  }
+
+  function checkItem(t) {
+    return '<div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>' + t + '</span></div>';
+  }
+
+  function applyPreset(key) {
+    var list = PRESETS[key] || [];
+    PROCS.forEach(function (p) {
+      var el = $('#i-p-' + p.id);
+      if (el) el.checked = list.indexOf(p.id) > -1;
+    });
+  }
+
+  function bindInterior() {
+    renderProcGrid();
+
+    $('#interiorForm').addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.name === 'i-preset') applyPreset(t.value);
+      if (t.name === 'i-pyeong-q') $('#i-pyeong').value = comma(t.value);
+      renderInterior();
+    });
+    bindNumberInputs($('#interiorForm'), renderInterior);
+    $('#i-region').addEventListener('change', renderInterior);
+    ['#i-burden', '#i-vat'].forEach(function (sel) { $(sel).addEventListener('change', renderInterior); });
+    $('#i-pyeong').addEventListener('input', function () { renderInterior(); });
+    renderInterior();
+  }
+
+  /* ======================================================================
+     TOOL 2 — 연금/세금 (2026 요율)
+     ====================================================================== */
+  var RATE = {
+    npWorker: 0.0475, npTotal: 0.095,
+    npBaseMin: 410000, npBaseMax: 6590000,
+    health: 0.0719, healthWorker: 0.03595,
+    ltcRatio: 0.1314, // 장기요양보험료율 / 건강보험료율
+    emp: 0.009,
+    empStab: 0.0025,
+    local: 0.1
+  };
+  var BRACKETS = [
+    [14000000, 0.06, 0],
+    [50000000, 0.15, 1260000],
+    [88000000, 0.24, 5760000],
+    [150000000, 0.35, 15440000],
+    [300000000, 0.38, 19940000],
+    [500000000, 0.40, 25940000],
+    [1000000000, 0.42, 35940000],
+    [Infinity, 0.45, 65940000]
+  ];
+
+  function bracketTax(base) {
+    if (base <= 0) return 0;
+    for (var i = 0; i < BRACKETS.length; i++) {
+      if (base <= BRACKETS[i][0]) return base * BRACKETS[i][1] - BRACKETS[i][2];
+    }
+    return 0;
+  }
+  function bracketRate(base) {
+    for (var i = 0; i < BRACKETS.length; i++) if (base <= BRACKETS[i][0]) return BRACKETS[i][1];
+    return 0.45;
+  }
+  function earnedDeduction(total) {
+    var d;
+    if (total <= 5000000) d = total * 0.7;
+    else if (total <= 15000000) d = 3500000 + (total - 5000000) * 0.4;
+    else if (total <= 45000000) d = 7500000 + (total - 15000000) * 0.15;
+    else if (total <= 100000000) d = 12000000 + (total - 45000000) * 0.05;
+    else d = 14750000 + (total - 100000000) * 0.02;
+    return Math.min(d, 20000000);
+  }
+  function earnedTaxCredit(tax, gross) {
+    if (tax <= 0) return 0;
+    var c = tax <= 1300000 ? tax * 0.55 : 715000 + (tax - 1300000) * 0.3;
+    var limit;
+    if (gross <= 33000000) limit = 740000;
+    else if (gross <= 70000000) limit = Math.max(660000, 740000 - (gross - 33000000) * 0.008);
+    else if (gross <= 120000000) limit = Math.max(500000, 660000 - (gross - 70000000) * 0.5);
+    else limit = Math.max(200000, 500000 - (gross - 120000000) * 0.5);
+    return Math.min(c, limit);
+  }
+  function floor10(n) { return Math.floor(n / 10) * 10; }
+
+  function fourInsurance(monthlyTaxable) {
+    var npBase = clamp(monthlyTaxable, RATE.npBaseMin, RATE.npBaseMax);
+    var np = floor10(npBase * RATE.npWorker);
+    var health = Math.floor(monthlyTaxable * RATE.healthWorker);
+    var ltc = Math.floor(health * RATE.ltcRatio);
+    var emp = floor10(monthlyTaxable * RATE.emp);
+    return { np: np, health: health, ltc: ltc, emp: emp, sum: np + health + ltc + emp, npBase: npBase };
+  }
+
+  function computeEmployee(annual, monthlyNonTax, dependents, includeStandard) {
+    annual = Math.max(0, annual);
+    monthlyNonTax = Math.max(0, monthlyNonTax);
+    dependents = clamp(dependents || 1, 1, 10);
+    var monthlyGross = annual / 12;
+    var monthlyTaxable = Math.max(0, monthlyGross - monthlyNonTax);
+    var ins = fourInsurance(monthlyTaxable);
+    var grossAnnual = Math.max(0, annual - monthlyNonTax * 12);
+    var earned = earnedDeduction(grossAnnual);
+    var income = Math.max(0, grossAnnual - earned);
+    var basic = 1500000 * dependents;
+    var insAnnual = ins.sum * 12;
+    var taxBase = Math.max(0, income - basic - insAnnual);
+    var calcTax = bracketTax(taxBase);
+    var credit = earnedTaxCredit(calcTax, grossAnnual);
+    var standard = includeStandard ? 130000 : 0;
+    var determined = Math.max(0, calcTax - credit - standard);
+    var localTax = floor10(determined * RATE.local);
+    var totalTax = determined + localTax;
+    var monthlyIncomeTax = floor10(totalTax / 12);
+    var monthlyNet = monthlyGross - monthlyNonTax - ins.sum - monthlyIncomeTax;
+    var employerIns = floor10(ins.np + Math.floor(monthlyTaxable * RATE.health / 2) + Math.floor(Math.floor(monthlyTaxable * RATE.health / 2) * RATE.ltcRatio) + ins.emp + Math.floor(monthlyTaxable * RATE.empStab));
+    return {
+      monthlyGross: monthlyGross, monthlyNonTax: monthlyNonTax, monthlyTaxable: monthlyTaxable,
+      ins: ins, grossAnnual: grossAnnual, earned: earned, income: income, basic: basic,
+      taxBase: taxBase, calcTax: calcTax, credit: credit, standard: standard,
+      determined: determined, localTax: localTax, totalTax: totalTax,
+      monthlyIncomeTax: monthlyIncomeTax, monthlyNet: monthlyNet,
+      annualNet: monthlyNet * 12, annualTax: totalTax, annualIns: insAnnual,
+      effectiveRate: annual > 0 ? (insAnnual + totalTax) / annual * 100 : 0,
+      marginalRate: bracketRate(taxBase) * 100,
+      employerIns: employerIns
+    };
+  }
+
+  function renderEmployee() {
+    var annual = clamp(int($('#s-annual').value) * 10000, 0, 100000000000);
+    var nonTax = clamp(int($('#s-nontax').value) * 10000, 0, 1000000);
+    var dep = parseInt($('#s-dep').value, 10) || 1;
+    var std = $('#s-standard').checked;
+    var r = computeEmployee(annual, nonTax, dep, std);
+
+    setText('#s-net', comma(r.monthlyNet));
+    setText('#s-net-label', '월 예상 실수령액');
+    setText('#s-net-sub', '연봉 ' + short(annual) + '원 · 부양가족 ' + dep + '명 · ' + (nonTax ? '비과세 월 ' + short(nonTax) + '원' : '비과세 없음'));
+    setText('#s-annual-net', short(r.annualNet) + '원');
+    setText('#s-deduct', comma(r.ins.sum + r.monthlyIncomeTax) + '원');
+    setText('#s-effrate', r.effectiveRate.toFixed(1) + '%');
+
+    setHTML('#s-table tbody', [
+      row('월 급여(세전)', r.monthlyGross, ''),
+      nonTax ? row('비과세', -r.monthlyNonTax, 'muted') : '',
+      row('국민연금 (4.75%)', -r.ins.np),
+      row('건강보험 (3.595%)', -r.ins.health),
+      row('장기요양 (0.4724%)', -r.ins.ltc),
+      row('고용보험 (0.9%)', -r.ins.emp),
+      row('4대보험 합계', -r.ins.sum, 'muted'),
+      row('소득세·지방소득세', -r.monthlyIncomeTax),
+      '<tr class="total"><td>월 실수령액</td><td>' + comma(r.monthlyNet) + '<span class="u">원</span></td></tr>'
+    ].join(''));
+
+    setText('#s-note', '연 소득세 ' + comma(r.annualTax) + '원 · 4대보험 연 ' + comma(r.annualIns) + '원 · 회사 부담 4대보험 약 ' + comma(r.employerIns) + '원/월(산재 별도)');
+    window.__lastSalary = { input: { annual: annual, nonTax: nonTax, dep: dep, std: std }, result: r };
+  }
+
+  function row(label, value, cls) {
+    if (value === '') return '<tr class="' + (cls || '') + '"><td>' + label + '</td><td></td></tr>';
+    var neg = value < 0;
+    return '<tr class="' + (cls || '') + '"><td>' + label + '</td><td class="' + (neg ? 'neg' : '') + '">' + (neg ? '−' : '') + comma(Math.abs(value)) + '<span class="u">원</span></td></tr>';
+  }
+
+  function computeFreelance(monthly, expenseRate, dependents, includePension) {
+    monthly = Math.max(0, monthly);
+    expenseRate = clamp(expenseRate, 0, 100);
+    dependents = clamp(dependents || 1, 1, 10);
+    var withholdTax = monthly * 0.03;
+    var withholdLocal = monthly * 0.003;
+    var withheld = withholdTax + withholdLocal;
+    var net = monthly - withheld;
+    var annualIncome = monthly * 12;
+    var annualWithheld = withheld * 12;
+    var expense = annualIncome * expenseRate / 100;
+    var bizIncome = annualIncome - expense;
+    var basic = 1500000 * dependents;
+    var pension = includePension ? floor10(clamp(monthly, RATE.npBaseMin, RATE.npBaseMax) * RATE.npTotal) * 12 : 0;
+    var taxBase = Math.max(0, bizIncome - basic - pension);
+    var calcTax = bracketTax(taxBase);
+    var standard = 130000;
+    var determined = Math.max(0, calcTax - standard);
+    var localTax = floor10(determined * RATE.local);
+    var total = determined + localTax;
+    var diff = annualWithheld - total;
+    return {
+      monthly: monthly, withholdTax: withholdTax, withholdLocal: withholdLocal, withheld: withheld, net: net,
+      annualIncome: annualIncome, annualWithheld: annualWithheld, expense: expense, bizIncome: bizIncome,
+      basic: basic, pensionAnnual: pension, taxBase: taxBase, calcTax: calcTax, standard: standard,
+      determined: determined, localTax: localTax, total: total, diff: diff,
+      effectiveRate: annualIncome > 0 ? total / annualIncome * 100 : 0
+    };
+  }
+
+  function renderFreelance() {
+    var monthly = clamp(int($('#f-monthly').value) * 10000, 0, 1000000000);
+    var rate = dec($('#f-expense').value);
+    var dep = parseInt($('#f-dep').value, 10) || 1;
+    var pension = $('#f-pension').checked;
+    var r = computeFreelance(monthly, rate, dep, pension);
+
+    setText('#s-net', comma(r.net));
+    setText('#s-net-label', '월 실수령액 (3.3% 공제 후)');
+    setText('#s-net-sub', '월 수입 ' + short(r.monthly) + '원 · 원천징수 3.3% · 연 수입 ' + short(r.annualIncome) + '원');
+    setText('#s-annual-net', short(r.net * 12) + '원');
+    setText('#s-deduct', comma(r.withheld) + '원');
+    setText('#s-effrate', '3.3%');
+
+    setHTML('#s-table tbody', [
+      row('월 수입(세전)', r.monthly, ''),
+      row('소득세 3%', -r.withholdTax),
+      row('지방소득세 0.3%', -r.withholdLocal),
+      '<tr class="total"><td>월 실수령액</td><td>' + comma(r.net) + '<span class="u">원</span></td></tr>'
+    ].join(''));
+    setText('#s-note', '3.3%는 다음 해 5월 종합소득세에서 정산되는 원천징수입니다. 아래 연간 예상으로 환급·추납을 확인하세요.');
+
+    setHTML('#f-table tbody', [
+      row('연 수입', r.annualIncome, ''),
+      row('경비 (' + rate + '%)', -r.expense),
+      row('소득금액', r.bizIncome),
+      row('기본공제 (' + dep + '명)', -r.basic),
+      pension ? row('국민연금(지역가입자)', -r.pensionAnnual) : '',
+      row('과세표준', r.taxBase),
+      row('산출세액', r.calcTax),
+      row('표준세액공제', -r.standard), '',
+      row('결정세액', r.determined),
+      row('지방소득세 (10%)', r.localTax),
+      '<tr class="total"><td>연간 예상 세금</td><td>' + comma(r.total) + '<span class="u">원</span></td></tr>'
+    ].join(''));
+
+    setText('#f-withheld', short(r.annualWithheld) + '원');
+    var diffEl = $('#f-diff');
+    diffEl.textContent = (r.diff >= 0 ? '환급 ' : '추납 ') + short(Math.abs(r.diff)) + '원';
+    diffEl.className = 'v ' + (r.diff >= 0 ? 'pos' : 'neg');
+
+    window.__lastFreelance = { input: { monthly: monthly, rate: rate, dep: dep, pension: pension }, result: r };
+  }
+
+  function bindSalary() {
+    var form = $('#salaryForm');
+    form.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.name === 's-mode') {
+        var isEmployee = t.value === 'employee';
+        $('#s-employee-fields').hidden = !isEmployee;
+        $('#s-freelance-fields').hidden = isEmployee;
+        $('#s-freelance-card').hidden = isEmployee;
+        renderSalary();
+        return;
+      }
+      if (t.name === 's-annual-q') $('#s-annual').value = comma(t.value);
+      if (t.name === 's-nontax-q') $('#s-nontax').value = comma(t.value);
+      if (t.name === 'f-monthly-q') $('#f-monthly').value = comma(t.value);
+      renderSalary();
+    });
+    bindNumberInputs(form, renderSalary);
+    renderSalary();
+  }
+
+  function renderSalary() {
+    var mode = checkedVal('s-mode') || 'employee';
+    if (mode === 'employee') renderEmployee(); else renderFreelance();
+  }
+
+  /* ======================================================================
+     TOOL 3 — 셀러 마진
+     ====================================================================== */
+  var CHANNELS = {
+    smart_yeongse: { label: '스마트스토어 · 영세', rp: 0.01947, rg: 0.03 },
+    smart_general: { label: '스마트스토어 · 일반', rp: 0.0363, rg: 0.03 },
+    smart_marketing: { label: '스마트스토어 · 마케팅', rp: 0.0363, rg: 0.01 },
+    coupang: { label: '쿠팡', rp: 0, rg: 0, ship: 0.033 },
+    own: { label: '자사몰', rp: 0.034, rg: 0 },
+    custom: { label: '직접 입력', rp: 0, rg: 0 }
+  };
+  var feeMode = 'auto';
+
+  function channelRates() {
+    var key = $('#m-channel').value;
+    var c = CHANNELS[key] || CHANNELS.custom;
+    var rg = c.rg;
+    if (key === 'coupang') rg = dec($('#m-cat').value) / 100 * 1.1; // VAT 별도 → 포함
+    return { key: key, rp: c.rp, rg: rg, ship: c.ship || 0 };
+  }
+  function autoFeeRate(P, D) {
+    var r = channelRates();
+    var payment = P + D;
+    if (payment <= 0) return 0;
+    var fee = r.rp * payment + r.rg * P + r.ship * D;
+    return fee / payment * 100;
+  }
+  function syncFeeField() {
+    if (feeMode !== 'auto') return;
+    var P = int($('#m-price').value), D = int($('#m-ship').value);
+    var rate = autoFeeRate(P, D);
+    $('#m-fee').value = (Math.round(rate * 100) / 100).toFixed(2);
+    setText('#m-feeNote', '자동 계산');
+  }
+
+  function computeMargin() {
+    var P = Math.max(0, int($('#m-price').value));
+    var C = Math.max(0, int($('#m-cost').value));
+    var D = Math.max(0, int($('#m-ship').value));
+    var S = Math.max(0, int($('#m-shipcost').value));
+    var A = Math.max(0, int($('#m-ad').value));
+    var qty = Math.max(0, int($('#m-qty').value));
+    var targetRate = clamp(dec($('#m-target').value), 0, 90);
+    var taxable = (checkedVal('m-tax') || 'taxable') === 'taxable';
+    var payment = P + D;
+    var rates = channelRates();
+    var feeRatePct = clamp(dec($('#m-fee').value), 0, 60);
+    var fee = payment * feeRatePct / 100;
+    var payout = payment - fee;
+
+    // 부가세: 매출세액 - 매입세액 (원가·택배·수수료)
+    var vat = 0;
+    if (taxable) vat = Math.max(0, (payment + fee > 0 ? (payment - C - S - fee) / 11 : 0));
+    var profit = payout - C - S - A - vat;
+    var rate = P > 0 ? profit / P * 100 : 0;
+    var preAd = profit + A;
+    var roas = preAd > 0 ? payment / preAd * 100 : 0;
+
+    // 쿠팡 서비스 이용료
+    var serviceFee = 0;
+    if (rates.key === 'coupang' && P * qty >= 1000000) serviceFee = 55000;
+    var monthRevenue = payment * qty;
+    var monthProfit = profit * qty - serviceFee;
+
+    // 권장 판매가 (목표 마진)
+    var m = targetRate / 100;
+    var rp = feeRatePct / 100, rg = 0;
+    var suggest = null;
+    if (rates.key !== 'custom') { rp = rates.rp; rg = rates.rg; }
+    var denom, numer;
+    if (taxable) {
+      denom = m - 0.9091 * (1 - rp - rg);
+      numer = 0.9091 * (D * (1 - rp) - C - S) - A;
+    } else {
+      denom = m - (1 - rp - rg);
+      numer = D * (1 - rp) - C - S - A;
+    }
+    var priceForTarget = null;
+    if (denom < -0.0001) { priceForTarget = numer / denom; }
+    if (priceForTarget && isFinite(priceForTarget) && priceForTarget > 0) suggest = priceForTarget;
+
+    return {
+      P: P, C: C, D: D, S: S, A: A, qty: qty, taxable: taxable, payment: payment,
+      feeRatePct: feeRatePct, fee: fee, payout: payout, vat: vat, profit: profit, rate: rate,
+      preAd: preAd, roas: roas, cpa: preAd, serviceFee: serviceFee,
+      monthRevenue: monthRevenue, monthProfit: monthProfit, monthAd: A * qty,
+      targetRate: targetRate, suggest: suggest, channel: rates.key
+    };
+  }
+
+  function renderMargin() {
+    var r = computeMargin();
+    setText('#m-profit', comma(r.profit));
+    setText('#m-profit-sub', '판매가 ' + comma(r.P) + '원 · 원가 ' + comma(r.C) + '원 · 수수료 ' + r.feeRatePct.toFixed(2) + '%' + (r.taxable ? ' · 부가세 반영' : ' · 부가세 없음'));
+    setText('#m-payout', comma(r.payout) + '원');
+    setText('#m-rate', r.rate.toFixed(1) + '%');
+    setText('#m-rate-badge', '마진율 ' + r.rate.toFixed(1) + '%');
+    setText('#m-roas', r.roas > 0 ? Math.round(r.roas) + '%' : '광고 불가');
+
+    var hero = $('#m-hero');
+    if (r.profit < 0) hero.classList.add('is-negative'); else hero.classList.remove('is-negative');
+
+    var rows = [
+      row('판매가', r.P, ''),
+      r.D ? row('고객 배송비', r.D, '') : '',
+      '<tr class="total"><td>결제액</td><td>' + comma(r.payment) + '<span class="u">원</span></td></tr>',
+      row('수수료 (' + r.feeRatePct.toFixed(2) + '%)', -r.fee),
+      row('정산금', r.payout),
+      row('매입 원가', -r.C),
+      row('택배·포장비', -r.S),
+      r.A ? row('광고비', -r.A) : '',
+      r.taxable ? row('부가세(예상)', -r.vat) : '',
+      '<tr class="total"><td>순마진</td><td class="' + (r.profit < 0 ? 'neg' : '') + '">' + comma(r.profit) + '<span class="u">원</span></td></tr>'
+    ];
+    setHTML('#m-table tbody', rows.join(''));
+
+    setText('#m-revenue', short(r.monthRevenue) + '원');
+    setText('#m-monthly', short(r.monthProfit) + '원');
+    setText('#m-admonth', short(r.monthAd) + '원');
+    setText('#m-yearly', short(r.monthProfit * 12) + '원');
+    setText('#m-monthly-note', r.qty + '건/월' + (r.serviceFee ? ' · 서비스이용료 55,000원 차감' : ''));
+    var mEl = $('#m-monthly');
+    mEl.className = 'v ' + (r.monthProfit >= 0 ? 'pos' : 'neg');
+
+    var sg = $('#m-suggest');
+    var gap = $('#m-suggest-gap');
+    if (r.suggest) {
+      sg.textContent = comma(Math.ceil(r.suggest / 100) * 100) + '원';
+      sg.className = 'v';
+      var diff = Math.ceil(r.suggest / 100) * 100 - r.P;
+      gap.textContent = (diff >= 0 ? '+' : '−') + comma(Math.abs(diff)) + '원';
+      gap.className = 'v ' + (diff > 0 ? 'neg' : 'pos');
+      setText('#m-suggest-note', '목표 마진 ' + r.targetRate + '%');
+    } else {
+      sg.textContent = '달성 어려움';
+      sg.className = 'v neg';
+      gap.textContent = '-'; gap.className = 'v';
+      setText('#m-suggest-note', '목표 마진 ' + r.targetRate + '%');
+    }
+
+    window.__lastMargin = { result: r };
+  }
+
+  function bindMargin() {
+    var form = $('#marginForm');
+    $('#m-channel').addEventListener('change', function () {
+      feeMode = 'auto';
+      var isCoupang = $('#m-channel').value === 'coupang';
+      $('#m-cat-field').hidden = !isCoupang;
+      syncFeeField(); renderMargin();
+    });
+    $('#m-cat').addEventListener('change', function () { feeMode = 'auto'; syncFeeField(); renderMargin(); });
+    $('#m-fee').addEventListener('input', function () {
+      feeMode = 'manual';
+      setText('#m-feeNote', '직접 입력');
+      renderMargin();
+    });
+    form.addEventListener('change', function (e) {
+      if (e.target.id === 'm-fee') return;
+      syncFeeField(); renderMargin();
+    });
+    bindNumberInputs(form, function () { syncFeeField(); renderMargin(); });
+    syncFeeField();
+    renderMargin();
+  }
+
+  /* ======================================================================
+     Tabs · theme · share · ads
+     ====================================================================== */
+  var TABS = ['interior', 'salary', 'margin'];
+
+  function setTab(name, updateHash) {
+    if (TABS.indexOf(name) < 0) name = 'interior';
+    TABS.forEach(function (t) {
+      var tab = $('#tab-' + t), panel = $('#panel-' + t);
+      var on = t === name;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      panel.hidden = !on;
+    });
+    if (updateHash !== false) {
+      try { history.replaceState(null, '', '#' + name); } catch (e) { }
+    }
+  }
+
+  function bindTabs() {
+    $$('.tab').forEach(function (tab) {
+      tab.addEventListener('click', function () { setTab(tab.dataset.panel); });
+      tab.addEventListener('keydown', function (e) {
+        var i = TABS.indexOf(tab.dataset.panel);
+        if (e.key === 'ArrowRight') { setTab(TABS[(i + 1) % TABS.length]); $('#tab-' + TABS[(i + 1) % TABS.length]).focus(); }
+        if (e.key === 'ArrowLeft') { setTab(TABS[(i - 1 + TABS.length) % TABS.length]); $('#tab-' + TABS[(i - 1 + TABS.length) % TABS.length]).focus(); }
+      });
+    });
+    $$('[data-goto]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); setTab(a.dataset.goto); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    });
+    window.addEventListener('hashchange', function () { setTab(location.hash.replace('#', ''), false); });
+    setTab(location.hash.replace('#', '') || 'interior', false);
+  }
+
+  function bindTheme() {
+    var stored = null;
+    try { stored = localStorage.getItem('theme'); } catch (e) { }
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var dark = stored ? stored === 'dark' : prefersDark;
+    applyTheme(dark);
+    var btn = $('#themeBtn');
+    btn.addEventListener('click', function () {
+      dark = !dark; applyTheme(dark);
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) { }
+    });
+  }
+  function applyTheme(dark) {
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    var btn = $('#themeBtn');
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    btn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+    setHTML('#themeIcon', dark
+      ? '<path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/>'
+      : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>');
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  function bindShare() {
+    $('#shareBtn').addEventListener('click', function () {
+      var url = location.origin === 'null' ? location.href : location.origin + location.pathname + location.hash;
+      var data = { title: document.title, text: '인테리어 견적 · 연봉 실수령액 · 셀러 마진 무료 계산기', url: url };
+      if (navigator.share) {
+        navigator.share(data).catch(function () { copy(url); });
+      } else { copy(url); }
+    });
+    function copy(url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { toast('링크를 복사했어요'); }, fallback);
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); toast('링크를 복사했어요'); } catch (e) { toast('주소창의 링크를 복사해 주세요'); }
+        document.body.removeChild(ta);
+      }
+    }
+  }
+
+  function bindLinks() {
+    $$('[data-link]').forEach(function (a) {
+      var key = a.dataset.link;
+      if (CONFIG.links[key]) a.href = CONFIG.links[key];
+    });
+  }
+
+  function initAdsense() {
+    if (!CONFIG.adsense.client) return; // 설정 전에는 빈 자리로 둡니다 (레이아웃 영향 없음)
+    var map = { adTop: 'top', adInterior: 'interior', adSalary: 'salary', adMargin: 'margin' };
+    Object.keys(map).forEach(function (id) {
+      var slot = CONFIG.adsense.slots[map[id]];
+      var host = document.getElementById(id);
+      if (!host || !slot) return;
+      var ins = document.createElement('ins');
+      ins.className = 'adsbygoogle';
+      ins.style.display = 'block';
+      ins.setAttribute('data-ad-client', CONFIG.adsense.client);
+      ins.setAttribute('data-ad-slot', slot);
+      ins.setAttribute('data-ad-format', 'auto');
+      ins.setAttribute('data-full-width-responsive', 'true');
+      host.appendChild(ins);
+      host.dataset.filled = 'true';
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(CONFIG.adsense.client);
+    s.crossOrigin = 'anonymous';
+    document.head.appendChild(s);
+  }
+
+  /* ---------- boot ---------- */
+  function boot() {
+    bindInterior();
+    bindSalary();
+    bindMargin();
+    bindTabs();
+    bindTheme();
+    bindShare();
+    bindLinks();
+    initAdsense();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  // 디버깅·검증용 (계산 함수만 노출)
+  window.__calc = {
+    employee: computeEmployee, freelance: computeFreelance, margin: computeMargin,
+    interior: function () { return computeInterior(); },
+    bracketTax: bracketTax, earnedDeduction: earnedDeduction, fourInsurance: fourInsurance
+  };
+})();
+</script>
+</body>
+</html>
