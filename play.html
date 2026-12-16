@@ -591,7 +591,7 @@ a.card:hover{transform:translateY(-2px);border-color:var(--accent-line)}
       </button>
       <div class="tries" id="tries" aria-label="측정 기록"></div>
       <div class="stat-row">
-        <div class="stat"><div class="sk">평균 (5회)</div><div class="sv" id="rAvg">-<small>ms</small></div></div>
+        <div class="stat"><div class="sk" id="rAvgLabel">평균 (5회)</div><div class="sv" id="rAvg">-<small>ms</small></div></div>
         <div class="stat"><div class="sk">최고 기록</div><div class="sv" id="rBest">-<small>ms</small></div></div>
       </div>
     </div>
@@ -1247,6 +1247,7 @@ a.card:hover{transform:translateY(-2px);border-color:var(--accent-line)}
     setStage('', '👆', '탭해서 시작', '초록색으로 바뀌는 순간, 최대한 빨리!');
     renderTries();
     $('#rAvg').innerHTML = '-<small>ms</small>';
+    $('#rAvgLabel').textContent = '평균 (5회)';
     $('#rGrade').hidden = true;
     $('#rShareRow').hidden = true;
     renderGTable(-1);
@@ -1334,6 +1335,7 @@ a.card:hover{transform:translateY(-2px);border-color:var(--accent-line)}
     var best = Math.min.apply(null, valid);
     var avg = Math.round(valid.reduce(function (a, b) { return a + b; }, 0) / valid.length);
     $('#rAvg').innerHTML = avg + '<small>ms</small>';
+    $('#rAvgLabel').textContent = '평균 (' + valid.length + '회)';
     var pb = parseInt(store.get('play_best_ms') || '0', 10) || 0;
     if (!pb || best < pb) { store.set('play_best_ms', String(best)); pb = best; }
     $('#rBest').innerHTML = pb + '<small>ms</small>';
