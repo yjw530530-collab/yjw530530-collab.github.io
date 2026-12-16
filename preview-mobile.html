@@ -5,7 +5,14 @@
   .col{display:flex;flex-direction:column;gap:6px;color:#cfe;font-size:12px}
   iframe{width:390px;height:820px;border:0;border-radius:16px;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.45)}
 </style>
-<div class="col"><span>390px · 인테리어</span><iframe src="./index.html?v=5#interior"></iframe></div>
-<div class="col"><span>390px · 연봉</span><iframe src="./index.html?v=5#salary"></iframe></div>
-<div class="col"><span>390px · 마진</span><iframe src="./index.html?v=5#margin"></iframe></div>
+<div class="col"><span>390px · 인테리어 결과</span><iframe data-y="1250" src="./index.html?v=6#interior"></iframe></div>
+<div class="col"><span>390px · 연봉 결과</span><iframe data-y="700" src="./index.html?v=6#salary"></iframe></div>
+<div class="col"><span>390px · 마진 결과</span><iframe data-y="760" src="./index.html?v=6#margin"></iframe></div>
+<script>
+document.querySelectorAll('iframe').forEach(function(f){
+  f.addEventListener('load', function(){
+    try{ f.contentWindow.scrollTo(0, parseInt(f.dataset.y,10)||0); }catch(e){}
+  });
+});
+</script>
 </html>
