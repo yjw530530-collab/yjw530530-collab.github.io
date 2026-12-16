@@ -1,23 +1,37 @@
-# 올인원 계산기 — 무료 웹툴 3종
+# 올인원 스튜디오 — 무료 계산기 3종 + 통합 유입 허브
 
 인테리어 평당 견적 · 연봉/프리랜서 실수령액 · 스마트스토어·쿠팡 마진 계산기를 한 페이지에 담은
-**단일 HTML 정적 사이트**입니다. 외부 CDN·프레임워크·서버가 필요 없습니다.
+**무료 계산기 사이트**와, 모든 수익 채널을 단계별(① 상담·견적 → ② 전자책 → ③ 디지털 템플릿·스티커 → ④ 무료 계산기·생활꿀템)로
+연결한 **통합 유입 허브(`hub.html`)**입니다. 외부 CDN·프레임워크·서버가 필요 없습니다.
 
 > **라이브 주소: https://yjw530530-collab.github.io/**
+> **통합 허브: https://yjw530530-collab.github.io/hub.html**
 > GitHub Pages(저장소 `yjw530530-collab.github.io`, 브랜치 `main` / root)로 배포되어 있습니다.
 
 ```
 webtool-site/
-├── index.html   ← 사이트 전체 (CSS·JS 포함, 이 파일 하나로 동작)
-├── og.png       ← 카톡·SNS 공유 썸네일 (1200×630)
+├── index.html   ← 무료 계산기 3종 (CSS·JS 포함, 이 파일 하나로 동작)
+├── hub.html     ← 통합 유입 허브 (단계별 카드 UI · SEO/OG · 다크/라이트)
+├── og.png       ← 계산기 페이지 공유 썸네일 (1200×630)
+├── hub-og.png   ← 통합 허브 공유 썸네일 (1200×630, make_hub_og.py로 생성)
 ├── robots.txt
 ├── sitemap.xml
 └── README.md
 ```
 
+## 0. 통합 유입 허브(`hub.html`) 구성
+
+- **헤더**: 올인원 스튜디오 · 양재욱 (인테리어·집수리 · 디지털 템플릿 · 전자책 · 생활꿀템)
+- **① 집수리·인테리어 상담**: 크몽 `@올인원리모델링`, 당근 비즈니스 「올인원리모델링」
+- **② 전자책·실전 매뉴얼**: 유페이퍼 작가 `allinonemodeling` — 1호 「인테리어 견적 손해 안 보는 법」(bookKey 358789), 2호 세금 정리 노트, 3호 소수리 매뉴얼
+- **③ 디지털 템플릿·오디오팩·스티커**: MDMarket(딥워크 스튜디오, 6종) · Gumroad(3종) · 미리캔버스 디자인허브(`yangjaeug`) · LINE/OGQ(준비 중) · 오디오팩(준비 중)
+- **④ 무료 계산기·생활꿀템**: 계산기 3종(`./#interior` 등) · 스마트스토어 「행복을 나누다」(`smartstore.naver.com/wodnr`) · 쿠팡파트너스 추천템 2종 · 유튜브 `@ssulmorelab` · 인스타 `@coupang_hottem_lab` · `@jachwi_hottem_lab`
+- 계산기 결과 영역 하단에는 계산 결과와 이어지는 추천 카드가 계산기별로 다르게 연결됩니다(인테리어 → 크몽·전자책 1호·당근, 실수령 → 전자책 2호·프리랜서 템플릿, 마진 → 스마트스토어·MDMarket·Gumroad).
+
 ## 1. 바로 열어보기
 
 `index.html`을 더블클릭하면 브라우저에서 바로 열립니다(인터넷 없이도 계산 가능).
+`hub.html`도 같은 폴더에서 바로 열립니다.
 
 ## 2. GitHub Pages로 무료 배포
 
@@ -37,10 +51,17 @@ webtool-site/
 ```js
 var CONFIG = {
   links: {
-    kmong:    'https://kmong.com/@올인원리모델링',   // 크몽 전문가 페이지
-    ebook:    'https://allinonemodeling.upaper.kr',  // 유페이퍼 작가 페이지
-    coupang:  'https://partners.coupang.com/',       // ← 쿠팡파트너스 링크로 교체
-    mdmarket: 'https://md-marketplace.com/'          // ← MDMarket 프롬프트 스토어
+    kmong:         'https://kmong.com/@올인원리모델링',                       // 크몽 전문가 페이지
+    daangn:        'https://business.daangn.com',                             // 당근 비즈니스
+    ebook:         'https://allinonemodeling.upaper.kr',                      // 유페이퍼 작가 페이지
+    ebook1:        'https://allinonemodeling.upaper.kr',                      // 전자책 1호
+    ebook2:        'https://allinonemodeling.upaper.kr',                      // 전자책 2호
+    mdmarket:      'https://md-marketplace.com/products/detail-page-copy-12blocks',
+    mdmarket_docs: 'https://md-marketplace.com/products/freelancer-proposal-invoice-templates',
+    gumroad:       'https://deepworkstudiohq.gumroad.com',
+    smartstore:    'https://smartstore.naver.com/wodnr',                      // 스마트스토어 행복을 나누다
+    coupang:       'https://link.coupang.com/a/jwEHdCwplQ',                   // 쿠팡파트너스 추천템
+    hub:           'hub.html'                                                 // 통합 허브
   },
   adsense: {
     client: '',                    // 예: 'ca-pub-1234567890123456'
