@@ -1365,7 +1365,7 @@ const BENEFIT={
 function isSpec(t){
   const n=normKey(t);
   if(!n) return true;
-  if(/^[0-9]+(\.[0-9]+)?(ml|l|g|kg|cm|mm|m|w|mah|개|매|롤|봉|포|장|병|쌍|인치|호|%|종|입|단|겹)$/i.test(n)) return true;
+  if(/^[0-9]+(\.[0-9]+)?(ml|l|g|kg|cm|mm|m|w|mah|개|개입|매|롤|봉|포|장|병|쌍|인치|호|%|종|입|단|겹|팩|박스|통|정|묶음|세트|매입)$/i.test(n)) return true;
   if(/^[0-9]+$/.test(n)) return true;
   if(STOP.mod.some(w=>normKey(w)===n)) return true;
   if(STOP.mat.some(w=>normKey(w)===n)) return true;
@@ -1382,8 +1382,7 @@ function splitName(name,cat){
   let head='';
   if(cand.length){
     const maxLen=Math.max.apply(null,cand.map(t=>t.length));
-    const thr=Math.max(2,maxLen-1);
-    for(let i=cand.length-1;i>=0;i--){ if(cand[i].length>=thr){ head=cand[i]; break; } }
+    for(let i=cand.length-1;i>=0;i--){ if(cand[i].length===maxLen){ head=cand[i]; break; } }
     if(!head) head=cand[cand.length-1];
   }
   if(!head&&raw.length) head=raw[raw.length-1];
