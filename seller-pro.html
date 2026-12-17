@@ -1401,7 +1401,7 @@ function splitName(name,cat){
 }
 function headAlternatives(head,cat){
   const syn=[head];
-  Object.entries(SYN).forEach(([k,v])=>{ if(normKey(head).indexOf(normKey(k))>=0) v.forEach(x=>{ if(x!==head&&normKey(head).indexOf(normKey(x))<0&&!syn.includes(x)) syn.push(x); }); });
+  Object.entries(SYN).forEach(([k,v])=>{ if(normKey(head).indexOf(normKey(k))>=0) v.forEach(x=>{ if(x!==head&&normKey(head).indexOf(normKey(x))<0&&!isSpec(x)&&!syn.includes(x)) syn.push(x); }); });
   const catHeads=(CAT_HEADS[cat]||[]).slice();
   if(!catHeads.length){
     Object.values(CAT_HEADS).forEach(arr=>{ if(arr.some(a=>normKey(head).indexOf(normKey(a))>=0||normKey(a).indexOf(normKey(head))>=0)) arr.forEach(x=>{ if(!catHeads.includes(x)) catHeads.push(x); }); });
