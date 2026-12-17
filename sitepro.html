@@ -849,8 +849,8 @@ function calcFurniture(input) {
   var hwCost = hw.reduce(function (s, x) { return s + x.amount; }, 0);
 
   // 인건비
-  var days = cond.days ? num(cond.days, 1) : Math.max(1, Math.ceil(orderCount / 8) + (cond.move ? 0.5 : 0) + (cond.demo ? 0.5 : 0));
-  days = Math.ceil(days);
+  // 인건비: 인일(person-day) 기준. 판재 1장당 0.125일 × 인원, 최소 0.5일
+  var days = cond.days ? num(cond.days, 1) : Math.max(0.5, Math.round(orderCount * 0.125 * 2) / 2 + (cond.move ? 0.5 : 0) + (cond.demo ? 0.5 : 0));
   var crew = Math.max(1, num(cond.crew, 0) || SP.LABOR.crew);
   var laborCost = SP.LABOR.daily * crew * days;
 
@@ -1252,7 +1252,7 @@ function renderFurnitureResult(r) {
     '<li>총 판재 면적 ' + num(r.areaTotal, 2) + '㎡ · 엣지 테이프 ' + num(r.edgeM, 1) + 'm (부품 둘레 합 × 1.1 여유)</li>' +
     '<li>경첩 ' + r.hingeCount + '개 (문짝당 2개, 높이 1500mm 초과 3개) · 레일 ' + r.drawerCount + '조 · 손잡이 ' + r.handleCount + '개 · 슬라이딩 레일 ' + r.slideSets + '세트</li>' +
     '<li>행거봉 ' + num(r.rodM, 1) + 'm (칸 폭 − 40mm × 칸 수)</li>' +
-    '<li>인건비 일수 = 판재 ' + r.orderCount + '장 ÷ 8 (올림) + 이전설치·철거 가산, 현재 ' + r.labor.days + '일</li>' +
+    '<li>인건비 = 일당 ' + won(r.labor.daily) + '원 × ' + r.labor.crew + '인 × ' + r.labor.days + '일 (자동: 판재 ' + r.orderCount + '장 × 0.125일, 최소 0.5일)</li>' +
     '<li>출장비 = (거리 ' + won(r.dealing.km) + 'km − ' + SP.COND.freeKm + 'km) × 2 × ' + won(SP.COND.perKm) + '원 = ' + won(r.dealing.travel) + '원</li>' +
     '<li>양중비 = ' + (r.dealing.elevator ? '엘리베이터 있음 → 0원' : '(층수 ' + won(r.dealing.floors) + ' − 1) × ' + won(SP.COND.liftPerFloor) + '원 = ' + won(r.dealing.lift) + '원') + '</li>' +
     '<li>판매가 = 원가 ' + won(r.subtotal) + ' × (1 + ' + num(r.marginRate * 100, 2) + '%) = ' + won(r.sales) + '원</li>' +
