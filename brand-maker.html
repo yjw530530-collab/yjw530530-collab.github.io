@@ -480,8 +480,8 @@ function logoVertical(S, p){
   const en = (S.brandEn || '').trim();
   const slogan = (S.slogan || '').trim();
   const nameSize = fitSize(name, 510, 86, m.ls + 1);
-  let out = markBadge(S, p, 300, 196, 236, S.mood);
-  let y = 384;
+  let out = markBadge(S, p, 300, 186, 224, S.mood);
+  let y = 392;
   out += T(name, {x:300, y, size:nameSize, fill:p.ink, anchor:'middle', mood:S.mood, weight:m.weight, ls:m.ls + 1});
   if (en){
     y += 48;
@@ -492,7 +492,7 @@ function logoVertical(S, p){
     out += T(slogan, {x:300, y, size:24, fill:p.muted, anchor:'middle', mood:S.mood, weight:500, ls:0, fake:false, font:FONTS.sans});
   }
   if (!en && !slogan){
-    out += `<rect x="270" y="422" width="60" height="5" rx="2.5" fill="${p.accent}"/>`;
+    out += `<rect x="270" y="430" width="60" height="5" rx="2.5" fill="${p.accent}"/>`;
   }
   return svgWrap(W, H, `0 0 ${W} ${H}`, out);
 }
@@ -565,12 +565,13 @@ function logoMonogram(S, p){
   const slogan = (S.slogan || '').trim();
   const ini = initials(S);
   const box = 190, bx = 52, by = 55;
-  const mc = markColors(p, S.mood);
+  const boxFill = (S.mood === 'cute' || S.mood === 'bold') ? p.accent : p.main;
+  const boxText = onColor(boxFill);
   const rx = Math.min(36, m.radius * 0.7);
-  let out = `<rect x="${bx}" y="${by}" width="${box}" height="${box}" rx="${rx}" fill="${mc.fill}"/>`;
+  let out = `<rect x="${bx}" y="${by}" width="${box}" height="${box}" rx="${rx}" fill="${boxFill}"/>`;
   if (S.mood === 'premium') out += `<rect x="${bx + 12}" y="${by + 12}" width="${box - 24}" height="${box - 24}" rx="4" fill="none" stroke="${p.accent}" stroke-width="2.5"/>`;
   const iniSize = fitSize(ini, box * 0.62, 104, 2);
-  out += T(ini, {x:bx + box / 2, y:by + box / 2 + iniSize * 0.35, size:iniSize, fill:mc.icon, anchor:'middle', mood:S.mood, weight:900, ls:2, font:FONTS[m.font]});
+  out += T(ini, {x:bx + box / 2, y:by + box / 2 + iniSize * 0.35, size:iniSize, fill:boxText, anchor:'middle', mood:S.mood, weight:900, ls:2, font:FONTS[m.font]});
   const bxText = 286, maxW = 586;
   const nameSize = fitSize(name, maxW, 90, m.ls + 1);
   const nameY = (en || slogan) ? (en ? (slogan ? 140 : 152) : 158) : 176;
@@ -618,7 +619,8 @@ function cardFront(S, p, bleed){
   const name = S.brand || '상호명';
   const en = (S.brandEn || '').trim();
   const bandW = 28;
-  let out = `<rect x="${g.bleedX}" y="${g.bleedY}" width="${g.bleedW}" height="${g.bleedH}" fill="${p.bg}"/>`;
+  let out = (bleed ? `<rect x="0" y="0" width="${g.pageW}" height="${g.pageH}" fill="#ffffff"/>` : '') +
+    `<rect x="${g.bleedX}" y="${g.bleedY}" width="${g.bleedW}" height="${g.bleedH}" fill="${p.bg}"/>`;
   /* 왼쪽 컬러 밴드 */
   out += `<rect x="${g.off + g.ext}" y="${g.off + g.ext}" width="${bandW - g.ext}" height="${g.H + g.bl * 2}" fill="${p.main}"/>`;
   /* 밴드 위 아이콘 */
@@ -645,7 +647,8 @@ function cardFront(S, p, bleed){
   contact.slice(0, 3).forEach((t, i) => {
     out += T(t, {x, y:cy + i * 3.6, size:fitSize(t, maxW, 2.45, 0), fill:p.ink, opacity: i === 0 ? 0.9 : 0.72, mood:S.mood, weight:600, ls:0, fake:false, font:FONTS.sans});
   });
-  return svgWrap(g.pageW + 'mm', g.pageH + 'mm', `0 0 ${g.pageW} ${g.pageH}`, cardMarks(g) + `<g transform="translate(${g.off} ${g.off})">${out}</g>`);
+  const cdefs = bleed ? `<clipPath id="bmClipCardF"><rect x="${g.bleedX}" y="${g.bleedY}" width="${g.bleedW}" height="${g.bleedH}"/></clipPath>` : '';
+  return svgWrap(g.pageW + 'mm', g.pageH + 'mm', `0 0 ${g.pageW} ${g.pageH}`, cardMarks(g) + `<g transform="translate(${g.off} ${g.off})"${bleed ? ' clip-path="url(#bmClipCardF)"' : ''}>${out}</g>`, cdefs);
 }
 
 function cardBack(S, p, bleed){
@@ -653,7 +656,8 @@ function cardBack(S, p, bleed){
   const name = S.brand || '상호명';
   const en = (S.brandEn || '').trim();
   const slogan = (S.slogan || '').trim();
-  let out = `<rect x="${g.bleedX}" y="${g.bleedY}" width="${g.bleedW}" height="${g.bleedH}" fill="${p.main}"/>`;
+  let out = (bleed ? `<rect x="0" y="0" width="${g.pageW}" height="${g.pageH}" fill="#ffffff"/>` : '') +
+    `<rect x="${g.bleedX}" y="${g.bleedY}" width="${g.bleedW}" height="${g.bleedH}" fill="${p.main}"/>`;
   /* 장식 원 */
   out += `<circle cx="${g.off + 86}" cy="${g.off + 4}" r="24" fill="none" stroke="${p.accent}" stroke-width="0.5" opacity="0.55"/>`;
   out += `<circle cx="${g.off + 86}" cy="${g.off + 4}" r="15" fill="none" stroke="${p.accent}" stroke-width="0.5" opacity="0.35"/>`;
@@ -669,7 +673,8 @@ function cardBack(S, p, bleed){
   foot.slice(0, 2).forEach((t, i) => {
     out += T(t, {x:cx, y:g.off + 45.2 + i * 2.7, size:fitSize(t, 80, 2.0, 0), fill:p.onMain, anchor:'middle', opacity:0.72, mood:S.mood, weight:500, ls:0, fake:false, font:FONTS.sans});
   });
-  return svgWrap(g.pageW + 'mm', g.pageH + 'mm', `0 0 ${g.pageW} ${g.pageH}`, cardMarks(g) + `<g transform="translate(${g.off} ${g.off})">${out}</g>`);
+  const cdefs = bleed ? `<clipPath id="bmClipCardB"><rect x="${g.bleedX}" y="${g.bleedY}" width="${g.bleedW}" height="${g.bleedH}"/></clipPath>` : '';
+  return svgWrap(g.pageW + 'mm', g.pageH + 'mm', `0 0 ${g.pageW} ${g.pageH}`, cardMarks(g) + `<g transform="translate(${g.off} ${g.off})"${bleed ? ' clip-path="url(#bmClipCardB)"' : ''}>${out}</g>`, cdefs);
 }
 
 /* ---- 전단 A5 148×210mm ---- */
@@ -684,7 +689,8 @@ function flyerSVG(S, p, bleed){
   const slogan = (S.slogan || '').trim();
   const items = parseItems(S.items);
   const ind = INDUSTRIES[S.industry] || INDUSTRIES.etc;
-  let out = `<rect x="${off + ext}" y="${off + ext}" width="${W + bl * 2}" height="${H + bl * 2}" fill="${p.bg}"/>`;
+  let out = (bleed ? `<rect x="0" y="0" width="${pageW}" height="${pageH}" fill="#ffffff"/>` : '') +
+    `<rect x="${off + ext}" y="${off + ext}" width="${W + bl * 2}" height="${H + bl * 2}" fill="${p.bg}"/>`;
   /* 상단 히어로 */
   const heroTop = off + ext, heroH = 95 - ext;
   out += `<rect x="${off + ext}" y="${heroTop}" width="${W + bl * 2}" height="${heroH}" fill="${p.main}"/>`;
@@ -728,8 +734,9 @@ function flyerSVG(S, p, bleed){
   if (line2) out += T(line2, {x:off + 74, y:off + 201.8, size:fitSize(line2, 124, 3.1, 0), fill:p.onMain, anchor:'middle', opacity:0.86, mood:S.mood, weight:500, ls:0, fake:false, font:FONTS.sans});
   const line3 = [S.web, S.email].filter(Boolean).join('  ·  ');
   if (line3) out += T(line3, {x:off + 74, y:off + 206.2, size:fitSize(line3, 124, 3.0, 0), fill:p.accent, anchor:'middle', mood:S.mood, weight:600, ls:0, fake:false, font:FONTS.sans});
-  const defs = `<clipPath id="bmHeroClip"><rect x="${off + ext}" y="${heroTop}" width="${W + bl * 2}" height="${heroH}"/></clipPath>`;
-  return svgWrap(pageW + 'mm', pageH + 'mm', `0 0 ${pageW} ${pageH}`, `<g transform="translate(${off} ${off})">${out}</g>`, defs);
+  const defs = `<clipPath id="bmHeroClip"><rect x="${off + ext}" y="${heroTop}" width="${W + bl * 2}" height="${heroH}"/></clipPath>` +
+    (bleed ? `<clipPath id="bmClipFlyer"><rect x="${off + ext}" y="${off + ext}" width="${W + bl * 2}" height="${H + bl * 2}"/></clipPath>` : '');
+  return svgWrap(pageW + 'mm', pageH + 'mm', `0 0 ${pageW} ${pageH}`, `<g transform="translate(${off} ${off})"${bleed ? ' clip-path="url(#bmClipFlyer)"' : ''}>${out}</g>`, defs);
 }
 
 /* ---- 메뉴판·가격표 A4 210×297mm ---- */
@@ -743,10 +750,11 @@ function menuSVG(S, p, bleed){
   const en = (S.brandEn || '').trim();
   const items = parseItems(S.items).slice(0, 12);
   const ind = INDUSTRIES[S.industry] || INDUSTRIES.etc;
-  let out = `<rect x="${off + ext}" y="${off + ext}" width="${W + bl * 2}" height="${H + bl * 2}" fill="${p.bg}"/>`;
+  let out = (bleed ? `<rect x="0" y="0" width="${pageW}" height="${pageH}" fill="#ffffff"/>` : '') +
+    `<rect x="${off + ext}" y="${off + ext}" width="${W + bl * 2}" height="${H + bl * 2}" fill="${p.bg}"/>`;
   /* 헤더 */
-  out += `<rect x="${off + ext}" y="${off + ext}" width="${W + bl * 2}" height="${64 + (bleed ? bl : 0)}" fill="${p.main}"/>`;
-  out += `<circle cx="${off + 2}" cy="${off + 62}" r="30" fill="${p.accent}" opacity="0.12"/>`;
+  out += `<rect x="${off + ext}" y="${off + ext}" width="${W + bl * 2}" height="${64 - ext}" fill="${p.main}"/>`;
+  out += `<circle cx="${off + 6}" cy="${off + 6}" r="34" fill="${p.accent}" opacity="0.14"/>`;
   out += iconSVG(S._icon, off + 18, off + 19, 26, p.onMain, m.sw + 1.1);
   const nmSize = fitSize(name, 108, 10.5, 0.5);
   out += T(name, {x:off + 50, y:off + 33.5, size:nmSize, fill:p.onMain, mood:S.mood, weight:m.weight, ls:0.5 + m.ls * 0.4});
@@ -783,7 +791,8 @@ function menuSVG(S, p, bleed){
   const l3 = [S.web, S.email].filter(Boolean).join('  ·  ');
   if (l3) out += T(l3, {x:off + 105, y:off + 282.4, size:fitSize(l3, 170, 3.5, 0), fill:p.accent, anchor:'middle', mood:S.mood, weight:600, ls:0, fake:false, font:FONTS.sans});
   out += T('가격은 매장 사정에 따라 변동될 수 있습니다.', {x:off + 105, y:off + 290, size:2.9, fill:p.onMain, anchor:'middle', opacity:0.55, mood:S.mood, weight:500, ls:0, fake:false, font:FONTS.sans});
-  return svgWrap(pageW + 'mm', pageH + 'mm', `0 0 ${pageW} ${pageH}`, `<g transform="translate(${off} ${off})">${out}</g>`);
+  const cdefs = bleed ? `<clipPath id="bmClipMenu"><rect x="${off + ext}" y="${off + ext}" width="${W + bl * 2}" height="${H + bl * 2}"/></clipPath>` : '';
+  return svgWrap(pageW + 'mm', pageH + 'mm', `0 0 ${pageW} ${pageH}`, `<g transform="translate(${off} ${off})"${bleed ? ' clip-path="url(#bmClipMenu)"' : ''}>${out}</g>`, cdefs);
 }
 
 /* ---- SNS 프로필 1080×1080 ---- */
