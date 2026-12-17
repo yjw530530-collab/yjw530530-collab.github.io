@@ -1425,18 +1425,22 @@ function buildSeo(name,cat){
     seen.add(t); out.push(t);
   };
   const a1=cleanAttrs[0]||'', a2=cleanAttrs[1]||'', a3=cleanAttrs[2]||'';
-  // 1) 핵심 키워드 + 속성 조합 (검색량이 큰 순)
+  const sp1=cleanSpecs[0]||'', sp2=cleanSpecs[1]||'';
+  // 1) 핵심 키워드 + 속성·스펙 조합 (검색량이 큰 순)
   push(heads[0]);
   if(a1) push(a1+heads[0]);
+  if(sp1) push(sp1+heads[0]);
   if(a2) push(a2+heads[0]);
+  if(sp2) push(sp2+heads[0]);
   if(a3) push(a3+heads[0]);
   // 2) 같은 품목 동의어
-  heads.slice(1,3).forEach(h=>{ push(h); if(a1) push(a1+h); });
+  heads.slice(1,3).forEach(h=>{ push(h); if(a1) push(a1+h); if(sp1) push(sp1+h); });
   // 3) 구매 의도 수식어
   ['추천','인기','가성비','세트','선물','후기'].forEach(s=>push(heads[0]+s));
-  if(a1){ push(a1+heads[0]+'추천'); }
-  // 4) 스펙 조합 (수량·사이즈)
-  cleanSpecs.slice(0,3).forEach(sp=>{ push(heads[0]+sp); if(a1) push(a1+heads[0]+sp); });
+  if(a1) push(a1+heads[0]+'추천');
+  // 4) 스펙 + 속성 결합 / 수량·사이즈
+  if(sp1&&a1) push(sp1+a1+heads[0]);
+  cleanSpecs.slice(0,3).forEach(sp=>push(heads[0]+sp));
   // 5) 카테고리 대표어는 단독으로만
   catHeads.slice(0,3).forEach(h=>push(h));
   if(cat) push(cat+' '+heads[0]);
@@ -1448,14 +1452,19 @@ function buildSeo(name,cat){
     const a=cleanAttrs[out.length%cleanAttrs.length];
     push(a+heads[0]+'세트'); push(a+heads[0]+'선물'); push(heads[0]+a+'추천');
   }
-  // 제목 3안
+  // 제목 3안 — 원래 단어 순서를 살려 읽기 쉽게
   const T=[];
   const join=(arr)=>arr.filter(Boolean).join(' ').replace(/\s+/g,' ').trim();
   const cut=(s,n)=>s.length<=n?s:s.slice(0,n-1).trim()+'…';
-  const specPart=cleanSpecs.slice(0,2).join(' ');
-  T.push({label:'검색 최적형 · 핵심 키워드 앞배치', text:cut(join([heads[0],a1,specPart,a2]),100)});
-  T.push({label:'클릭 유도형 · 혜택 + 특징', text:cut(join([(BENEFIT[cat]||'매일 쓰는'),heads[0],a2,a1]),100)});
-  T.push({label:'정보형 · 스펙 나열', text:cut(join([heads[0],a1,specPart,cat?('| '+cat):'']),100)});
+  const cleanTok=t=>clean(t);
+  const base=join(raw.map(cleanTok).filter(t=>t).slice(0,6))||heads[0];
+  const withBanned=base.replace(/\s+/g,' ').trim();
+  T.push({label:'검색 최적형 · 키워드 자연 배치', text:cut(withBanned,100)});
+  T.push({label:'클릭 유도형 · 혜택 + 특징', text:cut(join([(BENEFIT[cat]||'데일리'),withBanned]),100)});
+  const t3tail=[sp2, cat?('| '+cat):''].filter(Boolean).join(' ');
+  let t3=join([withBanned,t3tail]);
+  if(t3===withBanned) t3=join([withBanned,(heads[1]||heads[0]+'추천')]);
+  T.push({label:'정보형 · 스펙·카테고리 포함', text:cut(t3,100)});
   return {tags:out.slice(0,20),titles:T,bans,head,attrs:cleanAttrs,specs:cleanSpecs};
 }
 
