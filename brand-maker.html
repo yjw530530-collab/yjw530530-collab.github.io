@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>브랜드메이커 — 소상공인 브랜딩 세트 생성기 (로고·명함·전단·메뉴판·SNS·간판)</title>
+<meta name="description" content="상호와 업종을 넣으면 로고 5안, 명함(90×50mm 양면), 전단(A5), 메뉴판(A4), SNS 프로필·커버, 간판 시안이 같은 색·서체로 한 번에 만들어지는 브라우저 템플릿 엔진. 설치·회원가입·서버 전송 없음.">
+<style>
+:root{
+  --ink:#14161a; --muted:#667085; --line:#e7e2d8; --bg:#f6f4ee; --card:#fff;
+  --brand:#1f6f5c; --brand-d:#0f4238; --accent:#d9a441;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;
+  font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+
+.top{
+  position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  height:60px; padding:0 20px; background:rgba(255,255,255,.94); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.brandmark{display:flex; align-items:center; gap:10px; min-width:0}
+.brandmark .mk{width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center;flex:none}
+.brandmark .mk svg{width:20px;height:20px}
+.brandmark b{font-size:17px; letter-spacing:-.2px}
+.brandmark small{color:var(--muted); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.top-actions{display:flex; gap:8px; flex:none}
+.btn{border:1px solid var(--line); background:#fff; border-radius:10px; padding:8px 12px; font-weight:600; font-size:13px}
+.btn:hover{border-color:#c9c2b4}
+.btn.primary{background:var(--brand); border-color:var(--brand); color:#fff}
+.btn.primary:hover{background:var(--brand-d)}
+.btn.sm{padding:6px 10px; font-size:12px; border-radius:8px}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.5; cursor:default}
+
+.layout{display:grid; grid-template-columns:390px minmax(0,1fr); height:calc(100vh - 60px)}
+.panel{overflow-y:auto; padding:16px 16px 40px; border-right:1px solid var(--line); background:#fff}
+.sec{border:1px solid var(--line); border-radius:var(--radius); padding:14px; margin-bottom:12px; background:var(--card)}
+.sec h3{margin:0 0 10px; font-size:13px; font-weight:800; letter-spacing:.2px; display:flex; align-items:center; gap:6px}
+.sec h3 .n{width:18px;height:18px;border-radius:50%;background:var(--brand);color:#fff;font-size:11px;display:grid;place-items:center}
+.row{display:flex; gap:8px}
+.row>*{flex:1; min-width:0}
+.field{margin-bottom:10px}
+.field:last-child{margin-bottom:0}
+.field label{display:block; font-size:12px; color:var(--muted); font-weight:600; margin-bottom:4px}
+.in{width:100%; border:1px solid var(--line); border-radius:9px; padding:8px 10px; background:#fff; outline:none}
+.in:focus{border-color:var(--brand); box-shadow:0 0 0 3px rgba(31,111,92,.12)}
+select.in{appearance:none; background-image:linear-gradient(45deg,transparent 50%,#888 50%),linear-gradient(135deg,#888 50%,transparent 50%); background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%; background-size:5px 5px; background-repeat:no-repeat; padding-right:28px}
+textarea.in{resize:vertical; min-height:112px; line-height:1.55; font-size:13px}
+.hint{font-size:11.5px; color:var(--muted); margin-top:4px}
+
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 11px; font-size:12.5px; font-weight:600}
+.chip.on{background:var(--ink); border-color:var(--ink); color:#fff}
+
+.swatches{display:flex; flex-wrap:wrap; gap:8px}
+.sw{width:34px;height:34px;border-radius:9px;border:2px solid transparent; padding:0; position:relative; overflow:hidden}
+.sw.on{border-color:var(--ink); box-shadow:0 0 0 2px #fff inset}
+.sw i{position:absolute; inset:0; display:block}
+.sw i.b{clip-path:polygon(100% 0,100% 100%,0 100%)}
+.colors{display:flex; gap:8px; align-items:center; margin-top:8px}
+.colors input[type=color]{width:38px;height:34px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:2px; cursor:pointer}
+.colors label{font-size:11.5px; color:var(--muted)}
+
+.stage{overflow-y:auto; padding:18px 22px 60px; background:
+  radial-gradient(circle at 1px 1px, rgba(20,22,26,.07) 1px, transparent 0) 0 0/18px 18px, var(--bg);
+}
+.tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; position:sticky; top:0; z-index:10; padding:6px 0}
+.tab{border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 14px; font-weight:700; font-size:13px}
+.tab.on{background:var(--ink); color:#fff; border-color:var(--ink)}
+.pv{display:flex; flex-direction:column; gap:18px}
+.grid2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+.grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+.card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px; box-shadow:0 8px 30px rgba(20,22,26,.05)}
+.card .cap{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px}
+.card .cap b{font-size:13px}
+.card .cap span{font-size:11.5px; color:var(--muted)}
+.card .acts{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap}
+.frame{border-radius:12px; padding:16px; display:grid; place-items:center; min-height:120px; overflow:auto; background:#f1efe8}
+.frame.checker{background:
+  linear-gradient(45deg,#e9e6dd 25%,transparent 25%) 0 0/16px 16px,
+  linear-gradient(-45deg,#e9e6dd 25%,transparent 25%) 0 8px/16px 16px,
+  linear-gradient(45deg,transparent 75%,#e9e6dd 75%) 8px -8px/16px 16px,
+  linear-gradient(-45deg,transparent 75%,#e9e6dd 75%) -8px 0/16px 16px, #faf9f5}
+.frame svg{display:block; height:auto; max-width:100%; width:100%}
+.frame.doc svg{width:auto; max-height:78vh; max-width:100%}
+.lead{background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 20px}
+.lead h2{margin:0 0 6px; font-size:18px; letter-spacing:-.3px}
+.lead p{margin:0; color:var(--muted); font-size:13px}
+.specline{font-size:12px; color:var(--muted); margin-top:8px; line-height:1.6}
+.note{font-size:12px; color:var(--muted)}
+.badge{display:inline-block; font-size:11px; font-weight:700; color:var(--brand); background:rgba(31,111,92,.09); padding:2px 8px; border-radius:999px}
+
+footer.site{padding:20px 22px; color:var(--muted); font-size:12px; border-top:1px solid var(--line); background:#fff}
+.dlbox{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+
+@media (max-width: 980px){
+  .layout{grid-template-columns:1fr; height:auto}
+  .panel{border-right:0; border-bottom:1px solid var(--line)}
+  .stage{overflow:visible}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .top .brandmark small{display:none}
+  .frame.doc svg{max-height:none}
+}
+@media print{ .top,.panel,.tabs,footer.site{display:none} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brandmark">
+    <span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="#fff"/><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#fff" stroke-width="1.6" transform="rotate(-30 12 12)"/></svg></span>
+    <b>브랜드메이커</b>
+    <small>소상공인 브랜딩 세트 생성기 · 로고 · 명함 · 전단 · 메뉴판 · SNS · 간판</small>
+  </div>
+  <div class="top-actions">
+    <button class="btn sm" id="btnSample" title="예시 브랜드 불러오기">예시 브랜드</button>
+    <button class="btn sm" id="btnShare" title="입력한 내용을 담은 링크 복사">공유 링크 복사</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="panel" id="panel">
+    <div class="sec">
+      <h3><span class="n">1</span>가게 기본 정보</h3>
+      <div class="field">
+        <label for="f-brand">상호명 (한글)</label>
+        <input class="in" id="f-brand" type="text" maxlength="24" placeholder="예: 달빛 커피">
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="f-brandEn">영문 상호 (선택)</label>
+          <input class="in" id="f-brandEn" type="text" maxlength="30" placeholder="DALBIT COFFEE">
+        </div>
+        <div class="field">
+          <label for="f-industry">업종</label>
+          <select class="in" id="f-industry"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-slogan">한 줄 소개 · 슬로건 (선택)</label>
+        <input class="in" id="f-slogan" type="text" maxlength="40" placeholder="동네에서 가장 따뜻한 한 잔">
+      </div>
+      <div class="field">
+        <label>분위기</label>
+        <div class="chips" id="f-mood"></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3><span class="n">2</span>색상 취향</h3>
+      <div class="swatches" id="f-presets"></div>
+      <div class="colors">
+        <input type="color" id="f-main" aria-label="대표 색상">
+        <label>대표색</label>
+        <input type="color" id="f-accent" aria-label="포인트 색상">
+        <label>포인트색</label>
+        <button class="btn sm ghost" id="btnAutoColor" type="button" title="업종·분위기에 맞는 색 자동 추천">자동 추천</button>
+      </div>
+      <div class="hint">대표색 하나만 골라도 밝은색·어두운색·배경색을 자동으로 조합합니다.</div>
+    </div>
+
+    <div class="sec">
+      <h3><span class="n">3</span>명함에 넣을 정보</h3>
+      <div class="row">
+        <div class="field"><label for="f-owner">대표자명</label><input class="in" id="f-owner" type="text" maxlength="16" placeholder="김달빛"></div>
+        <div class="field"><label for="f-title">직함</label><input class="in" id="f-title" type="text" maxlength="12" placeholder="대표"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="f-phone">전화번호</label><input class="in" id="f-phone" type="text" maxlength="20" placeholder="031-861-0000"></div>
+        <div class="field"><label for="f-hours">영업시간</label><input class="in" id="f-hours" type="text" maxlength="28" placeholder="매일 09:00 - 21:00"></div>
+      </div>
+      <div class="field"><label for="f-email">이메일 (선택)</label><input class="in" id="f-email" type="text" maxlength="40" placeholder="hello@dalbit.coffee"></div>
+      <div class="field"><label for="f-web">SNS · 웹 (선택)</label><input class="in" id="f-web" type="text" maxlength="40" placeholder="@dalbit.coffee"></div>
+      <div class="field"><label for="f-address">주소 · 위치 (선택)</label><input class="in" id="f-address" type="text" maxlength="50" placeholder="경기도 양주시 덕정동 000-00"></div>
+    </div>
+
+    <div class="sec">
+      <h3><span class="n">4</span>메뉴 · 가격 (전단·메뉴판에 사용)</h3>
+      <div class="field">
+        <textarea class="in" id="f-items" spellcheck="false" placeholder="아메리카노 | 4,000&#10;카페라떼 | 4,500"></textarea>
+        <div class="hint">한 줄에 하나 · <b>메뉴명 | 가격</b> (최대 12줄). 가격이 없으면 '문의'로 표시됩니다.</div>
+      </div>
+      <div class="row">
+        <button class="btn sm" id="btnItemsDefault" type="button">업종 기본 메뉴 채우기</button>
+        <button class="btn sm ghost" id="btnReset" type="button">입력 초기화</button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3><span class="n">5</span>출력 설정</h3>
+      <label class="row" style="align-items:center; gap:8px; font-size:13px; font-weight:600">
+        <input type="checkbox" id="f-bleed" checked style="width:16px;height:16px;flex:none">
+        명함·전단·메뉴판에 <u>재단선·블리드(3mm)</u> 포함
+      </label>
+      <div class="hint">인쇄소에 넘길 때는 켠 상태(SVG), 화면·SNS용은 끈 상태가 편합니다. 명함 완성 크기 90×50mm 기준.</div>
+    </div>
+  </aside>
+
+  <section class="stage">
+    <nav class="tabs" id="tabs"></nav>
+    <div class="pv" id="pv"></div>
+  </section>
+</div>
+
+<footer class="site">
+  <b>브랜드메이커</b> — 입력한 상호·업종·색상을 바탕으로 준비된 도형·서체·레이아웃 템플릿을 조합해 SVG를 만드는 브라우저 템플릿 엔진입니다.
+  AI 이미지 생성이 아니며, 모든 계산과 파일 생성은 이 브라우저 안에서만 이뤄지고 입력 내용은 서버로 전송되지 않습니다.
+  상표 출원·등록 여부와 인쇄 결과(색상·재단 오차)는 보장하지 않습니다.
+</footer>
+
+<script>
+/* ============================================================
+   브랜드메이커 엔진 — 입력값 → SVG (로고 5안 + 브랜딩 세트)
+   외부 라이브러리·서버·AI 이미지 없이 브라우저에서만 동작합니다.
+   ============================================================ */
+(function(global){
+'use strict';
+
+/* ---------- 공통 유틸 ---------- */
+const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+function hexToRgb(h){
+  h = String(h || '#000').trim().replace('#','');
+  if (h.length === 3) h = h.split('').map(c => c + c).join('');
+  if (!/^[0-9a-fA-F]{6}$/.test(h)) h = '000000';
+  return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+}
+function rgbToHex(r,g,b){
+  return '#' + [r,g,b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2,'0')).join('');
+}
+function mix(a, b, t){ const A = hexToRgb(a), B = hexToRgb(b); return rgbToHex(A[0]+(B[0]-A[0])*t, A[1]+(B[1]-A[1])*t, A[2]+(B[2]-A[2])*t); }
+function luminance(h){
+  const c = hexToRgb(h).map(v => { v /= 255; return v <= 0.03928 ? v/12.92 : Math.pow((v + 0.055)/1.055, 2.4); });
+  return 0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2];
+}
+function onColor(h){ return luminance(h) > 0.55 ? '#14161a' : '#ffffff'; }
+
+/* 글자 폭 어림 계산 (한글 1.0 / 영문 0.58 / 공백 0.32) */
+function textW(str, size, ls){
+  let w = 0; const s = String(str == null ? '' : str);
+  for (const ch of s){
+    const cp = ch.codePointAt(0);
+    const wide = (cp >= 0xAC00 && cp <= 0xD7A3) || (cp >= 0x3131 && cp <= 0x318E) || (cp >= 0x1100 && cp <= 0x11FF) || (cp >= 0x3000 && cp <= 0x9FFF);
+    if (ch === ' ') w += 0.32;
+    else if (wide) w += 1.0;
+    else if (/[A-Z]/.test(ch)) w += 0.66;
+    else if (/[ilI.,'!|:]/.test(ch)) w += 0.30;
+    else w += 0.58;
+  }
+  return w * size + Math.max(0, s.length - 1) * (ls || 0);
+}
+function fitSize(str, maxW, size, ls){ const w = textW(str, size, ls || 0); return (w > maxW && w > 0) ? size * maxW / w : size; }
+
+/* ---------- 서체 ---------- */
+const FONTS = {
+  sans: "'Pretendard','Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',sans-serif",
+  serif: "'Noto Serif KR','Nanum Myeongjo','Batang','Noto Serif CJK KR',serif",
+  round: "'Jua','BM JUA','Pretendard','Noto Sans KR','Malgun Gothic','Noto Sans CJK KR',sans-serif"
+};
+const MOOD_ORDER = ['simple','cute','premium','bold','friendly'];
+const MOODS = {
+  simple:   {label:'심플',   font:'sans',  weight:700, ls:0,  enLs:3, radius:16, sw:5,   kicker:'SIMPLE'},
+  cute:     {label:'귀여움', font:'round', weight:800, ls:0,  enLs:1, radius:54, sw:7,   kicker:'CUTE'},
+  premium:  {label:'고급',   font:'serif', weight:600, ls:3,  enLs:5, radius:4,  sw:3.5, kicker:'PREMIUM'},
+  bold:     {label:'강렬',   font:'sans',  weight:900, ls:-1, enLs:2, radius:8,  sw:8,   kicker:'BOLD'},
+  friendly: {label:'친근',   font:'sans',  weight:700, ls:1,  enLs:2, radius:28, sw:6,   kicker:'FRIENDLY'}
+};
+
+/* ---------- 아이콘 (100×100 기하 도형 세트) ---------- */
+const ICONS = {
+  cup: ({sw}) => `<g fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M28 40h40v18a15 15 0 0 1-15 15H43a15 15 0 0 1-15-15V40Z"/><path d="M68 46h6a9 9 0 0 1 0 18h-6"/><path d="M24 84h52"/><path d="M43 28c-4 4 4 8 0 12"/><path d="M56 26c-4 4 4 8 0 12"/></g>`,
+  bread: ({sw}) => `<g fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M20 64a20 20 0 0 1 20-20h20a20 20 0 0 1 20 20v4a8 8 0 0 1-8 8H28a8 8 0 0 1-8-8v-4Z"/><path d="M40 48l-5 18"/><path d="M52 47l-5 20"/><path d="M64 48l-5 18"/></g>`,
+  bowl: ({sw}) => `<g fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M20 52h60a30 30 0 0 1-60 0Z"/><path d="M34 86h32"/><path d="M40 24v16"/><path d="M52 20v20"/><path d="M64 24v16"/></g>`,
+  scissors: ({sw}) => `<g fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="68" r="10"/><circle cx="32" cy="32" r="10"/><path d="M39 61l37-34"/><path d="M39 39l37 34"/></g>`,
+  house: ({sw}) => `<g fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M16 50L50 22l34 28"/><path d="M27 45v33h46V45"/><path d="M43 78V59h14v19"/></g>`,
+  dumbbell: ({sw}) => `<g fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M28 50h44"/><rect x="12" y="34" width="10" height="32" rx="3"/><rect x="78" y="34" width="10" height="32" rx="3"/><rect x="24" y="27" width="7" height="46" rx="3"/><rect x="69" y="27" width="7" height="46" rx="3"/></g>`,
+  book: ({sw}) => `<g fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M50 32C42 26 30 26 20 30v46c10-4 22-4 30 2 8-6 20-6 30-2V30c-10-4-22-4-30-2Z"/><path d="M50 32v46"/></g>`,
+  paw: ({sw}) => `<g fill="currentColor" stroke="none"><circle cx="30" cy="40" r="8"/><circle cx="46" cy="28" r="8"/><circle cx="62" cy="28" r="8"/><circle cx="76" cy="40" r="8"/><path d="M50 46c14 0 25 12 22 23-2 8-11 9-15 4-3-4-11-4-14 0-4 5-13 4-15-4-3-11 8-23 22-23Z"/></g>`,
+  flower: ({sw}) => {
+    let p = '';
+    for (let i = 0; i < 6; i++){
+      const a = i * Math.PI / 3 - Math.PI / 2;
+      p += `<circle cx="${(50 + Math.cos(a) * 25).toFixed(1)}" cy="${(50 + Math.sin(a) * 25).toFixed(1)}" r="12"/>`;
+    }
+    return `<g fill="currentColor" stroke="none">${p}<circle cx="50" cy="50" r="7" fill="#ffffff" opacity="0.92"/></g>`;
+  },
+  camera: ({sw}) => `<g fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="32" width="68" height="44" rx="9"/><circle cx="50" cy="54" r="14"/><path d="M36 32l5-8h18l5 8"/><circle cx="70" cy="42" r="2.5" fill="currentColor"/></g>`,
+  music: ({sw}) => `<g fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M40 70V30l28-6v38"/><circle cx="32" cy="70" r="9" fill="currentColor"/><circle cx="60" cy="62" r="9" fill="currentColor"/></g>`,
+  code: ({sw}) => `<g fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="22" width="72" height="56" rx="10"/><path d="M40 40L28 50l12 10"/><path d="M60 40l12 10-12 10"/><path d="M46 64h8"/></g>`,
+  briefcase: ({sw}) => `<g fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="34" width="72" height="44" rx="9"/><path d="M36 34v-6a5 5 0 0 1 5-5h18a5 5 0 0 1 5 5v6"/><path d="M14 52h72"/><rect x="44" y="47" width="12" height="10" rx="3" fill="currentColor"/></g>`,
+  hanger: ({sw}) => `<g fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M50 26a8 8 0 1 1 8 8c0 5-8 5-8 11"/><path d="M50 45L17 68a4 4 0 0 0 2 8h62a4 4 0 0 0 2-8L50 45Z"/></g>`,
+  medical: ({sw}) => `<g fill="currentColor" stroke="none"><rect x="41" y="18" width="18" height="64" rx="6"/><rect x="18" y="41" width="64" height="18" rx="6"/></g>`,
+  auto: ({sw}) => `<g fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M18 58l7-18a9 9 0 0 1 8-6h34a9 9 0 0 1 8 6l7 18"/><rect x="12" y="58" width="76" height="16" rx="7"/><circle cx="32" cy="78" r="7"/><circle cx="68" cy="78" r="7"/><path d="M28 66h8"/><path d="M64 66h8"/></g>`,
+  bag: ({sw}) => `<g fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M24 38h52l6 44H18l6-44Z"/><path d="M36 38a14 14 0 0 1 28 0"/></g>`,
+  spark: ({sw}) => `<g fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="14"/><ellipse cx="50" cy="50" rx="36" ry="13" transform="rotate(-32 50 50)"/><circle cx="80" cy="30" r="5" fill="currentColor" stroke="none"/></g>`
+};
+
+/* ---------- 업종 ---------- */
+const INDUSTRIES = {
+  cafe:       {label:'카페·커피', icon:'cup', items:'아메리카노 | 4,000\n카페라떼 | 4,500\n바닐라라떼 | 5,000\n수제 에이드 | 5,500\n크루아상 | 4,000\n조각 케이크 | 6,000'},
+  bakery:     {label:'베이커리·디저트', icon:'bread', items:'소금빵 | 3,500\n크루아상 | 4,000\n바게트 | 5,000\n치즈 케이크 | 6,500\n마카롱 | 2,500\n아메리카노 | 4,000'},
+  restaurant: {label:'식당·요식업', icon:'bowl', items:'대표 정식 | 11,000\n김치찌개 | 9,000\n된장찌개 | 9,000\n제육볶음 | 11,000\n공기밥 | 1,000\n음료 | 2,000'},
+  beauty:     {label:'미용실·뷰티', icon:'scissors', items:'컷 | 25,000\n펌 | 80,000\n염색 | 70,000\n클리닉 | 30,000\n헤어 스파 | 20,000\n두피 케어 | 35,000'},
+  interior:   {label:'인테리어·시공', icon:'house', items:'도배·장판 | 견적\n시스템가구 | 견적\n드레스룸 | 견적\n주방 리모델링 | 견적\n부분 시공 | 견적\n방문 상담 | 무료'},
+  realestate: {label:'부동산', icon:'house', items:'아파트 매매 | 상담\n전월세 | 상담\n상가 임대 | 상담\n분양 권리 분석 | 상담\n시세 조사 | 무료\n방문 상담 | 예약'},
+  fitness:    {label:'헬스·PT', icon:'dumbbell', items:'1일 이용 | 10,000\n1개월 회원권 | 80,000\n3개월 회원권 | 210,000\nPT 10회 | 500,000\nPT 20회 | 950,000\n체형 분석 | 무료'},
+  academy:    {label:'학원·스터디카페', icon:'book', items:'기초반 | 120,000\n심화반 | 150,000\n1:1 과외 | 60,000\n스터디 1시간 | 2,000\n스터디 4시간 | 6,000\n월 정기권 | 80,000'},
+  pet:        {label:'반려동물', icon:'paw', items:'기본 미용 | 40,000\n스파 미용 | 65,000\n부분 미용 | 15,000\n목욕 | 25,000\n호텔 1박 | 35,000\n펫 용품 | 문의'},
+  flower:     {label:'꽃집·플라워', icon:'flower', items:'꽃다발 (소) | 20,000\n꽃다발 (대) | 45,000\n꽃바구니 | 55,000\n화분 | 25,000\n꽃 배달 | 문의\n플라워 클래스 | 50,000'},
+  studio:     {label:'사진·영상 스튜디오', icon:'camera', items:'프로필 촬영 | 80,000\n증명사진 | 20,000\n가족 사진 | 120,000\n제품 촬영 | 150,000\n숏폼 영상 | 200,000\n보정 추가 | 10,000'},
+  music:      {label:'음악·공연', icon:'music', items:'1:1 보컬 레슨 | 50,000\n작곡·편곡 | 문의\n음원 제작 | 문의\n공연 섭외 | 문의\n악기 레슨 | 40,000\n합주실 1시간 | 15,000'},
+  tech:       {label:'IT·디지털·컴퓨터', icon:'code', items:'홈페이지 제작 | 문의\n쇼핑몰 구축 | 문의\nPC 수리 | 30,000\n데이터 복구 | 문의\n유지보수 월정액 | 문의\n상담 | 무료'},
+  consulting: {label:'컨설팅·세무·법무', icon:'briefcase', items:'창업 컨설팅 | 100,000\n세무 기장 | 월 80,000\n법무 상담 | 50,000\n사업계획서 | 200,000\n정부지원 컨설팅 | 문의\n1차 상담 | 무료'},
+  fashion:    {label:'의류·패션', icon:'hanger', items:'상의 | 39,000\n원피스 | 69,000\n아우터 | 89,000\n가방 | 55,000\n액세서리 | 15,000\n수선 | 10,000'},
+  clinic:     {label:'병원·의원·약국', icon:'medical', items:'진료 | 문의\n검진 | 문의\n물리치료 | 30,000\n상담 | 무료\n예방 접종 | 문의\n영양 상담 | 20,000'},
+  auto:       {label:'자동차·정비', icon:'auto', items:'엔진오일 | 60,000\n타이어 교체 | 문의\n브레이크 점검 | 20,000\n에어컨 점검 | 30,000\n세차 | 25,000\n정기 점검 | 10,000'},
+  shop:       {label:'매장·도소매', icon:'bag', items:'대표 상품 | 문의\n신상품 | 문의\n기획전 | 문의\n배달·픽업 | 가능\n교환·환불 | 안내\n단체 주문 | 문의'},
+  etc:        {label:'기타 업종', icon:'spark', items:'대표 서비스 | 문의\n서비스 2 | 문의\n서비스 3 | 문의\n서비스 4 | 문의\n서비스 5 | 문의\n상담 | 무료'}
+};
+
+/* ---------- 색상 프리셋 ---------- */
+const PALETTES = [
+  {name:'포레스트', main:'#24523F', accent:'#D9A441'},
+  {name:'네이비',   main:'#1D3F6E', accent:'#F2B134'},
+  {name:'와인',     main:'#6B2D3B', accent:'#D9A26A'},
+  {name:'모카',     main:'#6B4A32', accent:'#D9B384'},
+  {name:'모노',     main:'#1C1C1E', accent:'#C9A227'},
+  {name:'로즈',     main:'#B4496B', accent:'#F7C9D6'},
+  {name:'민트',     main:'#1B7A6B', accent:'#F4C95D'},
+  {name:'선셋',     main:'#C9502E', accent:'#1F2A44'},
+  {name:'라벤더',   main:'#5B4B8A', accent:'#E8B4BC'},
+  {name:'올리브',   main:'#5A6B2F', accent:'#E7C873'}
+];
+
+/* ---------- 예시 브랜드 ---------- */
+const SAMPLES = [
+  {brand:'달빛 커피', brandEn:'DALBIT COFFEE', industry:'cafe', mood:'simple', main:'#24523F', accent:'#D9A441', slogan:'동네에서 가장 따뜻한 한 잔', owner:'김달빛', title:'대표', phone:'031-861-0000', email:'hello@dalbit.coffee', web:'@dalbit.coffee', address:'경기도 양주시 덕정동 123-45', hours:'매일 09:00 - 21:00'},
+  {brand:'밀과 소금', brandEn:'SALT & WHEAT', industry:'bakery', mood:'friendly', main:'#6B4A32', accent:'#D9B384', slogan:'매일 아침 구운 빵', owner:'이소금', title:'점장', phone:'031-862-1234', email:'hello@saltwheat.kr', web:'@salt.wheat', address:'경기도 양주시 평화로 100', hours:'화-일 08:00 - 20:00'},
+  {brand:'스튜디오 봄', brandEn:'STUDIO BOM', industry:'beauty', mood:'premium', main:'#6B2D3B', accent:'#D9A26A', slogan:'당신의 계절을 디자인합니다', owner:'박봄', title:'원장', phone:'031-863-5678', email:'bom@studio-bom.kr', web:'@studio.bom', address:'경기도 양주시 고읍로 22', hours:'화-토 10:00 - 20:00'},
+  {brand:'양주 골목식당', brandEn:'GOLMOK DINING', industry:'restaurant', mood:'bold', main:'#C9502E', accent:'#F4C95D', slogan:'숨은 골목, 진짜 밥집', owner:'장골목', title:'대표', phone:'031-864-9012', email:'golmok@naver.com', web:'@golmok.kitchen', address:'경기도 양주시 덕계동 55-1', hours:'매일 11:00 - 22:00'},
+  {brand:'힘찬 헬스', brandEn:'HIMCHAN GYM', industry:'fitness', mood:'bold', main:'#1D3F6E', accent:'#F2B134', slogan:'오늘 한 세트 더', owner:'최힘찬', title:'관장', phone:'031-865-3456', email:'himchan@gym.kr', web:'@himchan.gym', address:'경기도 양주시 회정동 88', hours:'월-토 06:00 - 23:00'},
+  {brand:'오늘의 꽃', brandEn:'TODAY FLOWER', industry:'flower', mood:'cute', main:'#1B7A6B', accent:'#F4C95D', slogan:'오늘을 꽃으로 기억해요', owner:'한꽃님', title:'플로리스트', phone:'031-866-7890', email:'today@flower.kr', web:'@today.flower', address:'경기도 양주시 덕정동 7-7', hours:'월-토 10:00 - 19:00'},
+  {brand:'멍멍살롱', brandEn:'MEONG SALON', industry:'pet', mood:'cute', main:'#5B4B8A', accent:'#E8B4BC', slogan:'우리 아이 첫 미용', owner:'윤멍멍', title:'원장', phone:'031-867-2222', email:'meong@salon.kr', web:'@meong.salon', address:'경기도 양주시 옥정동 31', hours:'화-일 10:00 - 19:00'},
+  {brand:'올인원 리모델링', brandEn:'ALL-IN-ONE', industry:'interior', mood:'simple', main:'#1C1C1E', accent:'#C9A227', slogan:'상담부터 시공까지 한 번에', owner:'양재욱', title:'대표', phone:'010-9837-5306', email:'yjw530530@gmail.com', web:'@올인원리모델링', address:'경기도 양주시 덕정동', hours:'상담 예약제'}
+];
+
+function defaultState(){
+  const s = Object.assign({}, SAMPLES[0]);
+  s.items = INDUSTRIES[s.industry].items;
+  s.bleed = true;
+  return s;
+}
+
+function autoColors(industry, mood){
+  const ii = Math.max(0, Object.keys(INDUSTRIES).indexOf(industry));
+  const mi = Math.max(0, MOOD_ORDER.indexOf(mood));
+  return PALETTES[(ii * 3 + mi * 2) % PALETTES.length];
+}
+
+/* ---------- 파생 팔레트 ---------- */
+function derivePalette(S){
+  const main = S.main || '#1C1C1E';
+  const accent = S.accent || autoColors(S.industry, S.mood).accent;
+  const isPremium = S.mood === 'premium';
+  return {
+    main,
+    accent,
+    dark: mix(main, '#0b0b0c', 0.52),
+    ink: '#17181a',
+    bg: isPremium ? '#F7F4EE' : '#FFFFFF',
+    soft: mix(main, '#ffffff', 0.92),
+    line: mix(main, '#ffffff', 0.78),
+    onMain: onColor(main),
+    onAccent: onColor(accent),
+    muted: mix('#17181a', '#ffffff', 0.42)
+  };
+}
+
+/* ---------- SVG 조각 도우미 ---------- */
+function T(str, o){
+  const mood = o.mood || 'simple';
+  const m = MOODS[mood] || MOODS.simple;
+  const font = o.font || FONTS[m.font] || FONTS.sans;
+  const size = o.size;
+  const weight = o.weight != null ? o.weight : m.weight;
+  const ls = o.ls != null ? o.ls : m.ls;
+  const fake = (o.fake !== false) && (m.font !== 'serif') && (weight >= 700);
+  const sw = fake ? (size * 0.024).toFixed(2) : 0;
+  const op = o.opacity != null ? ` opacity="${o.opacity}"` : '';
+  const anchor = o.anchor || 'start';
+  return `<text x="${o.x}" y="${o.y}" font-family="${font}" font-size="${size}" font-weight="${weight}" letter-spacing="${ls}" fill="${o.fill}" text-anchor="${anchor}"${sw ? ` stroke="${o.fill}" stroke-width="${sw}" paint-order="stroke fill"` : ''}${op}>${esc(str)}</text>`;
+}
+
+function iconSVG(key, x, y, size, color, sw){
+  const f = ICONS[key] || ICONS.spark;
+  const inner = f({sw: sw || 6}).replace(/currentColor/g, color);
+  return `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(size / 100).toFixed(4)})">${inner}</g>`;
+}
+
+/* 브랜드 마크(아이콘 배지) — 분위기별 모양 */
+function markShape(mood){
+  switch (mood){
+    case 'simple':   return 'soft';
+    case 'cute':     return 'circle';
+    case 'premium':  return 'ring';
+    case 'bold':     return 'soft';
+    default:         return 'circle';
+  }
+}
+function markColors(p, mood){
+  switch (mood){
+    case 'cute':    return {fill: p.accent, icon: p.onAccent};
+    case 'premium': return {fill: p.main,  icon: p.main};
+    case 'bold':    return {fill: p.accent, icon: p.onAccent};
+    case 'friendly':return {fill: p.soft,  icon: p.main};
+    default:        return {fill: p.main,  icon: p.onMain};
+  }
+}
+function markBadge(S, p, cx, cy, size, mood, forced){
+  const shape = forced || markShape(mood);
+  const mc = markColors(p, mood);
+  const r = size / 2;
+  const icw = size * 0.56;
+  let bg = '';
+  if (shape === 'circle') bg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${mc.fill}"/>`;
+  else if (shape === 'soft') bg = `<rect x="${cx - r}" y="${cy - r}" width="${size}" height="${size}" rx="${Math.min(r, r * (mood === 'bold' ? 0.16 : 0.42))}" fill="${mc.fill}"/>`;
+  else if (shape === 'ring') bg = `<circle cx="${cx}" cy="${cy}" r="${r - size * 0.035}" fill="none" stroke="${mc.fill}" stroke-width="${size * 0.055}"/>`;
+  return bg + iconSVG(S._icon, cx - icw / 2, cy - icw / 2, icw, mc.icon, MOODS[mood].sw + 0.5);
+}
+
+function initials(S){
+  const en = (S.brandEn || '').trim();
+  if (en){
+    const parts = en.split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+    return en.slice(0, 2).toUpperCase();
+  }
+  return (S.brand || 'B').slice(0, 1);
+}
+
+/* ============================================================
+   로고 5안
+   ============================================================ */
+function logoHorizontal(S, p){
+  const m = MOODS[S.mood];
+  const W = 900, H = 300;
+  const name = S.brand || '상호명';
+  const en = (S.brandEn || '').trim();
+  const slogan = (S.slogan || '').trim();
+  const blockX = 286, maxW = 586;
+  const nameSize = fitSize(name, maxW, 96, m.ls + 1);
+  const nameY = en ? (slogan ? 138 : 150) : (slogan ? 146 : 156);
+  let out = `<rect width="${W}" height="${H}" fill="none"/>`;
+  out += markBadge(S, p, 150, 150, 196, S.mood);
+  out += T(name, {x:blockX, y:nameY, size:nameSize, fill:p.ink, mood:S.mood, weight:m.weight, ls:m.ls + 1, font:FONTS[m.font]});
+  let y = nameY;
+  if (en){
+    y += 52;
+    out += T(en, {x:blockX + 3, y, size:28, fill:p.main, mood:S.mood, weight:700, ls:m.enLs + 1, fake:false});
+  }
+  if (slogan){
+    y += 46;
+    out += T(slogan, {x:blockX + 1, y, size:25, fill:p.muted, mood:S.mood, weight:500, ls:0, fake:false, font:FONTS.sans});
+  }
+  return svgWrap(W, H, `0 0 ${W} ${H}`, out);
+}
+
+function logoVertical(S, p){
+  const m = MOODS[S.mood];
+  const W = 600, H = 600;
+  const name = S.brand || '상호명';
+  const en = (S.brandEn || '').trim();
+  const slogan = (S.slogan || '').trim();
+  const nameSize = fitSize(name, 510, 86, m.ls + 1);
+  let out = markBadge(S, p, 300, 196, 236, S.mood);
+  let y = 384;
+  out += T(name, {x:300, y, size:nameSize, fill:p.ink, anchor:'middle', mood:S.mood, weight:m.weight, ls:m.ls + 1});
+  if (en){
+    y += 48;
+    out += T(en, {x:300, y, size:27, fill:p.main, anchor:'middle', mood:S.mood, weight:700, ls:m.enLs + 1, fake:false});
+  }
+  if (slogan){
+    y += 44;
+    out += T(slogan, {x:300, y, size:24, fill:p.muted, anchor:'middle', mood:S.mood, weight:500, ls:0, fake:false, font:FONTS.sans});
+  }
+  if (!en && !slogan){
+    out += `<rect x="270" y="422" width="60" height="5" rx="2.5" fill="${p.accent}"/>`;
+  }
+  return svgWrap(W, H, `0 0 ${W} ${H}`, out);
+}
+
+function logoBadge(S, p){
+  const m = MOODS[S.mood];
+  const W = 600, H = 600, cx = 300, cy = 300;
+  const name = S.brand || '상호명';
+  const topText = ((S.brandEn || '').trim() || name).toUpperCase();
+  const bottomText = ((S.slogan || '').trim() || 'SINCE 2026').toUpperCase();
+  const isPremium = S.mood === 'premium';
+  const outerFill = isPremium ? 'none' : p.main;
+  const outerStroke = isPremium ? `<circle cx="${cx}" cy="${cy}" r="262" fill="none" stroke="${p.main}" stroke-width="10"/>` : '';
+  const innerRing = `<circle cx="${cx}" cy="${cy}" r="228" fill="none" stroke="${isPremium ? p.main : p.accent}" stroke-width="3" opacity="${isPremium ? 0.85 : 0.95}"/>`;
+  const iconColor = isPremium ? p.main : p.onMain;
+
+  /* 원형 텍스트: 위 아치 */
+  const rTop = 180;
+  const arcTop = `M ${cx - rTop},${cy} a ${rTop},${rTop} 0 1,1 ${rTop * 2},0`;
+  const arcLenTop = Math.PI * rTop;
+  let topSize = Math.min(44, arcLenTop * 0.72 / Math.max(1, topText.length) / 1.02);
+  topSize = Math.max(14, topSize);
+  /* 아래 아치 */
+  const rBot = 196;
+  const arcBot = `M ${cx - rBot},${cy} a ${rBot},${rBot} 0 1,0 ${rBot * 2},0`;
+  const arcLenBot = Math.PI * rBot;
+  let botSize = Math.min(30, arcLenBot * 0.70 / Math.max(1, bottomText.length) / 1.02);
+  botSize = Math.max(12, botSize);
+
+  const defs = `<path id="bmArcTop" d="${arcTop}"/><path id="bmArcBot" d="${arcBot}"/>`;
+  let out = '';
+  if (isPremium) out += `<circle cx="${cx}" cy="${cy}" r="262" fill="${p.bg}"/>`;
+  out += outerStroke || `<circle cx="${cx}" cy="${cy}" r="262" fill="${outerFill}"/>`;
+  out += innerRing;
+  out += `<text font-family="${FONTS[m.font]}" font-size="${topSize.toFixed(1)}" font-weight="700" letter-spacing="${(topSize * 0.16).toFixed(1)}" fill="${isPremium ? p.main : p.onMain}"><textPath href="#bmArcTop" startOffset="50%" text-anchor="middle">${esc(topText)}</textPath></text>`;
+  out += `<text font-family="${FONTS.sans}" font-size="${botSize.toFixed(1)}" font-weight="600" letter-spacing="${(botSize * 0.18).toFixed(1)}" fill="${isPremium ? p.main : p.accent}"><textPath href="#bmArcBot" startOffset="50%" text-anchor="middle">${esc(bottomText)}</textPath></text>`;
+  /* 가운데: 아이콘 + 상호명 */
+  const ic = 86;
+  out += iconSVG(S._icon, cx - ic / 2, cy - 66, ic, iconColor, m.sw + 1);
+  out += `<rect x="${cx - 26}" y="${cy + 34}" width="52" height="4" rx="2" fill="${isPremium ? p.accent : p.accent}"/>`;
+  const nameSize = fitSize(name, 270, 46, 1);
+  out += T(name, {x:cx, y:cy + 86, size:nameSize, fill:iconColor, anchor:'middle', mood:S.mood, weight:m.weight, ls:1, font:FONTS[m.font]});
+  if (S.brandEn){
+    out += T(S.brandEn, {x:cx, y:cy + 116, size:15, fill: isPremium ? p.main : p.onMain, anchor:'middle', mood:S.mood, weight:600, ls:2.5, opacity:0.85, fake:false, font:FONTS.sans});
+  }
+  return svgWrap(W, H, `0 0 ${W} ${H}`, out, defs);
+}
+
+function logoWordmark(S, p){
+  const m = MOODS[S.mood];
+  const W = 900, H = 260;
+  const name = S.brand || '상호명';
+  const en = (S.brandEn || '').trim();
+  const ls = m.ls + 2;
+  const nameSize = fitSize(name, 800, 104, ls);
+  let out = T(name, {x:450, y:132, size:nameSize, fill:p.ink, anchor:'middle', mood:S.mood, weight:m.weight, ls});
+  const wBar = Math.min(140, Math.max(60, textW(name, nameSize, ls) * 0.22));
+  out += `<rect x="${450 - wBar / 2}" y="162" width="${wBar}" height="6" rx="3" fill="${p.accent}"/>`;
+  if (en){
+    out += T(en, {x:450, y:216, size:28, fill:p.main, anchor:'middle', mood:S.mood, weight:700, ls:m.enLs + 3, fake:false});
+  }
+  return svgWrap(W, H, `0 0 ${W} ${H}`, out);
+}
+
+function logoMonogram(S, p){
+  const m = MOODS[S.mood];
+  const W = 900, H = 300;
+  const name = S.brand || '상호명';
+  const en = (S.brandEn || '').trim();
+  const slogan = (S.slogan || '').trim();
+  const ini = initials(S);
+  const box = 190, bx = 52, by = 55;
+  const mc = markColors(p, S.mood);
+  const rx = Math.min(36, m.radius * 0.7);
+  let out = `<rect x="${bx}" y="${by}" width="${box}" height="${box}" rx="${rx}" fill="${mc.fill}"/>`;
+  if (S.mood === 'premium') out += `<rect x="${bx + 12}" y="${by + 12}" width="${box - 24}" height="${box - 24}" rx="4" fill="none" stroke="${p.accent}" stroke-width="2.5"/>`;
+  const iniSize = fitSize(ini, box * 0.62, 104, 2);
+  out += T(ini, {x:bx + box / 2, y:by + box / 2 + iniSize * 0.35, size:iniSize, fill:mc.icon, anchor:'middle', mood:S.mood, weight:900, ls:2, font:FONTS[m.font]});
+  const bxText = 286, maxW = 586;
+  const nameSize = fitSize(name, maxW, 90, m.ls + 1);
+  const nameY = (en || slogan) ? (en ? (slogan ? 140 : 152) : 158) : 176;
+  out += T(name, {x:bxText, y:nameY, size:nameSize, fill:p.ink, mood:S.mood, weight:m.weight, ls:m.ls + 1});
+  let y = nameY;
+  if (en){ y += 50; out += T(en, {x:bxText + 2, y, size:27, fill:p.main, mood:S.mood, weight:700, ls:m.enLs + 1, fake:false}); }
+  if (slogan){ y += 44; out += T(slogan, {x:bxText, y, size:24, fill:p.muted, mood:S.mood, weight:500, ls:0, fake:false, font:FONTS.sans}); }
+  return svgWrap(W, H, `0 0 ${W} ${H}`, out);
+}
+
+function svgWrap(w, h, vb, body, defs){
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vb}" role="img"${defs ? `><defs>${defs}</defs>${body}</svg>` : `>${body}</svg>`}`;
+}
+
+/* ============================================================
+   문서(명함·전단·메뉴판·SNS·간판) — 단위: mm (명함·전단·메뉴판)
+   ============================================================ */
+
+/* ---- 명함 90×50mm 양면 ---- */
+function cardGeom(bleed){
+  const W = 90, H = 50, bl = 3, mark = 4;
+  const off = bleed ? mark + bl : 0;
+  const pageW = W + off * 2, pageH = H + off * 2;
+  return {W, H, bl, mark, off, pageW, pageH,
+    trimX: off, trimY: off,
+    bleedX: bleed ? mark : 0, bleedY: bleed ? mark : 0, bleedW: bleed ? W + bl * 2 : W, bleedH: bleed ? H + bl * 2 : H,
+    ext: bleed ? -bl : 0, endX: bleed ? W + bl : W, endY: bleed ? H + bl : H};
+}
+
+function cardMarks(g){
+  if (g.off === 0) return '';
+  const X1 = g.trimX, X2 = g.trimX + g.W, Y1 = g.trimY, Y2 = g.trimY + g.H;
+  const M = g.mark;
+  const ln = `stroke="#000" stroke-width="0.2"`;
+  return `<g ${ln}>
+    <line x1="0" y1="${Y1}" x2="${M - 1}" y2="${Y1}"/><line x1="${X1}" y1="0" x2="${X1}" y2="${M - 1}"/>
+    <line x1="${g.pageW - M + 1}" y1="${Y1}" x2="${g.pageW}" y2="${Y1}"/><line x1="${X2}" y1="0" x2="${X2}" y2="${M - 1}"/>
+    <line x1="0" y1="${Y2}" x2="${M - 1}" y2="${Y2}"/><line x1="${X1}" y1="${g.pageH - M + 1}" x2="${X1}" y2="${g.pageH}"/>
+    <line x1="${g.pageW - M + 1}" y1="${Y2}" x2="${g.pageW}" y2="${Y2}"/><line x1="${X2}" y1="${g.pageH - M + 1}" x2="${X2}" y2="${g.pageH}"/>
+  </g>`;
+}
+
+function cardFront(S, p, bleed){
+  const m = MOODS[S.mood], g = cardGeom(bleed);
+  const name = S.brand || '상호명';
+  const en = (S.brandEn || '').trim();
+  const bandW = 28;
+  let out = `<rect x="${g.bleedX}" y="${g.bleedY}" width="${g.bleedW}" height="${g.bleedH}" fill="${p.bg}"/>`;
+  /* 왼쪽 컬러 밴드 */
+  out += `<rect x="${g.off + g.ext}" y="${g.off + g.ext}" width="${bandW - g.ext}" height="${g.H + g.bl * 2}" fill="${p.main}"/>`;
+  /* 밴드 위 아이콘 */
+  const bcx = g.off + bandW / 2, bcy = g.off + 20.5;
+  out += iconSVG(S._icon, bcx - 7.5, bcy - 7.5, 15, p.onMain, m.sw + 1);
+  out += `<rect x="${bcx - 5}" y="${bcy + 11}" width="10" height="1" fill="${p.accent}"/>`;
+  out += T(en || name, {x:bcx, y:bcy + 17, size:fitSize(en || name, bandW - 8, 2.3, 0.2), fill:p.onMain, anchor:'middle', mood:S.mood, weight:700, ls:0.4, opacity:0.8, fake:false, font:FONTS.sans});
+
+  /* 오른쪽 본문 */
+  const x = g.off + bandW + 8.5, maxW = g.W - bandW - 8.5 - 6;
+  const brandSize = fitSize(name, maxW, 4.4, 0);
+  out += T(name, {x, y:g.off + 12.6, size:brandSize, fill:p.main, mood:S.mood, weight:800, ls:0.3});
+  if (en) out += T(en, {x:x + 0.2, y:g.off + 16.9, size:fitSize(en, maxW, 1.85, 0.5), fill:p.muted, mood:S.mood, weight:600, ls:0.5, fake:false, font:FONTS.sans});
+  out += `<rect x="${x}" y="${g.off + 19.6}" width="10" height="0.7" fill="${p.accent}"/>`;
+  if (S.owner){
+    out += T(S.owner, {x, y:g.off + 28.2, size:4.6, fill:p.ink, mood:S.mood, weight:800, ls:0.3});
+    if (S.title) out += `<text x="${(x + textW(S.owner, 4.6, 0.3) + 2).toFixed(2)}" y="${g.off + 28.2}" font-family="${FONTS.sans}" font-size="2.3" fill="${p.muted}">${esc(S.title)}</text>`;
+  }
+  let cy = g.off + 36.2;
+  const contact = [];
+  if (S.phone) contact.push(S.phone);
+  if (S.email) contact.push(S.email);
+  if (S.web) contact.push(S.web);
+  contact.slice(0, 3).forEach((t, i) => {
+    out += T(t, {x, y:cy + i * 3.6, size:fitSize(t, maxW, 2.45, 0), fill:p.ink, opacity: i === 0 ? 0.9 : 0.72, mood:S.mood, weight:600, ls:0, fake:false, font:FONTS.sans});
+  });
+  return svgWrap(g.pageW + 'mm', g.pageH + 'mm', `0 0 ${g.pageW} ${g.pageH}`, cardMarks(g) + `<g transform="translate(${g.off} ${g.off})">${out}</g>`);
+}
+
+function cardBack(S, p, bleed){
+  const m = MOODS[S.mood], g = cardGeom(bleed);
+  const name = S.brand || '상호명';
+  const en = (S.brandEn || '').trim();
+  const slogan = (S.slogan || '').trim();
+  let out = `<rect x="${g.bleedX}" y="${g.bleedY}" width="${g.bleedW}" height="${g.bleedH}" fill="${p.main}"/>`;
+  /* 장식 원 */
+  out += `<circle cx="${g.off + 86}" cy="${g.off + 4}" r="24" fill="none" stroke="${p.accent}" stroke-width="0.5" opacity="0.55"/>`;
+  out += `<circle cx="${g.off + 86}" cy="${g.off + 4}" r="15" fill="none" stroke="${p.accent}" stroke-width="0.5" opacity="0.35"/>`;
+  out += `<circle cx="${g.off + 4}" cy="${g.off + 46}" r="12" fill="${p.accent}" opacity="0.16"/>`;
+  /* 가운데 로고 */
+  const cx = g.off + g.W / 2;
+  out += iconSVG(S._icon, cx - 7, g.off + 9.5, 14, p.onMain, m.sw + 1);
+  const nameSize = fitSize(name, 72, 7.2, 0.4);
+  out += T(name, {x:cx, y:g.off + 30.4, size:nameSize, fill:p.onMain, anchor:'middle', mood:S.mood, weight:m.weight, ls:0.4 + m.ls * 0.3});
+  if (en) out += T(en, {x:cx, y:g.off + 35, size:fitSize(en, 70, 2.3, 0.9), fill:p.accent, anchor:'middle', mood:S.mood, weight:700, ls:1.0, fake:false, font:FONTS.sans});
+  if (slogan) out += T(slogan, {x:cx, y:g.off + 40.4, size:fitSize(slogan, 72, 2.6, 0), fill:p.onMain, anchor:'middle', opacity:0.9, mood:S.mood, weight:500, ls:0.2, fake:false, font:FONTS.sans});
+  const foot = [S.address, [S.phone, S.hours].filter(Boolean).join('  ·  ')].filter(Boolean);
+  foot.slice(0, 2).forEach((t, i) => {
+    out += T(t, {x:cx, y:g.off + 45.2 + i * 2.7, size:fitSize(t, 80, 2.0, 0), fill:p.onMain, anchor:'middle', opacity:0.72, mood:S.mood, weight:500, ls:0, fake:false, font:FONTS.sans});
+  });
+  return svgWrap(g.pageW + 'mm', g.pageH + 'mm', `0 0 ${g.pageW} ${g.pageH}`, cardMarks(g) + `<g transform="translate(${g.off} ${g.off})">${out}</g>`);
+}
+
+/* ---- 전단 A5 148×210mm ---- */
+function flyerSVG(S, p, bleed){
+  const m = MOODS[S.mood];
+  const W = 148, H = 210, bl = 3;
+  const off = bleed ? bl : 0;
+  const pageW = W + off * 2, pageH = H + off * 2;
+  const ext = bleed ? -bl : 0, endX = bleed ? W + bl : W, endY = bleed ? H + bl : H;
+  const name = S.brand || '상호명';
+  const en = (S.brandEn || '').trim();
+  const slogan = (S.slogan || '').trim();
+  const items = parseItems(S.items);
+  const ind = INDUSTRIES[S.industry] || INDUSTRIES.etc;
+  let out = `<rect x="${off + ext}" y="${off + ext}" width="${W + bl * 2}" height="${H + bl * 2}" fill="${p.bg}"/>`;
+  /* 상단 히어로 */
+  out += `<rect x="${off + ext}" y="${off + ext}" width="${W + bl * 2}" height="${95 + bl * (bleed ? 1 : 0) - ext * 0}" fill="${p.main}"/>`;
+  out += `<circle cx="${off + 132}" cy="${off + 2}" r="34" fill="none" stroke="${p.accent}" stroke-width="1" opacity="0.5"/>`;
+  out += `<circle cx="${off + 132}" cy="${off + 2}" r="22" fill="none" stroke="${p.accent}" stroke-width="1" opacity="0.35"/>`;
+  out += `<circle cx="${off + 10}" cy="${off + 92}" r="20" fill="${p.accent}" opacity="0.14"/>`;
+  out += iconSVG(S._icon, off + 74 - 22, off + 13, 44, p.onMain, m.sw + 1.2);
+  const nameSize = fitSize(name, 124, 17, 1);
+  out += T(name, {x:off + 74, y:off + 71.5, size:nameSize, fill:p.onMain, anchor:'middle', mood:S.mood, weight:m.weight, ls:1 + m.ls * 0.4});
+  let y = 71.5;
+  if (en){ y = 79.5; out += T(en, {x:off + 74, y:off + y, size:fitSize(en, 120, 4.3, 1.4), fill:p.accent, anchor:'middle', mood:S.mood, weight:700, ls:1.4, fake:false, font:FONTS.sans}); }
+  if (slogan){ y = en ? 88.2 : 82; out += T(slogan, {x:off + 74, y:off + y, size:fitSize(slogan, 126, 5.0, 0), fill:p.onMain, anchor:'middle', opacity:0.92, mood:S.mood, weight:600, ls:0.2, fake:false, font:FONTS.sans}); }
+  /* 업종 뱃지 */
+  const tag = ind.label;
+  const tagW = textW(tag, 3.3, 0.3) + 7;
+  out += `<rect x="${off + 10}" y="${off + 8.5}" width="${tagW.toFixed(1)}" height="7" rx="3.5" fill="${p.accent}"/>`;
+  out += `<text x="${(off + 10 + tagW / 2).toFixed(1)}" y="${off + 13.3}" font-family="${FONTS.sans}" font-size="3.3" font-weight="700" letter-spacing="0.3" fill="${p.onAccent}" text-anchor="middle">${esc(tag)}</text>`;
+
+  /* 메뉴 섹션 */
+  out += `<rect x="${off + 12}" y="${off + 103.2}" width="3" height="6.4" fill="${p.accent}"/>`;
+  out += T('대표 메뉴 · 서비스', {x:off + 17.5, y:off + 108.6, size:5.6, fill:p.ink, mood:S.mood, weight:800, ls:0.3});
+  out += T(items.length ? '가격은 매장 사정에 따라 달라질 수 있습니다' : '', {x:off + 136, y:off + 108.4, size:2.7, fill:p.muted, anchor:'end', mood:S.mood, weight:500, ls:0, fake:false, font:FONTS.sans});
+  const show = items.slice(0, 6);
+  show.forEach((it, i) => {
+    const col = i % 2, row = Math.floor(i / 2);
+    const bx = off + 12 + col * 63, by = off + 113 + row * 19.5;
+    out += `<rect x="${bx}" y="${by}" width="59" height="16" rx="${Math.min(4, m.radius)}" fill="${p.soft}"/>`;
+    out += `<rect x="${bx}" y="${by}" width="1.4" height="16" fill="${p.accent}"/>`;
+    const nmSize = fitSize(it.n, 36, 4.3, 0.1);
+    out += T(it.n, {x:bx + 5, y:by + 9.6, size:nmSize, fill:p.ink, mood:S.mood, weight:700, ls:0.1});
+    out += T(it.p || '문의', {x:bx + 55, y:by + 9.6, size:fitSize(it.p || '문의', 15, 4.2, 0), fill:p.main, anchor:'end', mood:S.mood, weight:800, ls:0});
+  });
+  if (!items.length){
+    out += T('메뉴·가격은 왼쪽 입력칸에 적어 주세요', {x:off + 74, y:off + 135, size:4.2, fill:p.muted, anchor:'middle', mood:S.mood, weight:500, ls:0, fake:false, font:FONTS.sans});
+  }
+  /* 하단 컨택트 밴드 */
+  out += `<rect x="${off + ext}" y="${off + 183}" width="${W + bl * 2}" height="${H + bl - 183}" fill="${p.main}"/>`;
+  out += T(S.phone || '전화번호', {x:off + 74, y:off + 195.5, size:fitSize(S.phone || '전화번호', 120, 7.4, 0.5), fill:p.onMain, anchor:'middle', mood:S.mood, weight:800, ls:0.5});
+  const line2 = [S.hours, S.address].filter(Boolean).join('  ·  ');
+  if (line2) out += T(line2, {x:off + 74, y:off + 201.8, size:fitSize(line2, 124, 3.1, 0), fill:p.onMain, anchor:'middle', opacity:0.86, mood:S.mood, weight:500, ls:0, fake:false, font:FONTS.sans});
+  const line3 = [S.web, S.email].filter(Boolean).join('  ·  ');
+  if (line3) out += T(line3, {x:off + 74, y:off + 206.2, size:fitSize(line3, 124, 3.0, 0), fill:p.accent, anchor:'middle', mood:S.mood, weight:600, ls:0, fake:false, font:FONTS.sans});
+  return svgWrap(pageW + 'mm', pageH + 'mm', `0 0 ${pageW} ${pageH}`, `<g transform="translate(${off} ${off})">${out}</g>`);
+}
+
+/* ---- 메뉴판·가격표 A4 210×297mm ---- */
+function menuSVG(S, p, bleed){
+  const m = MOODS[S.mood];
+  const W = 210, H = 297, bl = 3;
+  const off = bleed ? bl : 0;
+  const pageW = W + off * 2, pageH = H + off * 2;
+  const ext = bleed ? -bl : 0;
+  const name = S.brand || '상호명';
+  const en = (S.brandEn || '').trim();
+  const items = parseItems(S.items).slice(0, 12);
+  const ind = INDUSTRIES[S.industry] || INDUSTRIES.etc;
+  let out = `<rect x="${off + ext}" y="${off + ext}" width="${W + bl * 2}" height="${H + bl * 2}" fill="${p.bg}"/>`;
+  /* 헤더 */
+  out += `<rect x="${off + ext}" y="${off + ext}" width="${W + bl * 2}" height="${64 + (bleed ? bl : 0)}" fill="${p.main}"/>`;
+  out += `<circle cx="${off + 196}" cy="${off + 8}" r="30" fill="none" stroke="${p.accent}" stroke-width="1" opacity="0.45"/>`;
+  out += iconSVG(S._icon, off + 18, off + 19, 26, p.onMain, m.sw + 1.1);
+  const nmSize = fitSize(name, 108, 10.5, 0.5);
+  out += T(name, {x:off + 50, y:off + 33.5, size:nmSize, fill:p.onMain, mood:S.mood, weight:m.weight, ls:0.5 + m.ls * 0.4});
+  out += T(en || ind.label, {x:off + 50.4, y:off + 41.2, size:3.4, fill:p.accent, mood:S.mood, weight:600, ls:1.1, fake:false, font:FONTS.sans});
+  out += T(ind.label, {x:off + 192, y:off + 30, size:4.2, fill:p.onMain, anchor:'end', opacity:0.8, mood:S.mood, weight:600, ls:0.3, fake:false, font:FONTS.sans});
+  out += T('MENU', {x:off + 192, y:off + 40.4, size:8.4, fill:p.accent, anchor:'end', mood:S.mood, weight:800, ls:2});
+  /* 목록 */
+  const n = items.length;
+  out += `<rect x="${off + 20}" y="${off + 76}" width="5" height="6" fill="${p.accent}"/>`;
+  out += T(S.industry === 'cafe' || S.industry === 'bakery' || S.industry === 'restaurant' ? '메뉴' : '서비스 · 가격표', {x:off + 28, y:off + 81.6, size:6.2, fill:p.ink, mood:S.mood, weight:800, ls:0.3});
+  const perCol = Math.max(1, Math.ceil(n / 2));
+  const top = 90, avail = 252 - top;
+  const rowH = Math.min(29, avail / Math.max(1, perCol));
+  const colX = [off + 20, off + 112], colR = [off + 100, off + 191];
+  items.forEach((it, i) => {
+    const col = i < perCol ? 0 : 1, row = col === 0 ? i : i - perCol;
+    const x = colX[col], xr = colR[col], yy = off + top + row * rowH + 13;
+    const nmSize = fitSize(it.n, 46, 5.6, 0.1);
+    out += T(it.n, {x, y:yy, size:nmSize, fill:p.ink, mood:S.mood, weight:700, ls:0.1});
+    const pTxt = it.p || '문의';
+    const pSize = fitSize(pTxt, 26, 5.4, 0);
+    out += T(pTxt, {x:xr, y:yy, size:pSize, fill:p.main, anchor:'end', mood:S.mood, weight:800, ls:0});
+    const from = x + textW(it.n, nmSize, 0.1) + 3;
+    const to = xr - textW(pTxt, pSize, 0) - 3;
+    if (to > from + 4) out += `<line x1="${from.toFixed(1)}" y1="${(yy - 1.6).toFixed(1)}" x2="${to.toFixed(1)}" y2="${(yy - 1.6).toFixed(1)}" stroke="${p.ink}" stroke-width="0.45" stroke-dasharray="0.3 2.4" stroke-linecap="round" opacity="0.35"/>`;
+    if (row < perCol - 1) out += `<line x1="${x}" y1="${off + top + row * rowH + rowH - 3}" x2="${xr}" y2="${off + top + row * rowH + rowH - 3}" stroke="${p.line}" stroke-width="0.3"/>`;
+  });
+  if (!n) out += T('메뉴·가격은 왼쪽 입력칸에 적어 주세요', {x:off + 105, y:off + 150, size:5, fill:p.muted, anchor:'middle', mood:S.mood, weight:500, ls:0, fake:false, font:FONTS.sans});
+  /* 푸터 */
+  out += `<rect x="${off + ext}" y="${off + 254}" width="${W + bl * 2}" height="${H + bl - 254}" fill="${p.main}"/>`;
+  out += T(S.phone || '전화번호', {x:off + 105, y:off + 268.5, size:fitSize(S.phone || '전화번호', 150, 7.6, 0.5), fill:p.onMain, anchor:'middle', mood:S.mood, weight:800, ls:0.5});
+  const l2 = [S.hours, S.address].filter(Boolean).join('  ·  ');
+  if (l2) out += T(l2, {x:off + 105, y:off + 276, size:fitSize(l2, 170, 3.6, 0), fill:p.onMain, anchor:'middle', opacity:0.88, mood:S.mood, weight:500, ls:0, fake:false, font:FONTS.sans});
+  const l3 = [S.web, S.email].filter(Boolean).join('  ·  ');
+  if (l3) out += T(l3, {x:off + 105, y:off + 282.4, size:fitSize(l3, 170, 3.5, 0), fill:p.accent, anchor:'middle', mood:S.mood, weight:600, ls:0, fake:false, font:FONTS.sans});
+  out += T('가격은 매장 사정에 따라 변동될 수 있습니다.', {x:off + 105, y:off + 290, size:2.9, fill:p.onMain, anchor:'middle', opacity:0.55, mood:S.mood, weight:500, ls:0, fake:false, font:FONTS.sans});
+  return svgWrap(pageW + 'mm', pageH + 'mm', `0 0 ${pageW} ${pageH}`, `<g transform="translate(${off} ${off})">${out}</g>`);
+}
+
+/* ---- SNS 프로필 1080×1080 ---- */
+function snsProfile(S, p){
+  const m = MOODS[S.mood];
+  const W = 1080, H = 1080;
+  const name = S.brand || '상호명';
+  const en = (S.brandEn || '').trim();
+  const slogan = (S.slogan || '').trim();
+  let out = `<rect width="${W}" height="${H}" fill="${p.main}"/>`;
+  out += `<circle cx="540" cy="540" r="470" fill="none" stroke="${p.accent}" stroke-width="8" opacity="0.4"/>`;
+  out += `<circle cx="540" cy="540" r="420" fill="#ffffff" opacity="0.05"/>`;
+  out += `<circle cx="1010" cy="90" r="150" fill="${p.accent}" opacity="0.18"/>`;
+  out += iconSVG(S._icon, 540 - 110, 250, 220, p.onMain, m.sw + 1.4);
+  const nmSize = fitSize(name, 880, 128, 2);
+  out += T(name, {x:540, y:690, size:nmSize, fill:p.onMain, anchor:'middle', mood:S.mood, weight:m.weight, ls:2 + m.ls * 0.5});
+  if (en) out += T(en, {x:540, y:770, size:fitSize(en, 860, 40, 8), fill:p.accent, anchor:'middle', mood:S.mood, weight:700, ls:8, fake:false, font:FONTS.sans});
+  if (slogan) out += T(slogan, {x:540, y:848, size:fitSize(slogan, 880, 40, 1), fill:p.onMain, anchor:'middle', opacity:0.88, mood:S.mood, weight:600, ls:1, fake:false, font:FONTS.sans});
+  if (S.web) out += T(S.web, {x:540, y:952, size:34, fill:p.onMain, anchor:'middle', opacity:0.7, mood:S.mood, weight:600, ls:2, fake:false, font:FONTS.sans});
+  return svgWrap(W, H, `0 0 ${W} ${H}`, out);
+}
+
+/* ---- SNS 커버 1584×396 ---- */
+function snsCover(S, p){
+  const m = MOODS[S.mood];
+  const W = 1584, H = 396;
+  const name = S.brand || '상호명';
+  const en = (S.brandEn || '').trim();
+  const slogan = (S.slogan || '').trim();
+  let out = `<rect width="${W}" height="${H}" fill="${p.main}"/>`;
+  out += `<polygon points="1220,0 1584,0 1584,396 1380,396" fill="${p.accent}" opacity="0.14"/>`;
+  out += `<circle cx="1500" cy="330" r="170" fill="none" stroke="${p.accent}" stroke-width="6" opacity="0.4"/>`;
+  out += `<circle cx="70" cy="60" r="120" fill="${p.accent}" opacity="0.12"/>`;
+  const nmSize = fitSize(name, 820, 86, 2);
+  const wName = textW(name, nmSize, 2 + m.ls * 0.4);
+  const icw = 132, gap = 34;
+  const total = icw + gap + Math.max(wName, en ? textW(en, 30, 6) : 0);
+  const sx = Math.max(90, (W - total) / 2);
+  out += iconSVG(S._icon, sx, 132 - icw / 2 + 8, icw, p.onMain, m.sw + 1.3);
+  const tx = sx + icw + gap;
+  out += T(name, {x:tx, y:212, size:nmSize, fill:p.onMain, mood:S.mood, weight:m.weight, ls:2 + m.ls * 0.4});
+  if (en) out += T(en, {x:tx + 2, y:262, size:fitSize(en, 800, 30, 6), fill:p.accent, mood:S.mood, weight:700, ls:6, fake:false, font:FONTS.sans});
+  if (slogan) out += T(slogan, {x:W / 2, y:342, size:fitSize(slogan, 1100, 30, 1), fill:p.onMain, anchor:'middle', opacity:0.86, mood:S.mood, weight:600, ls:1, fake:false, font:FONTS.sans});
+  return svgWrap(W, H, `0 0 ${W} ${H}`, out);
+}
+
+/* ---- 간판 시안 1800×450 (4:1) ---- */
+function signSVG(S, p){
+  const m = MOODS[S.mood];
+  const W = 1800, H = 450;
+  const name = S.brand || '상호명';
+  const en = (S.brandEn || '').trim();
+  let out = `<rect width="${W}" height="${H}" fill="#141619"/>`;
+  out += `<rect x="16" y="16" width="${W - 32}" height="${H - 32}" rx="10" fill="#0f1114" stroke="#33383f" stroke-width="4"/>`;
+  out += `<rect x="34" y="34" width="${W - 68}" height="${H - 68}" rx="6" fill="none" stroke="${p.accent}" stroke-width="2" opacity="0.35"/>`;
+  /* 왼쪽 마크 박스 */
+  const box = 250, bx = 130, by = 100;
+  out += `<rect x="${bx}" y="${by}" width="${box}" height="${box}" rx="${Math.min(36, m.radius)}" fill="${p.accent}"/>`;
+  out += iconSVG(S._icon, bx + box / 2 - 84, by + box / 2 - 84, 168, onColor(p.accent), m.sw + 1.6);
+  /* 상호명 */
+  const tx = bx + box + 56, maxW = 1080;
+  const nmSize = fitSize(name, maxW, 150, 3);
+  out += T(name, {x:tx, y:262, size:nmSize, fill:'#ffffff', mood:S.mood, weight:m.weight, ls:3 + m.ls * 0.4});
+  if (en) out += T(en, {x:tx + 3, y:332, size:fitSize(en, maxW, 44, 10), fill:p.accent, mood:S.mood, weight:700, ls:10, fake:false, font:FONTS.sans});
+  /* 전화번호 */
+  out += T('TEL', {x:W - 110, y:330, size:34, fill:'#9aa3ad', anchor:'end', mood:S.mood, weight:600, ls:4, fake:false, font:FONTS.sans});
+  out += T(S.phone || '', {x:W - 110, y:392, size:fitSize(S.phone || '', 520, 56, 2), fill:'#ffffff', anchor:'end', mood:S.mood, weight:700, ls:2, fake:false, font:FONTS.sans});
+  return svgWrap(W, H, `0 0 ${W} ${H}`, out);
+}
+
+/* ---------- 메뉴 파싱 ---------- */
+function parseItems(raw){
+  return String(raw || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const parts = l.split('|');
+    const n = (parts[0] || '').trim();
+    let pr = (parts.slice(1).join('|') || '').trim();
+    if (!n) return null;
+    return {n, p: pr};
+  }).filter(Boolean);
+}
+
+/* ============================================================
+   전체 묶음
+   ============================================================ */
+function buildAll(S){
+  const p = derivePalette(S);
+  const ind = INDUSTRIES[S.industry] || INDUSTRIES.etc;
+  const st = Object.assign({}, S, {_icon: ind.icon});
+  const bleed = !!S.bleed;
+  const logos = [
+    {id:'logo-h',  name:'가로형 로고',   note:'아이콘 + 상호 가로 조합',  svg: logoHorizontal(st, p), pngW: 1800},
+    {id:'logo-v',  name:'세로형 로고',   note:'아이콘 위 · 상호 아래',     svg: logoVertical(st, p),   pngW: 1400},
+    {id:'logo-b',  name:'원형 배지 로고', note:'원형 엠블럼 · 배지용',     svg: logoBadge(st, p),      pngW: 1400},
+    {id:'logo-w',  name:'워드마크 로고', note:'서체 중심 텍스트 로고',     svg: logoWordmark(st, p),   pngW: 1800},
+    {id:'logo-m',  name:'모노그램 로고', note:'이니셜 + 상호 조합',       svg: logoMonogram(st, p),   pngW: 1800}
+  ];
+  const docs = {
+    cardFront: {title:'명함 앞면', spec:'90×50mm' + (bleed ? ' · 재단선·블리드 3mm 포함' : ' · 완성 크기'), svg: cardFront(st, p, bleed), pngW: bleed ? 1228 : 1063, kind:'mm'},
+    cardBack:  {title:'명함 뒷면', spec:'90×50mm' + (bleed ? ' · 재단선·블리드 3mm 포함' : ' · 완성 크기'), svg: cardBack(st, p, bleed),  pngW: bleed ? 1228 : 1063, kind:'mm'},
+    flyer:     {title:'전단 · 리플렛', spec:'A5 148×210mm' + (bleed ? ' · 블리드 3mm 포함' : ' · 완성 크기'), svg: flyerSVG(st, p, bleed), pngW: bleed ? 1819 : 1748, kind:'mm'},
+    menu:      {title:'메뉴판 · 가격표', spec:'A4 210×297mm' + (bleed ? ' · 블리드 3mm 포함' : ' · 완성 크기'), svg: menuSVG(st, p, bleed), pngW: bleed ? 2551 : 2480, kind:'mm'},
+    snsProfile:{title:'SNS 프로필', spec:'1080×1080px', svg: snsProfile(st, p), pngW: 1080, kind:'px'},
+    snsCover:  {title:'SNS 커버 · 배너', spec:'1584×396px', svg: snsCover(st, p), pngW: 1584, kind:'px'},
+    sign:      {title:'간판 시안', spec:'가로형 1800×450 (4:1 비율 시안)', svg: signSVG(st, p), pngW: 1800, kind:'px'}
+  };
+  return {palette:p, state:st, logos, docs};
+}
+
+/* ---------- PNG용: width/height를 목표 픽셀로 바꾼 SVG 만들기 ---------- */
+function svgAtWidth(svg, targetW){
+  const m = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  if (!m) return svg;
+  const vw = parseFloat(m[1]), vh = parseFloat(m[2]);
+  const targetH = Math.round(targetW * vh / vw);
+  return svg.replace(/<svg([^>]*?)\swidth="[^"]*"\sheight="[^"]*"/, `<svg$1 width="${targetW}" height="${targetH}"`);
+}
+
+/* ---------- 파일명 ---------- */
+function slug(s){ return String(s || 'brand').trim().replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 24) || 'brand'; }
+
+global.BrandEngine = {esc, hexToRgb, mix, luminance, onColor, textW, fitSize, FONTS, MOODS, MOOD_ORDER, ICONS, INDUSTRIES, PALETTES, SAMPLES,
+  defaultState, autoColors, derivePalette, parseItems, buildAll, svgAtWidth, slug, svgWrap};
+})(window);
+
+/* ============================================================
+   브랜드메이커 UI — 입력 → 미리보기 → SVG/PNG/ZIP 다운로드
+   ============================================================ */
+(function(){
+'use strict';
+const E = window.BrandEngine;
+const $ = id => document.getElementById(id);
+const TABS = [
+  {id:'logo',  label:'로고 5안'},
+  {id:'card',  label:'명함 (양면)'},
+  {id:'flyer', label:'전단 (A5)'},
+  {id:'menu',  label:'메뉴판 (A4)'},
+  {id:'sns',   label:'SNS 프로필·커버'},
+  {id:'sign',  label:'간판 시안'},
+  {id:'zip',   label:'전체 세트 받기'}
+];
+
+let S = E.defaultState();
+let tab = 'logo';
+let sampleIdx = 0;
+let lastBuild = null;
+
+/* ---------- 초기 구성 ---------- */
+function initStatic(){
+  /* 업종 */
+  const sel = $('f-industry');
+  sel.innerHTML = Object.keys(E.INDUSTRIES).map(k => `<option value="${k}">${E.esc(E.INDUSTRIES[k].label)}</option>`).join('');
+  /* 분위기 */
+  $('f-mood').innerHTML = E.MOOD_ORDER.map(k => `<button type="button" class="chip" data-mood="${k}">${E.esc(E.MOODS[k].label)}</button>`).join('');
+  /* 색상 프리셋 */
+  $('f-presets').innerHTML = E.PALETTES.map((p, i) =>
+    `<button type="button" class="sw" data-preset="${i}" title="${E.esc(p.name)}" style="background:${p.main}"><i class="b" style="background:${p.accent}"></i></button>`
+  ).join('');
+  /* 탭 */
+  $('tabs').innerHTML = TABS.map(t => `<button type="button" class="tab" data-tab="${t.id}">${E.esc(t.label)}</button>`).join('');
+}
+
+function fillForm(){
+  $('f-brand').value = S.brand || '';
+  $('f-brandEn').value = S.brandEn || '';
+  $('f-industry').value = S.industry || 'cafe';
+  $('f-slogan').value = S.slogan || '';
+  $('f-owner').value = S.owner || '';
+  $('f-title').value = S.title || '';
+  $('f-phone').value = S.phone || '';
+  $('f-hours').value = S.hours || '';
+  $('f-email').value = S.email || '';
+  $('f-web').value = S.web || '';
+  $('f-address').value = S.address || '';
+  $('f-items').value = S.items || '';
+  $('f-main').value = S.main || '#1C1C1E';
+  $('f-accent').value = S.accent || '#C9A227';
+  $('f-bleed').checked = !!S.bleed;
+  syncChips();
+}
+
+function syncChips(){
+  document.querySelectorAll('#f-mood .chip').forEach(b => b.classList.toggle('on', b.dataset.mood === S.mood));
+  document.querySelectorAll('#f-presets .sw').forEach(b => {
+    const p = E.PALETTES[+b.dataset.preset];
+    b.classList.toggle('on', p.main.toLowerCase() === String(S.main).toLowerCase() && p.accent.toLowerCase() === String(S.accent).toLowerCase());
+  });
+}
+
+function readForm(){
+  S.brand = $('f-brand').value.trim();
+  S.brandEn = $('f-brandEn').value.trim();
+  S.industry = $('f-industry').value;
+  S.mood = S.mood || 'simple';
+  S.slogan = $('f-slogan').value.trim();
+  S.owner = $('f-owner').value.trim();
+  S.title = $('f-title').value.trim();
+  S.phone = $('f-phone').value.trim();
+  S.hours = $('f-hours').value.trim();
+  S.email = $('f-email').value.trim();
+  S.web = $('f-web').value.trim();
+  S.address = $('f-address').value.trim();
+  S.items = $('f-items').value;
+  S.main = $('f-main').value;
+  S.accent = $('f-accent').value;
+  S.bleed = $('f-bleed').checked;
+}
+
+/* ---------- 이벤트 ---------- */
+function bind(){
+  ['f-brand','f-brandEn','f-slogan','f-owner','f-title','f-phone','f-hours','f-email','f-web','f-address','f-items'].forEach(id => {
+    $(id).addEventListener('input', () => { readForm(); render(); });
+  });
+  $('f-main').addEventListener('input', () => { readForm(); render(); });
+  $('f-accent').addEventListener('input', () => { readForm(); render(); });
+  $('f-bleed').addEventListener('change', () => { readForm(); render(); });
+
+  $('f-industry').addEventListener('change', () => {
+    const prev = S.industry;
+    const prevDefault = (E.INDUSTRIES[prev] || {}).items || '';
+    const curText = $('f-items').value.trim();
+    S.industry = $('f-industry').value;
+    if (!curText || curText === prevDefault.trim()){
+      S.items = E.INDUSTRIES[S.industry].items;
+      $('f-items').value = S.items;
+    }
+    readForm(); render();
+  });
+
+  $('f-mood').addEventListener('click', e => {
+    const b = e.target.closest('[data-mood]'); if (!b) return;
+    S.mood = b.dataset.mood;
+    readForm(); syncChips(); render();
+  });
+  $('f-presets').addEventListener('click', e => {
+    const b = e.target.closest('[data-preset]'); if (!b) return;
+    const p = E.PALETTES[+b.dataset.preset];
+    S.main = p.main; S.accent = p.accent;
+    $('f-main').value = p.main; $('f-accent').value = p.accent;
+    syncChips(); render();
+  });
+  $('btnAutoColor').addEventListener('click', () => {
+    const p = E.autoColors(S.industry, S.mood);
+    S.main = p.main; S.accent = p.accent;
+    $('f-main').value = p.main; $('f-accent').value = p.accent;
+    syncChips(); render();
+  });
+  $('btnItemsDefault').addEventListener('click', () => {
+    S.items = E.INDUSTRIES[S.industry].items;
+    $('f-items').value = S.items;
+    render();
+  });
+  $('btnReset').addEventListener('click', () => {
+    S = E.defaultState(); fillForm(); render();
+  });
+  $('btnSample').addEventListener('click', () => {
+    sampleIdx = (sampleIdx + 1) % E.SAMPLES.length;
+    loadSample(sampleIdx);
+  });
+  $('btnShare').addEventListener('click', copyShareLink);
+
+  $('tabs').addEventListener('click', e => {
+    const b = e.target.closest('[data-tab]'); if (!b) return;
+    tab = b.dataset.tab; render();
+  });
+  $('pv').addEventListener('click', e => {
+    const b = e.target.closest('[data-dl]'); if (!b) return;
+    handleDownload(b);
+  });
+}
+
+function loadSample(i){
+  const s = Object.assign({}, E.SAMPLES[i]);
+  s.items = E.INDUSTRIES[s.industry].items;
+  s.bleed = $('f-bleed').checked;
+  S = s; fillForm(); render();
+}
+
+/* ---------- 렌더 ---------- */
+function render(){
+  lastBuild = E.buildAll(S);
+  document.querySelectorAll('#tabs .tab').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  const pv = $('pv');
+  const B = lastBuild;
+  if (tab === 'logo') pv.innerHTML = viewLogo(B);
+  else if (tab === 'card') pv.innerHTML = viewCard(B);
+  else if (tab === 'flyer') pv.innerHTML = viewOne(B.docs.flyer, 'flyer', '전단 · A5 148×210mm', '한 장짜리 홍보 전단 — 상단 로고·슬로건, 대표 메뉴 6칸, 하단 전화·주소·영업시간까지 같은 브랜드 색·서체로 맞춤. 인쇄소에 넘길 때는 왼쪽 [재단선·블리드 포함]을 켜고 SVG를 주세요.');
+  else if (tab === 'menu') pv.innerHTML = viewOne(B.docs.menu, 'menu', '메뉴판 · 가격표 A4 210×297mm', '메뉴·서비스를 최대 12개까지 두 단으로 정리한 가격표. 메뉴명·가격은 왼쪽 4번 칸에 "메뉴명 | 가격" 한 줄씩 적으면 그대로 반영됩니다.');
+  else if (tab === 'sns') pv.innerHTML = viewSns(B);
+  else if (tab === 'sign') pv.innerHTML = viewSign(B);
+  else pv.innerHTML = viewZip(B);
+}
+
+function capBtns(d, extraLabel){
+  return `<div class="acts">
+    <button type="button" class="btn sm" data-dl="svg" data-doc="${d.id}">SVG 다운로드</button>
+    <button type="button" class="btn sm" data-dl="png" data-doc="${d.id}">PNG (${d.pngW}px)</button>
+    ${extraLabel || ''}
+  </div>`;
+}
+
+function viewLogo(B){
+  const s = B.state;
+  const cards = B.logos.map(l => `
+    <div class="card">
+      <div class="cap"><b>${E.esc(l.name)}</b><span>${E.esc(l.note)}</span></div>
+      <div class="frame checker">${l.svg}</div>
+      <div class="acts">
+        <button type="button" class="btn sm" data-dl="svg" data-logo="${l.id}">SVG</button>
+        <button type="button" class="btn sm" data-dl="png" data-logo="${l.id}">PNG (${l.pngW}px)</button>
+      </div>
+    </div>`).join('');
+  return `
+    <div class="lead">
+      <h2>${E.esc(s.brand || '상호명')} — 로고 5안</h2>
+      <p>같은 아이콘·색·서체로 <b>가로형 · 세로형 · 원형 배지 · 워드마크 · 모노그램</b> 5가지를 만들었습니다. SVG는 배경이 투명(원형 배지 안쪽은 원형만 채움)이라 간판·명함·인쇄물 어디에나 얹을 수 있고, 크기를 키워도 깨지지 않습니다.</p>
+      <div class="specline">업종 아이콘: ${E.esc(E.INDUSTRIES[s.industry].label)} · 분위기: ${E.esc(E.MOODS[s.mood].label)} · 대표색 ${E.esc(s.main)} / 포인트색 ${E.esc(s.accent)}</div>
+    </div>
+    <div class="grid2">${cards}</div>`;
+}
+
+function viewCard(B){
+  const cf = Object.assign({id:'cardFront'}, B.docs.cardFront);
+  const cb = Object.assign({id:'cardBack'}, B.docs.cardBack);
+  return `
+    <div class="lead">
+      <h2>명함 — 양면, 90×50mm (인쇄 규격)</h2>
+      <p>앞면은 컬러 밴드 + 아이콘 + 대표자·연락처, 뒷면은 브랜드 컬러 바탕에 로고·슬로건·주소. 완성 크기 <b>90×50mm</b>, 사방 <b>블리드 3mm</b>, 안전 여백 3mm, 재단선(크롭 마크)은 페이지 귀퉁이에 넣었습니다(블리드 포함 파일 크기 104×64mm).</p>
+      <div class="specline">인쇄소에 넘길 때: 왼쪽 [재단선·블리드 포함] 켠 상태의 <b>SVG</b> 파일을 그대로 주세요. 화면·시안 확인용은 PNG를 받으세요.</div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="cap"><b>${E.esc(cf.title)}</b><span>${E.esc(cf.spec)}</span></div>
+        <div class="frame doc">${cf.svg}</div>
+        ${capBtns(cf)}
+      </div>
+      <div class="card">
+        <div class="cap"><b>${E.esc(cb.title)}</b><span>${E.esc(cb.spec)}</span></div>
+        <div class="frame doc">${cb.svg}</div>
+        ${capBtns(cb)}
+      </div>
+    </div>`;
+}
+
+function viewOne(doc, id, title, desc){
+  const d = Object.assign({id}, doc);
+  return `
+    <div class="lead">
+      <h2>${E.esc(title)}</h2>
+      <p>${desc}</p>
+      <div class="specline">${E.esc(d.spec)} · 파일은 SVG(벡터)와 PNG ${d.pngW}px 두 가지로 받을 수 있습니다.</div>
+    </div>
+    <div class="card">
+      <div class="cap"><b>${E.esc(d.title)}</b><span>${E.esc(d.spec)}</span></div>
+      <div class="frame doc">${d.svg}</div>
+      ${capBtns(d)}
+    </div>`;
+}
+
+function viewSns(B){
+  const a = Object.assign({id:'snsProfile'}, B.docs.snsProfile);
+  const b = Object.assign({id:'snsCover'}, B.docs.snsCover);
+  return `
+    <div class="lead">
+      <h2>SNS 프로필 · 커버</h2>
+      <p>인스타그램·유튜브·카카오채널·네이버 플레이스에 올릴 수 있는 정사각 프로필(1080×1080)과 가로 커버(1584×396). 같은 아이콘·색으로 로고와 맞췄습니다.</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="cap"><b>${E.esc(a.title)}</b><span>${E.esc(a.spec)}</span></div>
+        <div class="frame">${a.svg}</div>
+        ${capBtns(a)}
+      </div>
+      <div class="card">
+        <div class="cap"><b>${E.esc(b.title)}</b><span>${E.esc(b.spec)}</span></div>
+        <div class="frame">${b.svg}</div>
+        ${capBtns(b)}
+      </div>
+    </div>`;
+}
+
+function viewSign(B){
+  const d = Object.assign({id:'sign'}, B.docs.sign);
+  return `
+    <div class="lead">
+      <h2>간판 시안</h2>
+      <p>매장 외부 간판 비율(4:1)에 맞춘 로고 시안입니다. 색·서체·전화번호가 로고와 같은 규칙으로 들어갑니다.</p>
+      <div class="specline">이 파일은 <b>디자인 시안</b>입니다. 실제 간판의 크기·소재·시공 가능 여부와 비용은 간판 제작처와 상의하세요.</div>
+    </div>
+    <div class="card">
+      <div class="cap"><b>${E.esc(d.title)}</b><span>${E.esc(d.spec)}</span></div>
+      <div class="frame">${d.svg}</div>
+      ${capBtns(d)}
+    </div>`;
+}
+
+function viewZip(B){
+  const s = B.state;
+  const list = [...B.logos.map(l => `logo/${l.id}_${l.name.replace(/\s+/g,'')}.svg`), ...Object.entries(B.docs).map(([k, d]) => `docs/${k}.svg`)];
+  return `
+    <div class="lead">
+      <h2>전체 세트 파일로 받기</h2>
+      <p>지금 화면의 상호·색·문구 그대로 <b>로고 5안 + 명함 앞·뒤 + 전단 + 메뉴판 + SNS 2장 + 간판 시안 = SVG 12개 파일</b>을 한 ZIP으로 받습니다. ZIP에는 파일명 안내(README.txt)도 들어갑니다.</p>
+      <div class="dlbox">
+        <button type="button" class="btn primary" data-dl="zip">현재 브랜드 전체 세트 ZIP 다운로드 (${E.esc(E.slug(s.brand))})</button>
+        <button type="button" class="btn" data-dl="samplezip">예시 브랜드 6개 샘플 세트 ZIP</button>
+      </div>
+      <div class="note" style="margin-top:10px">PNG가 필요하면 각 탭에서 PNG 버튼을 누르거나, SVG를 인쇄소·디자인 도구(미리캔버스·일러스트레이터·피그마 등)에서 열어 내보내세요.</div>
+    </div>
+    <div class="card">
+      <div class="cap"><b>ZIP에 들어가는 파일</b><span>${list.length}개 SVG + README.txt</span></div>
+      <div class="note" style="line-height:1.9">
+        ${list.map(f => `<div>· ${E.esc(f)}</div>`).join('')}
+        <div>· README.txt — 규격·컬러코드·사용 안내</div>
+      </div>
+      <div class="specline">색상 코드 — 대표색 ${E.esc(s.main)} · 포인트색 ${E.esc(s.accent)} · CMYK 변환은 인쇄소에서 확인하세요.</div>
+    </div>`;
+}
+
+/* ---------- 다운로드 ---------- */
+function downloadBlob(name, blob){
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 3000);
+}
+
+function findDoc(B, key){
+  if (key.startsWith('logo-')){
+    const l = B.logos.find(x => x.id === key);
+    return l ? {name: `${E.slug(B.state.brand)}_${key}.svg`, svg: l.svg, pngW: l.pngW, isLogo: true} : null;
+  }
+  const d = B.docs[key];
+  if (!d) return null;
+  return {name: `${E.slug(B.state.brand)}_${key}.svg`, svg: d.svg, pngW: d.pngW};
+}
+
+function svgBlob(svg){ return new Blob([svg], {type:'image/svg+xml;charset=utf-8'}); }
+
+function svgToPngBlob(svg, targetW){
+  return new Promise((resolve, reject) => {
+    const ready = E.svgAtWidth(svg, targetW);
+    const blob = svgBlob(ready);
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const w = img.naturalWidth || targetW, h = img.naturalHeight || Math.round(targetW * 0.5);
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        c.toBlob(b => b ? resolve(b) : reject(new Error('PNG 변환 실패')), 'image/png');
+      } catch (err){ URL.revokeObjectURL(url); reject(err); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('SVG 이미지 변환 실패')); };
+    img.src = url;
+  });
+}
+
+async function handleDownload(btn){
+  const B = lastBuild || E.buildAll(S);
+  const kind = btn.dataset.dl;
+  try {
+    if (kind === 'zip'){ downloadBlob(`브랜드세트_${E.slug(S.brand)}.zip`, buildZip(B)); toast('ZIP 다운로드를 시작했어요'); return; }
+    if (kind === 'samplezip'){ downloadBlob('브랜드메이커_예시브랜드6종_샘플세트.zip', buildSampleZip(6)); toast('샘플 ZIP 다운로드를 시작했어요'); return; }
+    const key = btn.dataset.logo || btn.dataset.doc;
+    const item = findDoc(B, key);
+    if (!item) return;
+    if (kind === 'svg'){
+      downloadBlob(item.name, svgBlob(item.svg));
+      toast('SVG 저장: ' + item.name);
+    } else {
+      btn.disabled = true; const old = btn.textContent; btn.textContent = '변환 중…';
+      const png = await svgToPngBlob(item.svg, item.pngW);
+      downloadBlob(item.name.replace(/\.svg$/, '.png'), png);
+      btn.disabled = false; btn.textContent = old;
+      toast('PNG 저장: ' + item.name.replace(/\.svg$/, '.png'));
+    }
+  } catch (err){
+    console.error(err);
+    toast('다운로드 실패: ' + (err && err.message ? err.message : err));
+  }
+}
+
+/* ---------- ZIP 만들기 (무압축 store) ---------- */
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++){ let c = n; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; }
+  return t;
+})();
+function crc32(u8){
+  let crc = 0xFFFFFFFF;
+  for (let i = 0; i < u8.length; i++) crc = CRC_TABLE[(crc ^ u8[i]) & 0xFF] ^ (crc >>> 8);
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function makeZip(files){
+  const enc = new TextEncoder();
+  const localChunks = [], centralChunks = [];
+  let offset = 0;
+  files.forEach(f => {
+    const name = enc.encode(f.name);
+    const data = enc.encode(f.text);
+    const crc = crc32(data);
+    const lh = new Uint8Array(30 + name.length); const dv = new DataView(lh.buffer);
+    dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(6, 0x0800, true);
+    dv.setUint16(8, 0, true); dv.setUint16(10, 0, true); dv.setUint16(12, 0, true);
+    dv.setUint32(14, crc, true); dv.setUint32(18, data.length, true); dv.setUint32(22, data.length, true);
+    dv.setUint16(26, name.length, true); dv.setUint16(28, 0, true);
+    lh.set(name, 30);
+    localChunks.push(lh, data);
+
+    const ch = new Uint8Array(46 + name.length); const cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true); cv.setUint16(12, 0, true); cv.setUint16(14, 0, true);
+    cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true);
+    cv.setUint16(28, name.length, true); cv.setUint16(30, 0, true); cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true); cv.setUint16(36, 0, true); cv.setUint32(38, 0, true); cv.setUint32(42, offset, true);
+    ch.set(name, 46);
+    centralChunks.push(ch);
+    offset += lh.length + data.length;
+  });
+  const centralSize = centralChunks.reduce((a, c) => a + c.length, 0);
+  const eocd = new Uint8Array(22); const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true); ev.setUint16(4, 0, true); ev.setUint16(6, 0, true);
+  ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+  ev.setUint32(12, centralSize, true); ev.setUint32(16, offset, true); ev.setUint16(20, 0, true);
+  return new Blob([...localChunks, ...centralChunks, eocd], {type:'application/zip'});
+}
+
+function readmeFor(S, B){
+  const p = B.palette;
+  const lines = [
+    '브랜드메이커 — ' + (S.brand || '브랜드') + ' 브랜딩 세트',
+    '====================================================',
+    '',
+    '[브랜드 정보]',
+    '상호명: ' + (S.brand || ''),
+    '영문 상호: ' + (S.brandEn || ''),
+    '업종: ' + E.INDUSTRIES[S.industry].label,
+    '분위기: ' + E.MOODS[S.mood].label,
+    '슬로건: ' + (S.slogan || ''),
+    '대표색: ' + p.main + '  /  포인트색: ' + p.accent + '  /  어두운색: ' + p.dark,
+    '',
+    '[파일 목록]',
+    'logo/logo-h.svg  가로형 로고 (아이콘+상호)',
+    'logo/logo-v.svg  세로형 로고 (아이콘 위·상호 아래)',
+    'logo/logo-b.svg  원형 배지 로고 (원형 엠블럼)',
+    'logo/logo-w.svg  워드마크 로고 (서체 중심)',
+    'logo/logo-m.svg  모노그램 로고 (이니셜+상호)',
+    'docs/cardFront.svg  명함 앞면 90×50mm (+블리드 3mm·재단선)',
+    'docs/cardBack.svg   명함 뒷면 90×50mm (+블리드 3mm·재단선)',
+    'docs/flyer.svg      전단 A5 148×210mm (+블리드 3mm)',
+    'docs/menu.svg       메뉴판·가격표 A4 210×297mm (+블리드 3mm)',
+    'docs/snsProfile.svg SNS 프로필 1080×1080px',
+    'docs/snsCover.svg   SNS 커버 1584×396px',
+    'docs/sign.svg       간판 시안 1800×450px (4:1 비율)',
+    '',
+    '[인쇄 규격]',
+    '- 명함 완성 크기 90×50mm, 사방 블리드 3mm, 재단선(크롭 마크) 포함 페이지 104×64mm, 안전 여백 3mm',
+    '- 전단 A5 148×210mm, 블리드 3mm 포함 154×216mm',
+    '- 메뉴판 A4 210×297mm, 블리드 3mm 포함 216×303mm',
+    '- 인쇄소에 넘길 때는 SVG 파일(벡터)을 그대로 주세요. 색상(CMYK)·종이·재단 오차는 인쇄소와 확인하세요.',
+    '- 화면·SNS용은 생성기에서 PNG로 내보내거나 SVG를 열어 사용하세요.',
+    '',
+    '[참고]',
+    '- 이 세트는 기하 도형과 서체를 조합한 템플릿 기반 디자인입니다. AI 이미지 생성 결과물이 아닙니다.',
+    '- 상호·상표의 출원·등록 가능 여부는 보장하지 않으니 필요하면 특허사무소에 상표 조사를 의뢰하세요.',
+    '- 생성기: 브랜드메이커 (브라우저에서만 동작, 입력 내용 서버 전송 없음)'
+  ];
+  return lines.join('\r\n');
+}
+
+function filesForBrand(S){
+  const st = Object.assign({}, S); st.items = S.items || E.INDUSTRIES[S.industry].items;
+  const B = E.buildAll(st);
+  const q = E.slug(S.brand);
+  const files = B.logos.map((l, i) => ({name:`${q}/logo/${String(i+1).padStart(2,'0')}_${l.id}.svg`, text:l.svg}));
+  Object.entries(B.docs).forEach(([k, d]) => files.push({name:`${q}/docs/${k}.svg`, text:d.svg}));
+  files.push({name:`${q}/README.txt`, text: readmeFor(st, B)});
+  return files;
+}
+
+function buildZip(B){
+  const st = Object.assign({}, B.state);
+  st.items = S.items || E.INDUSTRIES[S.industry].items;
+  const q = E.slug(st.brand);
+  const files = B.logos.map((l, i) => ({name:`${String(i+1).padStart(2,'0')}_로고/${l.id}.svg`, text:l.svg}));
+  Object.entries(B.docs).forEach(([k, d]) => files.push({name:`02_문서/${k}.svg`, text:d.svg}));
+  files.push({name:'README.txt', text: readmeFor(st, B)});
+  return makeZip(files);
+}
+
+function buildSampleZip(count){
+  const files = [];
+  E.SAMPLES.slice(0, count).forEach((s, idx) => {
+    const st = Object.assign({}, s); st.items = E.INDUSTRIES[st.industry].items; st.bleed = true;
+    files.push(...filesForBrand(st));
+  });
+  files.push({name:'README_샘플.txt', text:'브랜드메이커 예시 브랜드 ' + Math.min(count, E.SAMPLES.length) + '종 샘플 세트입니다.\r\n' + E.SAMPLES.slice(0, count).map((s, i) => (i+1) + '. ' + s.brand + ' (' + E.INDUSTRIES[s.industry].label + ' · ' + E.MOODS[s.mood].label + ')').join('\r\n')});
+  return makeZip(files);
+}
+
+/* ---------- 공유 링크 ---------- */
+function encodeState(s){
+  const j = JSON.stringify(s);
+  const b64 = btoa(unescape(encodeURIComponent(j))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return location.origin + location.pathname + '#b=' + b64;
+}
+function decodeState(){
+  try {
+    const h = location.hash || '';
+    const m = h.match(/[#&]b=([A-Za-z0-9_-]+)/);
+    if (!m) return null;
+    let b = m[1].replace(/-/g, '+').replace(/_/g, '/');
+    while (b.length % 4) b += '=';
+    const j = decodeURIComponent(escape(atob(b)));
+    const o = JSON.parse(j);
+    if (!o || typeof o !== 'object' || !o.brand) return null;
+    return Object.assign(E.defaultState(), o);
+  } catch (err){ return null; }
+}
+function copyShareLink(){
+  const url = encodeState(S);
+  history.replaceState(null, '', '#b=' + url.split('#b=')[1]);
+  const done = () => toast('공유 링크를 복사했어요 — 이 주소로 접속하면 같은 브랜드가 그대로 열립니다');
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done).catch(() => fallbackCopy(url, done));
+  } else fallbackCopy(url, done);
+}
+function fallbackCopy(text, done){
+  const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch (err){ prompt('아래 주소를 복사하세요', text); }
+  ta.remove();
+}
+
+/* ---------- 토스트 ---------- */
+let toastTimer = null;
+function toast(msg){
+  let el = document.getElementById('bmToast');
+  if (!el){ el = document.createElement('div'); el.id = 'bmToast'; document.body.appendChild(el);
+    el.style.cssText = 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#14161a;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90vw;text-align:center;';
+  }
+  el.textContent = msg; el.style.display = 'block';
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2600);
+}
+
+/* ---------- 시작 ---------- */
+function start(){
+  initStatic();
+  const fromHash = decodeState();
+  if (fromHash) S = fromHash;
+  fillForm();
+  bind();
+  render();
+  window.BrandMaker = {getState:()=>S, build:()=>E.buildAll(S), render, buildSampleZip, buildZip, filesForBrand, makeZip, encodeState};
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+else start();
+
+})();
+
+</script>
+</body>
+</html>
