@@ -665,25 +665,30 @@ function computeParts(item, mat) {
   var gap = 3;
   var parts = [];
 
-  function add(name, w, h, q, grp, edgeRule) {
+  // edge: 부품 1개당 엣지 테이프 길이(mm). label: 표기용
+  function add(name, w, h, q, grp, edgeMM, edgeLabel) {
     if (q <= 0 || w <= 0 || h <= 0) { return; }
-    parts.push({ name: name, w: Math.round(w), h: Math.round(h), qty: q, grp: grp || 'carcass', edgeRule: edgeRule || 'front' });
+    parts.push({
+      name: name, w: Math.round(w), h: Math.round(h), qty: q, grp: grp || 'carcass',
+      edge: Math.round(edgeMM || 0), edgeLabel: edgeLabel || (edgeMM ? '앞면' : '없음')
+    });
   }
 
   var innerW = W - 2 * t;
   var bayW = (innerW - (N - 1) * t) / N;
 
-  add('상판', innerW, D, 1, 'carcass', 'front+sides');
-  add('하판', innerW, D, 1, 'carcass', 'front+sides');
-  add('측판', D, H, 2, 'carcass', 'front');
-  if (N > 1) { add('칸막이', D, H - 2 * t, N - 1, 'carcass', 'front'); }
-  if (S > 0) { add('선반', bayW, Math.max(D - 20, 100), N * S, 'carcass', 'front+sides'); }
-  if (plinthH > 0) { add('걸레받이', W, plinthH, 1, 'carcass', 'front+sides'); }
-  add('백패널', W, H, 1, 'back', 'none');
+  var shelfD = Math.max(D - 20, 100);
+  add('상판', innerW, D, 1, 'carcass', innerW + 2 * D, '3면');
+  add('하판', innerW, D, 1, 'carcass', innerW + 2 * D, '3면');
+  add('측판', D, H, 2, 'carcass', D, '앞면');
+  if (N > 1) { add('칸막이', D, H - 2 * t, N - 1, 'carcass', D, '앞면'); }
+  if (S > 0) { add('선반', bayW, shelfD, N * S, 'carcass', bayW + 2 * shelfD, '3면'); }
+  if (plinthH > 0) { add('걸레받이', W, plinthH, 1, 'carcass', W + 2 * plinthH, '3면'); }
+  add('백패널', W, H, 1, 'back', 0, '없음');
 
   var doorH = H - plinthH - 2 * gap;
-  if (door === 'hinge') { add('문짝(여닫이)', bayW / 2 - gap, doorH, N * 2, 'door', 'all'); }
-  if (door === 'slide') { add('문짝(슬라이딩)', bayW / 2 + 30, H - 100 - 2 * gap, N * 2, 'door', 'all'); }
+  if (door === 'hinge') { add('문짝(여닫이)', bayW / 2 - gap, doorH, N * 2, 'door', 2 * (bayW / 2 - gap + doorH), '4면'); }
+  if (door === 'slide') { add('문짝(슬라이딩)', bayW / 2 + 30, H - 100 - 2 * gap, N * 2, 'door', 2 * (bayW / 2 + 30 + H - 100 - 2 * gap), '4면'); }
 
   var drawerFrontH = 0;
   if (R > 0) {
@@ -691,34 +696,38 @@ function computeParts(item, mat) {
     var boxH = Math.min(120, Math.max(80, drawerFrontH - 60));
     var boxW = bayW - 40;
     for (var i = 0; i < R; i++) {
-      if (door === 'drawer') { add('서랍 앞판', bayW - 2 * gap, drawerFrontH, 1, 'door', 'all'); }
-      add('서랍 측판', Math.max(D - 80, 150), boxH, 2, 'carcass', 'front');
-      add('서랍 앞뒤판', boxW, boxH, 2, 'carcass', 'front');
-      add('서랍 바닥', boxW, Math.max(D - 80, 150), 1, 'drawerbottom', 'none');
+      if (door === 'drawer') { add('서랍 앞판', bayW - 2 * gap, drawerFrontH, 1, 'door', 2 * (bayW - 2 * gap + drawerFrontH), '4면'); }
+      add('서랍 측판', Math.max(D - 80, 150), boxH, 2, 'carcass', 0, '없음');
+      add('서랍 앞뒤판', boxW, boxH, 2, 'carcass', 0, '없음');
+      add('서랍 바닥', boxW, Math.max(D - 80, 150), 1, 'drawerbottom', 0, '없음');
     }
   }
 
-  // 2440 초과 부품은 이음재로 분할
+  // 원장(1220×2440)에 안 들어가는 부품은 이음재로 분할
   var split = [];
   parts.forEach(function (p) {
-    var w = Math.max(p.w, p.h), h = Math.min(p.w, p.h);
-    var pieces = Math.ceil(w / SP.SHEET.L);
-    if (pieces <= 1) { split.push(p); return; }
-    var segW = w / pieces;
-    for (var k = 0; k < pieces; k++) {
-      split.push({ name: p.name + ' (이음 ' + (k + 1) + '/' + pieces + ')', w: Math.round(segW), h: h, qty: p.qty, grp: p.grp, edgeRule: p.edgeRule, split: true });
+    var long = Math.max(p.w, p.h), short = Math.min(p.w, p.h);
+    var nShort = Math.ceil(short / SP.SHEET.W);   // 1220
+    var nLong = Math.ceil(long / SP.SHEET.L);     // 2440
+    var total = nShort * nLong;
+    if (total <= 1) { split.push(p); return; }
+    var sw = short / nShort, sl = long / nLong, k = 0;
+    for (var a = 0; a < nShort; a++) {
+      for (var b = 0; b < nLong; b++) {
+        k++;
+        var pieceW = (p.w >= p.h) ? sl : sw;
+        var pieceH = (p.w >= p.h) ? sw : sl;
+        split.push({
+          name: p.name + ' (이음 ' + k + '/' + total + ')',
+          w: Math.round(pieceW), h: Math.round(pieceH), qty: p.qty, grp: p.grp,
+          edge: Math.round((p.edge || 0) / total), edgeLabel: p.edgeLabel, split: true
+        });
+      }
     }
   });
   return { parts: split, bayW: bayW, innerW: innerW, doorH: doorH, drawerFrontH: drawerFrontH };
 }
 
-function edgeLength(p) {
-  var w = Math.max(p.w, p.h), h = Math.min(p.w, p.h);
-  if (p.edgeRule === 'none') { return 0; }
-  if (p.edgeRule === 'all') { return 2 * (w + h); }
-  if (p.edgeRule === 'front+sides') { return w + 2 * h; }
-  return w; // front
-}
 
 /* 판재 배치(줄 세우기) — 큰 부품부터 */
 function packSheets(parts) {
@@ -766,11 +775,11 @@ function calcFurniture(input) {
     unitCount += q;
     var r = computeParts(it, mat);
     r.parts.forEach(function (p) {
-      var p2 = { name: p.name, w: p.w, h: p.h, qty: p.qty * q, grp: p.grp, edgeRule: p.edgeRule, item: it.label || it.type, split: p.split };
+      var p2 = { name: p.name, w: p.w, h: p.h, qty: p.qty * q, grp: p.grp, edge: p.edge, edgeLabel: p.edgeLabel, item: it.label || it.type, split: p.split };
       allParts.push(p2);
       if (!groups[p.grp]) { groups[p.grp] = []; }
       groups[p.grp].push(p2);
-      totalEdgeM += edgeLength(p) * p.qty * q;
+      totalEdgeM += (p.edge || 0) * p.qty * q;
     });
     // 부자재 수량
     if (it.door === 'hinge') {
@@ -820,6 +829,8 @@ function calcFurniture(input) {
   var finishCost = doorArea * finishPrice;
 
   // 부자재
+  orderCount = sheetLines.reduce(function (s, x) { return s + x.sheets; }, 0);
+
   var hw = [];
   function hwLine(name, qty, unit, price) {
     if (qty <= 0) { return; }
@@ -836,7 +847,6 @@ function calcFurniture(input) {
   var edgeM = Math.round(totalEdgeM * 1.1) / 1000;
   hwLine('엣지 테이프', num(edgeM, 1), 'm', SP.HW.edgePerM);
   var hwCost = hw.reduce(function (s, x) { return s + x.amount; }, 0);
-  orderCount = sheetLines.reduce(function (s, x) { return s + x.sheets; }, 0);
 
   // 인건비
   var days = cond.days ? num(cond.days, 1) : Math.max(1, Math.ceil(orderCount / 5) + (cond.move ? 0.5 : 0) + (cond.demo ? 0.5 : 0));
@@ -1201,8 +1211,7 @@ function applySavings(withScope) {
 function renderFurnitureResult(r) {
   if (!S.furniture.items.length) { $('res-furniture').innerHTML = ''; return; }
   var partRows = r.parts.map(function (p) {
-    var edge = p.edgeRule === 'none' ? '없음' : (p.edgeRule === 'all' ? '4면' : (p.edgeRule === 'front+sides' ? '3면' : '앞면'));
-    return '<tr><td>' + esc(p.item) + '</td><td>' + esc(p.name) + '</td><td class="n">' + p.w + ' × ' + p.h + '</td><td class="n">' + p.qty + '</td><td>엣지 ' + edge + '</td></tr>';
+    return '<tr><td>' + esc(p.item) + '</td><td>' + esc(p.name) + '</td><td class="n">' + p.w + ' × ' + p.h + '</td><td class="n">' + p.qty + '</td><td>엣지 ' + esc(p.edgeLabel || '-') + '</td></tr>';
   }).join('');
   var sheetRows = r.sheetLines.map(function (s) {
     return '<tr><td>' + esc(s.label) + '</td><td class="n">' + num(s.area, 2) + '</td><td class="n">' + s.minSheets + '</td><td class="n">' + s.sheets + '</td><td class="n">' + won(s.price) + '</td><td class="n">' + won(s.amount) + '</td></tr>';
@@ -1405,8 +1414,8 @@ function docCut() {
   var cur = '', rows = '';
   r.parts.forEach(function (p, i) {
     if (p.item !== cur) { cur = p.item; rows += '<tr><td colspan="5" style="background:#f2f4f8"><b>' + esc(cur) + '</b></td></tr>'; }
-    var edge = p.edgeRule === 'none' ? '-' : (p.edgeRule === 'all' ? '4면' : (p.edgeRule === 'front+sides' ? '3면' : '앞면'));
-    rows += '<tr><td class="n">' + (i + 1) + '</td><td>' + esc(p.name) + '</td><td class="n">' + p.w + ' × ' + p.h + '</td><td class="n">' + p.qty + '</td><td>' + edge + '</td></tr>';
+    var edge = p.edgeLabel || '-';
+    rows += '<tr><td class="n">' + (i + 1) + '</td><td>' + esc(p.name) + '</td><td class="n">' + p.w + ' × ' + p.h + '</td><td class="n">' + p.qty + '</td><td>' + esc(edge) + '</td></tr>';
   });
   return '<div class="card"><div class="doc" id="doc-cut">' +
     '<div class="co"><div class="l"><b>' + esc(co().name || '회사명') + '</b><div>재단 담당 ' + esc(co().ceo || '—') + '</div></div>' +
@@ -1481,8 +1490,7 @@ function csvCut() {
   if (!r) { toast('가구 계산이 없습니다', '② 가구·재단에서 치수를 넣고 계산하세요.'); return; }
   var rows = [['가구', '부품', '가로(mm)', '세로(mm)', '수량', '엣지']];
   r.parts.forEach(function (p) {
-    var edge = p.edgeRule === 'none' ? '-' : (p.edgeRule === 'all' ? '4면' : (p.edgeRule === 'front+sides' ? '3면' : '앞면'));
-    rows.push([p.item, p.name, p.w, p.h, p.qty, edge]);
+    rows.push([p.item, p.name, p.w, p.h, p.qty, p.edgeLabel || '-']);
   });
   csvDownload('재단지시서_' + ((S.activeQuote && S.activeQuote.no) || 'SP') + '.csv', rows);
 }
