@@ -24,7 +24,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
 button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--brand);text-decoration:none}
@@ -39,12 +39,12 @@ a{color:var(--brand);text-decoration:none}
 .lock-brand{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
 .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6366f1,#4338ca);display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;letter-spacing:-.5px;box-shadow:0 8px 20px -8px rgba(99,102,241,.9)}
 .logo.lg{width:46px;height:46px;font-size:20px;border-radius:13px}
-.lock-brand b{font-size:16px;letter-spacing:-.2px}
-.lock-brand span{font-size:11.5px;color:#94a3b8;letter-spacing:.08em;text-transform:uppercase}
+.lock-brand b{font-size:16px;letter-spacing:-.2px;display:block;line-height:1.25}
+.lock-brand span{font-size:11.5px;color:#94a3b8;letter-spacing:.08em;text-transform:uppercase;display:block}
 .lock-hero{position:relative;z-index:2;margin:34px 0 auto}
 .lock-hero h1{font-size:34px;line-height:1.28;letter-spacing:-1px;margin:0 0 14px;font-weight:800}
 .lock-hero h1 em{font-style:normal;background:linear-gradient(90deg,#a5b4fc,#6ee7b7);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lock-hero p{color:#94a3b8;font-size:14.5px;max-width:430px;margin:0 0 26px}
+.lock-hero p{color:#94a3b8;font-size:14.5px;max-width:430px;margin:0 0 26px;word-break:keep-all}
 .lock-feats{display:grid;gap:12px;max-width:460px;position:relative;z-index:2}
 .lock-feat{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.045);border:1px solid rgba(148,163,184,.18);border-radius:13px;padding:12px 14px}
 .lock-feat i{width:30px;height:30px;border-radius:9px;background:rgba(99,102,241,.22);color:#c7d2fe;display:grid;place-items:center;font-style:normal;font-size:14px;flex:none}
@@ -925,24 +925,26 @@ function tryActivate(raw, quiet){
     return {ok:false,msg:`입력을 잠시 막았습니다. ${Math.ceil((th.until-Date.now())/1000)}초 뒤 다시 시도해 주세요.`};
   }
   const h=sha256(n);
-  const tier=CODE_HASHES[h];
-  if(!tier){
+  const per=CODE_HASHES[h];
+  if(!per){
     th.fails=(th.fails||0)+1;
     if(th.fails>=8){ th.until=Date.now()+120000; th.fails=0; }
     store.set('sp_thr',th);
     return {ok:false,msg:'등록되지 않은 코드입니다. 구매처에서 받은 코드를 그대로 입력해 주세요.'};
   }
   const info=TIER_INFO[per];
+  const tier=per==='PRO'?'pro':'basic';
   const now=new Date();
   if(S.lic&&normCode(S.lic.raw)===n&&new Date(S.lic.end)>now){
     return {ok:true, already:true, lic:S.lic};
   }
-  // 연장: 유효한 이용권이 있으면 남은 기간 뒤에 붙임
+  // 연장: 같은 등급의 유효한 이용권이 있으면 남은 기간 뒤에 붙임
   let base=now;
   const st=licStatus();
-  if(st.ok&&st.lic.tier!=='pro'&&tier!=='pro') base=new Date(st.lic.end);
+  if(st.ok&&st.lic.tier===tier) base=new Date(st.lic.end);
   const start=now, end=addDays(base,info.days);
-  S.lic={raw:n, masked:n.slice(0,2)+'-'+n.slice(2), period:per, tier:tier, start:start.toISOString(), end:end.toISOString()};
+  const prefix=per;
+  S.lic={raw:n, masked:prefix+'-'+n.slice(prefix.length), period:per, tier:tier, start:start.toISOString(), end:end.toISOString()};
   store.set(K_LIC,S.lic); store.set('sp_thr',{fails:0,until:0});
   return {ok:true, lic:S.lic};
 }
