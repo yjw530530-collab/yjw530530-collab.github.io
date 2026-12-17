@@ -90,6 +90,7 @@ textarea.in{resize:vertical; min-height:112px; line-height:1.55; font-size:13px}
   linear-gradient(45deg,transparent 75%,#e9e6dd 75%) 8px -8px/16px 16px,
   linear-gradient(-45deg,transparent 75%,#e9e6dd 75%) -8px 0/16px 16px, #faf9f5}
 .frame svg{display:block; height:auto; max-width:100%; width:100%}
+.frame:not(.doc) svg{width:auto; max-height:400px; margin:0 auto}
 .frame.doc svg{width:auto; max-height:78vh; max-width:100%}
 .lead{background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 20px}
 .lead h2{margin:0 0 6px; font-size:18px; letter-spacing:-.3px}
@@ -685,10 +686,12 @@ function flyerSVG(S, p, bleed){
   const ind = INDUSTRIES[S.industry] || INDUSTRIES.etc;
   let out = `<rect x="${off + ext}" y="${off + ext}" width="${W + bl * 2}" height="${H + bl * 2}" fill="${p.bg}"/>`;
   /* 상단 히어로 */
-  out += `<rect x="${off + ext}" y="${off + ext}" width="${W + bl * 2}" height="${95 + bl * (bleed ? 1 : 0) - ext * 0}" fill="${p.main}"/>`;
-  out += `<circle cx="${off + 132}" cy="${off + 2}" r="34" fill="none" stroke="${p.accent}" stroke-width="1" opacity="0.5"/>`;
-  out += `<circle cx="${off + 132}" cy="${off + 2}" r="22" fill="none" stroke="${p.accent}" stroke-width="1" opacity="0.35"/>`;
-  out += `<circle cx="${off + 10}" cy="${off + 92}" r="20" fill="${p.accent}" opacity="0.14"/>`;
+  const heroTop = off + ext, heroH = 95 - ext;
+  out += `<rect x="${off + ext}" y="${heroTop}" width="${W + bl * 2}" height="${heroH}" fill="${p.main}"/>`;
+  out += `<g clip-path="url(#bmHeroClip)">` +
+    `<circle cx="${off + 132}" cy="${off + 2}" r="34" fill="none" stroke="${p.accent}" stroke-width="1" opacity="0.5"/>` +
+    `<circle cx="${off + 132}" cy="${off + 2}" r="22" fill="none" stroke="${p.accent}" stroke-width="1" opacity="0.35"/>` +
+    `<circle cx="${off + 6}" cy="${off + 92}" r="20" fill="${p.accent}" opacity="0.14"/></g>`;
   out += iconSVG(S._icon, off + 74 - 22, off + 13, 44, p.onMain, m.sw + 1.2);
   const nameSize = fitSize(name, 124, 17, 1);
   out += T(name, {x:off + 74, y:off + 71.5, size:nameSize, fill:p.onMain, anchor:'middle', mood:S.mood, weight:m.weight, ls:1 + m.ls * 0.4});
@@ -725,7 +728,8 @@ function flyerSVG(S, p, bleed){
   if (line2) out += T(line2, {x:off + 74, y:off + 201.8, size:fitSize(line2, 124, 3.1, 0), fill:p.onMain, anchor:'middle', opacity:0.86, mood:S.mood, weight:500, ls:0, fake:false, font:FONTS.sans});
   const line3 = [S.web, S.email].filter(Boolean).join('  ·  ');
   if (line3) out += T(line3, {x:off + 74, y:off + 206.2, size:fitSize(line3, 124, 3.0, 0), fill:p.accent, anchor:'middle', mood:S.mood, weight:600, ls:0, fake:false, font:FONTS.sans});
-  return svgWrap(pageW + 'mm', pageH + 'mm', `0 0 ${pageW} ${pageH}`, `<g transform="translate(${off} ${off})">${out}</g>`);
+  const defs = `<clipPath id="bmHeroClip"><rect x="${off + ext}" y="${heroTop}" width="${W + bl * 2}" height="${heroH}"/></clipPath>`;
+  return svgWrap(pageW + 'mm', pageH + 'mm', `0 0 ${pageW} ${pageH}`, `<g transform="translate(${off} ${off})">${out}</g>`, defs);
 }
 
 /* ---- 메뉴판·가격표 A4 210×297mm ---- */
@@ -742,7 +746,7 @@ function menuSVG(S, p, bleed){
   let out = `<rect x="${off + ext}" y="${off + ext}" width="${W + bl * 2}" height="${H + bl * 2}" fill="${p.bg}"/>`;
   /* 헤더 */
   out += `<rect x="${off + ext}" y="${off + ext}" width="${W + bl * 2}" height="${64 + (bleed ? bl : 0)}" fill="${p.main}"/>`;
-  out += `<circle cx="${off + 196}" cy="${off + 8}" r="30" fill="none" stroke="${p.accent}" stroke-width="1" opacity="0.45"/>`;
+  out += `<circle cx="${off + 2}" cy="${off + 62}" r="30" fill="${p.accent}" opacity="0.12"/>`;
   out += iconSVG(S._icon, off + 18, off + 19, 26, p.onMain, m.sw + 1.1);
   const nmSize = fitSize(name, 108, 10.5, 0.5);
   out += T(name, {x:off + 50, y:off + 33.5, size:nmSize, fill:p.onMain, mood:S.mood, weight:m.weight, ls:0.5 + m.ls * 0.4});
@@ -755,7 +759,7 @@ function menuSVG(S, p, bleed){
   out += T(S.industry === 'cafe' || S.industry === 'bakery' || S.industry === 'restaurant' ? '메뉴' : '서비스 · 가격표', {x:off + 28, y:off + 81.6, size:6.2, fill:p.ink, mood:S.mood, weight:800, ls:0.3});
   const perCol = Math.max(1, Math.ceil(n / 2));
   const top = 90, avail = 252 - top;
-  const rowH = Math.min(29, avail / Math.max(1, perCol));
+  const rowH = Math.min(42, avail / Math.max(1, perCol));
   const colX = [off + 20, off + 112], colR = [off + 100, off + 191];
   items.forEach((it, i) => {
     const col = i < perCol ? 0 : 1, row = col === 0 ? i : i - perCol;
