@@ -28,7 +28,7 @@ input,select{font-family:inherit;font-size:14px;padding:7px 9px;border:1px solid
 input[type=checkbox]{width:16px;height:16px;accent-color:var(--brand)}
 input.num{text-align:right}
 label.f{display:block;font-size:12px;color:var(--sub);margin-bottom:3px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 12px 90px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 12px 120px}
 header.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
 .top-in{max-width:1080px;margin:0 auto;padding:10px 12px;display:flex;align-items:center;gap:10px}
 .logo{display:flex;align-items:center;gap:8px;min-width:0}
@@ -72,7 +72,7 @@ nav.tabs button.on{color:var(--brand);border-bottom-color:var(--brand)}
   .irow.head{display:none}
 }
 .sum{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(20,30,60,.06)}
-.sum-in{max-width:1080px;margin:0 auto;padding:9px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sum-in{width:100%;max-width:1080px;margin:0 auto;padding:9px 12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .sum .fig{display:flex;flex-direction:column;line-height:1.2}
 .sum .fig span{font-size:11px;color:var(--sub)}
 .sum .fig b{font-size:16px;font-variant-numeric:tabular-nums}
@@ -329,12 +329,14 @@ code{background:#f2f4f8;padding:1px 5px;border-radius:4px;font-size:12px}
 </div>
 
 <div class="sum no-print" id="sumBar">
+  <div class="sum-in">
   <div class="fig"><span>원가</span><b id="sumCost">0</b></div>
   <div class="fig"><span>공급가액</span><b id="sumSales">0</b></div>
   <div class="fig"><span>부가세</span><b id="sumVat">0</b></div>
   <div class="fig big"><span>총액</span><b id="sumTotal">0</b></div>
   <div class="grow"></div>
   <button class="primary" id="btnCalc" type="button">계산 (크레딧 1)</button>
+  </div>
 </div>
 
 <div class="wm" id="wm"><span>미리보기 (맛보기 1회)<br>출력·CSV는 이용권 필요</span></div>
