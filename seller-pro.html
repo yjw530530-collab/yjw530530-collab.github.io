@@ -1382,7 +1382,9 @@ function splitName(name,cat){
   let head='';
   if(cand.length){
     const maxLen=Math.max.apply(null,cand.map(t=>t.length));
-    for(let i=cand.length-1;i>=0;i--){ if(cand[i].length===maxLen){ head=cand[i]; break; } }
+    const thr=Math.max(2,maxLen-1);
+    for(let i=cand.length-1;i>=0;i--){ if(cand[i].length>=thr){ head=cand[i]; break; } }
+    if(!head) head=cand[cand.length-1];
   }
   if(!head&&raw.length) head=raw[raw.length-1];
   const attrs=[];
@@ -1400,6 +1402,7 @@ function headAlternatives(head,cat){
   return {syn:syn, cat:catHeads};
 }
 function buildSeo(name,cat){
+  if(!String(name||'').trim()) return {tags:[],titles:[],bans:[],head:'',attrs:[],specs:[]};
   const {head,attrs,specs,raw}=splitName(name,cat);
   const bans=[]; const banSet=new Set();
   const check=s=>{ const r=scanBans(s); r.hits.forEach(h=>{ if(!banSet.has(h.w)){banSet.add(h.w);bans.push(h);} }); return !!r.hits.length; };
@@ -1461,7 +1464,7 @@ function buildSeo(name,cat){
   const withBanned=base.replace(/\s+/g,' ').trim();
   T.push({label:'검색 최적형 · 키워드 자연 배치', text:cut(withBanned,100)});
   T.push({label:'클릭 유도형 · 혜택 + 특징', text:cut(join([(BENEFIT[cat]||'데일리'),withBanned]),100)});
-  const t3tail=[sp2, cat?('| '+cat):''].filter(Boolean).join(' ');
+  const t3tail=[sp2, cat?('| '+cat):''].filter(x=>x&&withBanned.indexOf(x)<0).join(' ');
   let t3=join([withBanned,t3tail]);
   if(t3===withBanned) t3=join([withBanned,(heads[1]||heads[0]+'추천')]);
   T.push({label:'정보형 · 스펙·카테고리 포함', text:cut(t3,100)});
