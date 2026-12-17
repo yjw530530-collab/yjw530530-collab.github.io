@@ -734,7 +734,7 @@ const BAN_GROUPS = [
     '친환경','무독성','천연','순수','항균','살균','99.9','방역','의료기','식약처','FDA','특허','KC인증','안전인증'
   ]},
   {level:'caution', name:'오인 표시·기타', words:[
-    '효도','명품','정품','병행수입','리퍼','면세','특가','떨이','재고정리','한정수량','품절임박','마지막','사은품','서비스증정'
+    '효도','명품','정품','병행수입','리퍼비시','면세','특가','떨이','재고정리','한정수량','품절임박','마지막','사은품','서비스증정'
   ]}
 ];
 
@@ -975,7 +975,7 @@ function renderLicenseUI(){
   $('#proContent').classList.toggle('blur',!pro);
   $('#proCover').style.display=pro?'none':'grid';
   const cap=rowCap();
-  $('#rowCapTag').textContent = isPaid()? `1회 최대 ${won(cap)}건` : (S.trial? `맛보기 ${LIMIT.trial}건`:'이용권 필요');
+  $('#rowCapTag').textContent = isPro()? '건수 제한 없음' : (isPaid()? `1회 최대 ${won(cap)}건` : (S.trial? `맛보기 ${LIMIT.trial}건`:'이용권 필요'));
 }
 
 /* ---------------- navigation ---------------- */
@@ -1109,8 +1109,10 @@ function recommendPrice(it,market){
   let d=1-fee-vat-target;
   if(d<0.05) d=0.05;
   let P=cost/d;
-  let r=Math.round(P/100)*100-10;
-  if(r<P) r+=100;
+  // 끝자리 900원 (예: 22,900 / 12,900) — 심리 가격
+  let r=Math.round(P/1000)*1000-100;
+  if(r<P) r+=1000;
+  if(r<1000) r=Math.round(P/10)*10;
   return Math.max(r, Math.round(cost*1.05/10)*10);
 }
 function scoreOf(it,m){
@@ -1389,16 +1391,13 @@ function splitName(name,cat){
   return {head,attrs,specs,raw,cat:cat||''};
 }
 function headAlternatives(head,cat){
-  const alts=[head];
-  const groups=Object.entries(SYN);
-  groups.forEach(([k,v])=>{ if(normKey(head).indexOf(normKey(k))>=0) v.forEach(x=>{ if(!alts.includes(x)) alts.push(x); }); });
-  const catHeads=CAT_HEADS[cat]||[];
-  catHeads.forEach(x=>{ if(!alts.includes(x)) alts.push(x); });
-  // 카테고리 없으면 카테고리 추정 키워드 추가
+  const syn=[head];
+  Object.entries(SYN).forEach(([k,v])=>{ if(normKey(head).indexOf(normKey(k))>=0) v.forEach(x=>{ if(!syn.includes(x)) syn.push(x); }); });
+  const catHeads=(CAT_HEADS[cat]||[]).slice();
   if(!catHeads.length){
-    Object.values(CAT_HEADS).forEach(arr=>{ if(arr.some(a=>normKey(head).indexOf(normKey(a))>=0||normKey(a).indexOf(normKey(head))>=0)) arr.forEach(x=>{ if(!alts.includes(x)) alts.push(x); }); });
+    Object.values(CAT_HEADS).forEach(arr=>{ if(arr.some(a=>normKey(head).indexOf(normKey(a))>=0||normKey(a).indexOf(normKey(head))>=0)) arr.forEach(x=>{ if(!catHeads.includes(x)) catHeads.push(x); }); });
   }
-  return alts;
+  return {syn:syn, cat:catHeads};
 }
 function buildSeo(name,cat){
   const {head,attrs,specs,raw}=splitName(name,cat);
@@ -1413,7 +1412,9 @@ function buildSeo(name,cat){
     });
     return out.replace(/\s+/g,' ').trim();
   };
-  const heads=headAlternatives(head,cat).map(h=>clean(h)).filter(Boolean);
+  const alt=headAlternatives(head,cat);
+  const heads=[head].concat(alt.syn).map(h=>clean(h)).filter(Boolean);
+  const catHeads=alt.cat.map(h=>clean(h)).filter(Boolean);
   const cleanAttrs=attrs.map(clean).filter(a=>a&&a.length>=2&&!isSpec(a));
   const cleanSpecs=specs.map(clean).filter(Boolean);
   const out=[]; const seen=new Set();
@@ -1423,31 +1424,29 @@ function buildSeo(name,cat){
     if(scanBans(t).hits.length) return;
     seen.add(t); out.push(t);
   };
-  // 1) 핵심 조합
-  push(heads[0]);
   const a1=cleanAttrs[0]||'', a2=cleanAttrs[1]||'', a3=cleanAttrs[2]||'';
+  // 1) 핵심 키워드 + 속성 조합 (검색량이 큰 순)
+  push(heads[0]);
   if(a1) push(a1+heads[0]);
   if(a2) push(a2+heads[0]);
-  if(a1) push(heads[0]+a1);
   if(a3) push(a3+heads[0]);
-  // 2) 헤드 대안 (동의어/카테고리)
-  heads.slice(1,4).forEach(h=>{ if(a1) push(a1+h); push(h); });
-  // 3) 수식어 조합
-  const extra=['추천','인기','가성비','세트','선물','정리','후기'];
-  extra.forEach(s=>{ push(heads[0]+s); });
-  if(a1) extra.slice(0,2).forEach(s=>push(a1+heads[0]+s));
-  // 4) 스펙 조합
+  // 2) 같은 품목 동의어
+  heads.slice(1,3).forEach(h=>{ push(h); if(a1) push(a1+h); });
+  // 3) 구매 의도 수식어
+  ['추천','인기','가성비','세트','선물','후기'].forEach(s=>push(heads[0]+s));
+  if(a1){ push(a1+heads[0]+'추천'); }
+  // 4) 스펙 조합 (수량·사이즈)
   cleanSpecs.slice(0,3).forEach(sp=>{ push(heads[0]+sp); if(a1) push(a1+heads[0]+sp); });
-  // 5) 카테고리 결합
+  // 5) 카테고리 대표어는 단독으로만
+  catHeads.slice(0,3).forEach(h=>push(h));
   if(cat) push(cat+' '+heads[0]);
-  // 6) 그래도 부족하면 확장 조합
-  const more=[heads[0]+'용품',heads[0]+'템',heads[0]+'세트',heads[0]+'국내'];
+  // 6) 그래도 20개가 안 차면 확장 조합
+  const more=[heads[0]+'용품',heads[0]+'템',heads[0]+'세트'];
   more.forEach(push);
-  while(out.length<20&&cleanAttrs.length){
+  let guard=0;
+  while(out.length<20&&cleanAttrs.length&&guard++<40){
     const a=cleanAttrs[out.length%cleanAttrs.length];
-    const h=heads[out.length%heads.length]||heads[0];
-    const before=out.length; push(a+h+'추천'); push(h+a);
-    if(out.length===before) break;
+    push(a+heads[0]+'세트'); push(a+heads[0]+'선물'); push(heads[0]+a+'추천');
   }
   // 제목 3안
   const T=[];
