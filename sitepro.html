@@ -518,6 +518,11 @@ const FUR_TYPES = {
    유틸
    ============================================================================ */
 function won(n) { return Math.round(n).toLocaleString('ko-KR'); }
+function qf(n) {
+  var v = Number(n) || 0;
+  if (Math.abs(v - Math.round(v)) < 0.001) { return Math.round(v).toLocaleString('ko-KR'); }
+  return v.toLocaleString('ko-KR', { maximumFractionDigits: 2 });
+}
 function num(n, d) { var v = Number(n); if (!isFinite(v)) return 0; return Math.round(v * Math.pow(10, d || 0)) / Math.pow(10, d || 0); }
 function round10(n) { return Math.round(n / 10) * 10; }
 
@@ -1139,7 +1144,7 @@ function renderInteriorResult(r) {
   }
   var rows = r.lines.map(function (l) {
     return '<tr><td>' + esc(l.group) + '</td><td>' + esc(l.name) + ' ' + badge(l.kind) + '</td>' +
-      '<td class="n">' + won(l.qty) + '</td><td>' + l.unit + '</td><td class="n">' + won(l.price) + '</td><td class="n">' + won(l.amount) + '</td></tr>';
+      '<td class="n">' + qf(l.qty) + '</td><td>' + l.unit + '</td><td class="n">' + won(l.price) + '</td><td class="n">' + won(l.amount) + '</td></tr>';
   }).join('');
   var condRows = '';
   if (r.cond.travel) { condRows += '<tr><td colspan="5">출장비 (' + won(r.cond.km) + 'km, ' + SP.COND.freeKm + 'km 초과분 왕복)</td><td class="n">' + won(r.cond.travel) + '</td></tr>'; }
@@ -1344,7 +1349,7 @@ function docQuote() {
     r.interior.lines.forEach(function (l) {
       n++;
       rows += '<tr><td class="n">' + n + '</td><td>' + esc(l.group) + '</td><td>' + esc(l.name) + '</td><td>' + l.unit + '</td>' +
-        '<td class="n">' + won(l.qty) + '</td><td class="n">' + won(l.price) + '</td><td class="n">' + won(l.amount) + '</td></tr>';
+        '<td class="n">' + qf(l.qty) + '</td><td class="n">' + won(l.price) + '</td><td class="n">' + won(l.amount) + '</td></tr>';
     });
   }
   if (r.furniture && S.furniture.items.length) {
