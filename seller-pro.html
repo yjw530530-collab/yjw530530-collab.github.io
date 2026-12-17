@@ -603,7 +603,7 @@ pre.code{background:#0f172a;color:#cbd5e1;border-radius:12px;padding:14px;font-s
                     <button class="btn btn-ghost" id="proPy">스크립트만 (.py)</button>
                     <button class="btn btn-ghost" id="proReadme">사용설명 (.txt)</button>
                   </div>
-                  <div class="small muted">파이썬 3.9+ · 필요 패키지: <b>pip install requests bcrypt</b></div>
+                  <div class="small muted">파이썬 3.9+ · 필요 패키지: <b>pip install bcrypt</b></div>
                 </div></div>
             </div>
             <div class="card"><div class="card-head"><div><h2>③ 실행</h2><p>먼저 미리보기(dry-run)로 확인하고, 문제없으면 실제 반영</p></div></div>
@@ -953,7 +953,7 @@ function renderLicenseUI(){
   if(st.ok){
     const l=st.lic, days=Math.ceil((new Date(l.end)-Date.now())/86400000);
     badge.className='badge '+(l.tier==='pro'?'pro':'ok');
-    badge.textContent=(l.tier==='pro'?'PRO':'')+TIER_INFO[l.period].name+' · D-'+days;
+    badge.textContent=(l.tier==='pro'?'PRO 이용권':TIER_INFO[l.period].name)+' · D-'+days;
     name.textContent=TIER_INFO[l.period].name; sub.textContent='만료 '+fmtDate(l.end)+' (D-'+days+')';
     dot.style.background='#34d399';
     $('#lTier').textContent=l.tier==='pro'?'프로 (API 자동화 포함)':'기본 (분석·SEO·일괄수정)';
@@ -1666,6 +1666,9 @@ $$('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
 $('#helpBtn').addEventListener('click',()=>$('#helpModal').classList.remove('hidden'));
 $('#helpClose').addEventListener('click',()=>$('#helpModal').classList.add('hidden'));
 $('#proUnlockBtn').addEventListener('click',()=>{go('license');$('#licCodeInput').focus();});
+$('#proZip').addEventListener('click',()=>downloadPro('zip'));
+$('#proPy').addEventListener('click',()=>downloadPro('py'));
+$('#proReadme').addEventListener('click',()=>downloadPro('readme'));
 
 /* --- file input --- */
 const fileInput=$('#fileInput');
@@ -1853,7 +1856,21 @@ $('#licReset').addEventListener('click',()=>{
 });
 
 /* --- init --- */
+function syncFilters(){
+  const s=S.settings;
+  if($('#fMarket')) $('#fMarket').value=s.market;
+  if($('#fPriceMode')) $('#fPriceMode').value=s.priceMode;
+  if($('#fTarget')){ $('#fTarget').value=s.target; $('#fTargetVal').textContent=s.target+'%'; }
+  if($('#fMinAmt')) $('#fMinAmt').value=s.minAmt;
+  if($('#fQuery')) $('#fQuery').value=s.query||'';
+  if($('#fSort')) $('#fSort').value=s.sort;
+  if($('#fFreeShip')) $('#fFreeShip').checked=!!s.freeShip;
+  if($('#fVat')) $('#fVat').checked=!!s.vat;
+  if($('#fBanFilter')) $('#fBanFilter').checked=!!s.banFilter;
+  if($('#fOnlyPass')) $('#fOnlyPass').checked=!!s.onlyPass;
+}
 (function init(){
+  syncFilters();
   const st=licStatus();
   if(st.ok){ enterApp(); return; }
   if(S.trial){ enterApp(); return; }
