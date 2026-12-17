@@ -537,13 +537,19 @@ pre.code{background:#0f172a;color:#cbd5e1;border-radius:12px;padding:14px;font-s
                 <button class="btn btn-primary" id="bulkDownload">일괄수정 파일 다운로드</button>
                 <button class="btn btn-ghost" id="bulkFull">분석 전체(마진 포함) 내려받기</button>
               </div>
-              <div class="notice warn" style="margin-top:14px"><span>⚠</span><div>스토어센터 <b>상품 일괄등록/수정</b>에서 내려받은 양식과 열 제목이 같아야 인식됩니다. 아래에서 열 제목을 내 양식에 맞게 바꿀 수 있어요.</div></div>
+              <div class="notice warn" style="margin-top:14px"><span>⚠</span><div>
+                <b>가장 안전한 방법</b> — 스토어센터 [상품관리 → 상품 조회/수정]에서 <b>수정양식을 먼저 내려받고</b>(A열이 상품번호), 이 파일의 값을 해당 열(상품명·판매가·태그)에 <b>붙여넣어</b> 올리세요. 상품번호 기준으로 덮어써집니다.<br>
+                · 엑셀 일괄수정은 스마트스토어 상품만, 1회 <b>500건</b>까지입니다.<br>
+                · 브랜드 ID가 지워질 수 있고, <b>간편옵션 상품·상세설명</b>은 엑셀로 일괄 수정되지 않습니다.
+              </div></div>
             </div>
           </div>
           <div class="card">
-            <div class="card-head"><div><h2>열 제목 맞추기</h2><p>스토어센터 양식의 열 제목을 그대로 적어 주세요</p></div>
+            <div class="card-head"><div><h2>열 제목 맞추기</h2><p>스토어센터 수정양식의 열 제목에 맞춰 두면 붙여넣기가 쉬워집니다</p></div>
               <span class="spacer"></span><button class="btn btn-ghost btn-sm" id="bulkResetCols">기본값</button></div>
-            <div class="card-pad"><div class="grid" id="colMapGrid" style="gap:10px"></div></div>
+            <div class="card-pad">
+              <div class="grid" id="colMapGrid" style="gap:10px"></div>
+            </div>
           </div>
         </div>
         <div class="card">
