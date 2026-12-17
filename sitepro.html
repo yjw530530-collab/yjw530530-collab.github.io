@@ -583,9 +583,12 @@ function sha256(ascii) {
      margin, vatIncluded, savingsApplied:boolean
    }
    ============================================================================ */
-function calcInterior(input) {
+function calcInterior(input, _noSave) {
   var rows = input.rows || [], cond = input.cond || {};
-  var lines = [], cost = 0, listCost = 0, savings = [], saveDirect = 0, saveScope = 0;
+  var marginRate = num(input.margin, 4) / 100;
+  var f = 1 + marginRate;
+
+  var lines = [], itemCost = 0, itemSales = 0, saveCandidates = [];
 
   rows.forEach(function (r) {
     if (!r.on) { return; }
@@ -595,64 +598,77 @@ function calcInterior(input) {
     if (qty <= 0) { return; }
     var price = (r.price === '' || r.price === undefined || r.price === null) ? cat.price : num(r.price, 0);
     var amount = qty * price;
-    cost += amount;
-    listCost += amount;
+    var sellPrice = round10(price * f);
+    var sellAmount = qty * sellPrice;
+    itemCost += amount;
+    itemSales += sellAmount;
     lines.push({
       code: r.code, group: cat.group, name: cat.name, unit: cat.unit,
-      qty: qty, price: price, amount: amount, kind: cat.kind,
-      cheap: cat.cheap, optional: !!cat.optional,
-      formula: won(qty) + ' ' + cat.unit + ' × ' + won(price) + '원 = ' + won(amount) + '원'
+      qty: qty, price: price, amount: amount,
+      sellPrice: sellPrice, sellAmount: sellAmount,
+      kind: cat.kind, cheap: cat.cheap, optional: !!cat.optional,
+      formula: qf(qty) + ' ' + cat.unit + ' × ' + won(price) + '원 = ' + won(amount) + '원'
     });
     if (cat.cheap && cat.cheap < price) {
-      var d = (price - cat.cheap) * qty;
-      saveDirect += d;
-      savings.push({ code: r.code, name: cat.name, from: price, to: cat.cheap, unit: cat.unit, qty: qty, saving: d, type: '단가 하향' });
+      saveCandidates.push({ code: r.code, name: cat.name, from: price, to: cat.cheap, unit: cat.unit, qty: qty, saving: (price - cat.cheap) * qty, type: '단가 하향' });
     }
     if (cat.optional) {
-      saveScope += amount;
-      savings.push({ code: r.code, name: cat.name, from: price, to: 0, unit: cat.unit, qty: qty, saving: amount, type: '범위 축소' });
+      saveCandidates.push({ code: r.code, name: cat.name, from: price, to: 0, unit: cat.unit, qty: qty, saving: amount, type: '범위 축소' });
     }
   });
 
-  // 시공 조건비
+  // 시공 조건비 (원가 → 판매가에 같은 마진 적용)
   var km = Math.max(0, num(cond.km, 1));
   var floors = Math.max(1, num(cond.floors, 0));
+  var elevator = cond.elevator !== false;
   var travel = Math.max(0, km - SP.COND.freeKm) * 2 * SP.COND.perKm;
-  var lift = (cond.elevator === false) ? (floors - 1) * SP.COND.liftPerFloor : 0;
-  var gongwa = cond.gongwa ? cost * SP.COND.gongwaRate : 0;
+  var lift = elevator ? 0 : (floors - 1) * SP.COND.liftPerFloor;
+  var gongwa = cond.gongwa ? itemCost * SP.COND.gongwaRate : 0;
   var condCost = travel + lift + gongwa;
+  var travelSell = round10(travel * f), liftSell = round10(lift * f), gongwaSell = round10(gongwa * f);
+  var condSell = travelSell + liftSell + gongwaSell;
 
-  var subtotal = cost + condCost;             // 원가 합계
-  var marginRate = num(input.margin, 4) / 100;
-  var sales = subtotal * (1 + marginRate);     // 공급가액
+  var subtotal = itemCost + condCost;
+  var sales = itemSales + condSell;
   var vat = input.vatIncluded ? 0 : sales * SP.COND.vatRate;
   var total = sales + vat;
 
-  // 절약 모드 (같은 범위에서 가장 싼 조합)
-  var saveTotal = saveDirect;                  // 단가 하향만으로 절감되는 액수
-  var scopeTotal = saveDirect + saveScope;     // 범위 축소까지 포함
-  var saveSales = (saveDirect + (cond.gongwa ? saveDirect * SP.COND.gongwaRate : 0)) * (1 + marginRate) * (input.vatIncluded ? 1 : 1 + SP.COND.vatRate);
-  var scopeSales = (scopeTotal + (cond.gongwa ? scopeTotal * SP.COND.gongwaRate : 0)) * (1 + marginRate) * (input.vatIncluded ? 1 : 1 + SP.COND.vatRate);
-
-  return {
+  var out = {
     lines: lines,
-    itemCost: cost,
-    cond: { travel: travel, lift: lift, gongwa: gongwa, km: km, floors: floors, elevator: cond.elevator !== false },
+    itemCost: itemCost, itemSales: itemSales,
+    cond: { travel: travel, lift: lift, gongwa: gongwa, travelSell: travelSell, liftSell: liftSell, gongwaSell: gongwaSell, condSell: condSell, km: km, floors: floors, elevator: elevator },
     condCost: condCost,
     subtotal: subtotal,
     marginRate: marginRate,
     margin: sales - subtotal,
     sales: sales, vat: vat, total: total,
-    savings: savings,
-    saveDirect: saveDirect, saveScope: saveScope,
-    saveTotal: saveTotal, scopeTotal: scopeTotal,
-    saveSales: saveSales, scopeSales: scopeSales,
+    savings: saveCandidates,
     byKind: (function () {
       var o = { self: 0, partner: 0, none: 0 };
       lines.forEach(function (l) { o[l.kind] += l.amount; });
       return o;
     })()
   };
+
+  if (!_noSave) {
+    // 절약 모드: 같은 조건에서 단가만 하향 / 범위 축소까지
+    var cheapRows = rows.map(function (r) {
+      var c = CAT_BY_CODE[r.code];
+      if (!c || !c.cheap) { return r; }
+      var cur = (r.price === undefined || r.price === null || r.price === '') ? c.price : num(r.price, 0);
+      return c.cheap < cur ? { code: r.code, on: r.on, qty: r.qty, price: c.cheap } : r;
+    });
+    var scopeRows = cheapRows.map(function (r) {
+      var c = CAT_BY_CODE[r.code];
+      return (c && c.optional) ? { code: r.code, on: false, qty: r.qty, price: r.price } : r;
+    });
+    var alt1 = calcInterior({ rows: cheapRows, cond: cond, margin: input.margin, vatIncluded: input.vatIncluded }, true);
+    var alt2 = calcInterior({ rows: scopeRows, cond: cond, margin: input.margin, vatIncluded: input.vatIncluded }, true);
+    out.saveSales = Math.max(0, total - alt1.total);
+    out.scopeSales = Math.max(0, total - alt2.total);
+    out.altTotals = { cheap: alt1.total, scope: alt2.total };
+  }
+  return out;
 }
 
 /* ============================================================================
@@ -1351,7 +1367,7 @@ function docQuote() {
     r.interior.lines.forEach(function (l) {
       n++;
       rows += '<tr><td class="n">' + n + '</td><td>' + esc(l.group) + '</td><td>' + esc(l.name) + '</td><td>' + l.unit + '</td>' +
-        '<td class="n">' + qf(l.qty) + '</td><td class="n">' + won(l.price) + '</td><td class="n">' + won(l.amount) + '</td></tr>';
+        '<td class="n">' + qf(l.qty) + '</td><td class="n">' + won(l.sellPrice) + '</td><td class="n">' + won(l.sellAmount) + '</td></tr>';
     });
   }
   if (r.furniture && S.furniture.items.length) {
@@ -1359,14 +1375,8 @@ function docQuote() {
     rows += '<tr><td class="n">' + n + '</td><td>가구</td><td>시스템가구 제작·시공 (' + furnitureSummaryLines() + ')</td><td>식</td>' +
       '<td class="n">1</td><td class="n">' + won(r.furniture.sales) + '</td><td class="n">' + won(r.furniture.sales) + '</td></tr>';
   }
-  var cond = 0;
-  if (r.interior) {
-    if (r.interior.cond.travel) { cond += r.interior.cond.travel; }
-    if (r.interior.cond.lift) { cond += r.interior.cond.lift; }
-    if (r.interior.cond.gongwa) { cond += r.interior.cond.gongwa; }
-  }
-  if (r.furniture) { cond += r.furniture.dealing.amount; }
-  if (cond > 0) { rows += '<tr><td class="n">' + (++n) + '</td><td>경비</td><td>출장·운반·양중·이전/철거 등 시공 조건비</td><td>식</td><td class="n">1</td><td class="n">' + won(cond) + '</td><td class="n">' + won(cond) + '</td></tr>'; }
+  var cond = r.interior ? r.interior.cond.condSell : 0;
+  if (cond > 0) { rows += '<tr><td class="n">' + (++n) + '</td><td>경비</td><td>출장·양중·공과잡비 (인테리어)</td><td>식</td><td class="n">1</td><td class="n">' + won(cond) + '</td><td class="n">' + won(cond) + '</td></tr>'; }
 
   var sales = (r.interior ? r.interior.sales : 0) + (r.furniture ? r.furniture.sales : 0);
   var vat = (r.interior ? r.interior.vat : 0) + (r.furniture ? r.furniture.vat : 0);
@@ -1474,7 +1484,7 @@ function csvQuote() {
   if (!RESULT.interior && !RESULT.furniture) { toast('먼저 계산하세요', '계산 버튼을 누르면 CSV가 만들어집니다.'); return; }
   var rows = [['구분', '공정', '단위', '수량', '단가', '금액']];
   if (RESULT.interior) {
-    RESULT.interior.lines.forEach(function (l) { rows.push([l.group, l.name, l.unit, l.qty, l.price, l.amount]); });
+    RESULT.interior.lines.forEach(function (l) { rows.push([l.group, l.name, l.unit, l.qty, l.sellPrice, l.sellAmount]); });
     if (RESULT.interior.cond.travel) { rows.push(['경비', '출장비', '식', 1, RESULT.interior.cond.travel, RESULT.interior.cond.travel]); }
     if (RESULT.interior.cond.lift) { rows.push(['경비', '양중비', '식', 1, RESULT.interior.cond.lift, RESULT.interior.cond.lift]); }
     if (RESULT.interior.cond.gongwa) { rows.push(['경비', '공과잡비', '식', 1, RESULT.interior.cond.gongwa, RESULT.interior.cond.gongwa]); }
