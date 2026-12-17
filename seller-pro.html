@@ -1864,7 +1864,9 @@ $('#licApply').addEventListener('click',()=>{
   const m=$('#licMsg');
   if(!r.ok){ m.className='msg bad'; m.textContent=r.msg; return; }
   m.className='msg ok'; m.textContent=r.already?'이미 사용 중인 코드입니다.':'적용되었습니다.';
-  $('#licCodeInput').value=''; renderLicenseUI(); toast('이용권이 갱신되었습니다.');
+  $('#licCodeInput').value=''; renderLicenseUI();
+  if(S.rawRows.length&&S.rawRows.length>S.items.length){ analyzeRows(); } else { renderResults(); }
+  toast('이용권이 갱신되었습니다.');
 });
 $('#licCodeInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();$('#licApply').click();} });
 $('#licReset').addEventListener('click',()=>{
