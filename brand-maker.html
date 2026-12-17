@@ -439,9 +439,9 @@ function markBadge(S, p, cx, cy, size, mood, forced){
 function initials(S){
   const en = (S.brandEn || '').trim();
   if (en){
-    const parts = en.split(/\s+/).filter(Boolean);
+    const parts = en.split(/\s+/).filter(Boolean).filter(w => /[A-Za-z0-9]/.test(w[0]));
     if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-    return en.slice(0, 2).toUpperCase();
+    return en.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || (S.brand || 'B').slice(0, 1);
   }
   return (S.brand || 'B').slice(0, 1);
 }
