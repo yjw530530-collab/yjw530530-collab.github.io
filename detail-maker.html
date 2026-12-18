@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상세메이커 — 상세페이지·썸네일·상품명 SEO 자동 생성기</title>
+<meta name="description" content="상품명·가격·특징만 넣으면 상세페이지 HTML(860px), 썸네일 3종 PNG(1000×1000·1200×628·750×1000), 상품명 SEO 3안이 바로 나오는 무료 웹앱. 템플릿 6종, 서버 전송 없음, 크레딧 0원.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="상세메이커 — 상세페이지·썸네일·상품명 SEO 자동 생성기">
+<meta property="og:description" content="상품 정보만 넣으면 상세페이지·썸네일 3종·상품명 SEO 3안이 한 번에. 템플릿 6종, 설치·서버 전송 없음.">
+<meta property="og:image" content="https://yjw530530-collab.github.io/detail-maker-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --ink:#15171c; --muted:#687081; --line:#e6e1d6; --bg:#f5f3ed; --card:#fff;
+  --brand:#1f6f5c; --brand-d:#12483c; --gold:#d9a441;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;
+  font-size:14px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+
+.top{
+  position:sticky; top:0; z-index:40; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  height:62px; padding:0 20px; background:rgba(255,255,255,.95); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.brandmark{display:flex; align-items:center; gap:10px; min-width:0}
+.brandmark .mk{width:32px;height:32px;border-radius:10px;background:var(--brand);display:grid;place-items:center;flex:none}
+.brandmark .mk svg{width:20px;height:20px}
+.brandmark b{font-size:17px; letter-spacing:-.3px; white-space:nowrap}
+.brandmark small{color:var(--muted); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.top-actions{display:flex; gap:8px; flex:none}
+.btn{border:1px solid var(--line); background:#fff; border-radius:11px; padding:9px 13px; font-weight:700; font-size:13px; color:var(--ink); line-height:1.2; transition:border-color .12s, background .12s}
+.btn:hover{border-color:#c9c2b2}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--brand); border-color:var(--brand); color:#fff}
+.btn.primary:hover{background:var(--brand-d)}
+.btn.sm{padding:7px 10px; font-size:12px; border-radius:9px}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45; cursor:default}
+.btn .em{margin-right:4px}
+
+.layout{display:grid; grid-template-columns:408px minmax(0,1fr); height:calc(100vh - 62px)}
+.panel{overflow-y:auto; padding:16px 16px 48px; border-right:1px solid var(--line); background:#fff}
+.sec{border:1px solid var(--line); border-radius:var(--radius); padding:15px 15px 14px; margin-bottom:12px; background:var(--card)}
+.sec h3{margin:0 0 11px; font-size:13px; font-weight:800; letter-spacing:.1px; display:flex; align-items:center; gap:7px}
+.sec h3 .n{width:20px;height:20px;border-radius:50%;background:var(--brand);color:#fff;font-size:11px;display:grid;place-items:center;flex:none;font-weight:700}
+.sec h3 .tag{margin-left:auto; font-size:11px; font-weight:600; color:var(--muted); letter-spacing:0}
+.row{display:flex; gap:8px}
+.row>*{flex:1; min-width:0}
+.field{margin-bottom:11px}
+.field:last-child{margin-bottom:0}
+.field label{display:block; font-size:12px; color:var(--muted); font-weight:700; margin-bottom:5px}
+.in{width:100%; border:1px solid var(--line); border-radius:10px; padding:9px 11px; background:#fff; outline:none; transition:border-color .12s, box-shadow .12s}
+.in:focus{border-color:var(--brand); box-shadow:0 0 0 3px rgba(31,111,92,.12)}
+.in::placeholder{color:#a7adb9}
+textarea.in{resize:vertical; min-height:96px; line-height:1.65; font-size:13px}
+#fFeat{min-height:118px}
+#fTable,#fShip{min-height:92px}
+.hint{font-size:11.5px; color:var(--muted); margin-top:5px; line-height:1.55}
+.priceWrap{position:relative}
+.priceWrap .unit{position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:12px; font-weight:700; color:var(--muted); pointer-events:none}
+.priceWrap .in{padding-right:30px}
+
+.tplGrid{display:grid; grid-template-columns:1fr 1fr; gap:7px}
+.tpl{border:1px solid var(--line); background:#fff; border-radius:12px; padding:9px 10px; text-align:left; display:flex; flex-direction:column; gap:6px; transition:border-color .12s, box-shadow .12s}
+.tpl:hover{border-color:#c9c2b2}
+.tpl.on{border-color:var(--brand); box-shadow:0 0 0 2px rgba(31,111,92,.16); background:#f8fcfa}
+.tpl .sw{display:flex; gap:3px}
+.tpl .sw i{width:13px; height:13px; border-radius:50%; display:block; border:1px solid rgba(0,0,0,.08)}
+.tpl b{font-size:12.5px; font-weight:800; letter-spacing:-.2px}
+.tpl span{font-size:10.5px; color:var(--muted); font-weight:600}
+
+.sampleRow{display:flex; flex-wrap:wrap; gap:6px}
+.smp{border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 11px; font-size:12px; font-weight:700; color:var(--ink)}
+.smp:hover{border-color:var(--brand); color:var(--brand)}
+.smp.on{background:var(--ink); border-color:var(--ink); color:#fff}
+
+.imgDrop{border:1px dashed #cfc8b7; border-radius:12px; padding:14px; text-align:center; background:#fbfaf6}
+.imgDrop.has{padding:10px}
+.imgDrop img{display:block; max-width:100%; max-height:150px; margin:0 auto 8px; border-radius:9px}
+.imgDrop .fakebtn{display:inline-block; border:1px solid var(--line); background:#fff; border-radius:9px; padding:8px 12px; font-size:12.5px; font-weight:700; cursor:pointer}
+.imgDrop .fakebtn:hover{border-color:var(--brand)}
+.imgDrop input[type=file]{position:absolute; width:1px; height:1px; opacity:0; overflow:hidden}
+.imgDrop .rm{margin-left:6px; border:0; background:transparent; color:#b04a3a; font-size:12px; font-weight:700; text-decoration:underline}
+.imgDrop .nm{font-size:11.5px; color:var(--muted); margin-top:6px; word-break:break-all}
+
+.stage{overflow-y:auto; padding:18px 22px 70px; background:radial-gradient(circle at 1px 1px, rgba(20,22,26,.075) 1px, transparent 0) 0 0/18px 18px, var(--bg)}
+.tabs{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px; position:sticky; top:0; z-index:20; padding:6px 0}
+.tab{border:1px solid var(--line); background:#fff; border-radius:999px; padding:9px 15px; font-weight:800; font-size:13px; letter-spacing:-.1px}
+.tab.on{background:var(--ink); color:#fff; border-color:var(--ink)}
+.tab .cnt{font-size:11px; font-weight:700; opacity:.65; margin-left:5px}
+
+.tabPanel{display:none}
+.tabPanel.on{display:block}
+.card{background:#fff; border:1px solid var(--line); border-radius:18px; padding:15px 16px; box-shadow:0 8px 30px rgba(20,22,26,.05); margin-bottom:16px}
+.card .cap{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:11px; flex-wrap:wrap}
+.card .cap b{font-size:14px; font-weight:800; letter-spacing:-.2px}
+.card .cap span{font-size:11.5px; color:var(--muted)}
+.acts{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:12px}
+
+.frameWrap{background:#eceae3; border-radius:14px; padding:14px; overflow:hidden}
+.frameWrap iframe{display:block; width:860px; border:0; background:#fff; border-radius:10px; box-shadow:0 10px 34px rgba(20,22,26,.14); transform-origin:top left}
+.frameWrap iframe.noscroll{overflow:hidden}
+.frameWrap .empty{padding:54px 20px; text-align:center; color:var(--muted); font-size:13px}
+
+.thumbGrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+.thumbCard canvas{display:block; width:100%; height:auto; border-radius:12px; border:1px solid var(--line); background:#fff}
+.thumbCard .cap{margin-top:11px; margin-bottom:9px}
+.thumbCard .acts{margin-bottom:0}
+
+.seoCard{border:1px solid var(--line); border-radius:16px; padding:16px; background:#fff; margin-bottom:12px}
+.seoCard .kind{display:inline-block; font-size:11px; font-weight:800; color:var(--brand); background:rgba(31,111,92,.09); padding:3px 9px; border-radius:999px; margin-bottom:8px}
+.seoCard .rule{font-size:11.5px; color:var(--muted); margin-bottom:8px}
+.seoCard .txt{font-size:17px; font-weight:800; letter-spacing:-.4px; line-height:1.45; word-break:keep-all; margin-bottom:10px}
+.seoCard .meta{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.seoCard .len{font-size:12px; color:var(--muted); font-weight:700}
+.seoCard .len.ok{color:var(--brand)}
+.seoCard .len.over{color:#b04a3a}
+.warn{background:#fdf3ee; border:1px solid #f2d3c3; color:#8a4a2f; border-radius:14px; padding:12px 15px; font-size:12.5px; line-height:1.7; margin-bottom:14px}
+.warn b{color:#7a3c22}
+.warn.small{background:#f1f7f4; border-color:#cfe3da; color:#2c5e4d}
+.warn .chip{display:inline-block; background:#fff; border:1px solid #ecc9b6; border-radius:999px; padding:2px 9px; font-size:11.5px; font-weight:700; margin:2px 3px 2px 0}
+
+footer.site{padding:22px 24px; color:var(--muted); font-size:12px; border-top:1px solid var(--line); background:#fff; line-height:1.7}
+footer.site b{color:var(--ink)}
+
+.toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%, 20px); background:var(--ink); color:#fff; padding:11px 18px; border-radius:999px; font-size:13px; font-weight:700; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; z-index:99; box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.toast.on{opacity:1; transform:translate(-50%, 0)}
+
+@media (max-width: 1020px){
+  .layout{grid-template-columns:1fr; height:auto}
+  .panel{border-right:0; border-bottom:1px solid var(--line); overflow:visible}
+  .stage{overflow:visible; padding:14px 14px 60px}
+  .thumbGrid{grid-template-columns:1fr}
+  .brandmark small{display:none}
+  .top{padding:0 14px}
+}
+@media (max-width: 560px){
+  .top{height:auto; padding:9px 12px; flex-wrap:wrap}
+  .top .brandmark b{font-size:15.5px}
+  .top-actions{width:100%}
+  .top-actions .btn{flex:1; text-align:center}
+  .tplGrid{grid-template-columns:1fr 1fr}
+  .tabs{position:static}
+  .tab{flex:1; text-align:center; padding:10px 8px}
+  .btn{padding:11px 13px}
+  .tab{padding:11px 8px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brandmark">
+    <span class="mk" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><path d="M8 13h8M8 16.5h5"/></svg>
+    </span>
+    <b>상세메이커</b>
+    <small>상세페이지 · 썸네일 3종 · 상품명 SEO 자동 생성</small>
+  </div>
+  <div class="top-actions">
+    <button id="btnSample" class="btn primary" type="button">✨ 예시로 보기</button>
+    <button id="btnClear" class="btn" type="button">새로 쓰기</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="panel" aria-label="상품 정보 입력">
+    <div class="sec">
+      <h3><span class="n">1</span>예시 상품으로 먼저 보기</h3>
+      <div class="sampleRow" id="sampleRow"></div>
+      <div class="hint">누르면 가상 상품(드레스룸 시공 · 집게핀 세트 · 무드등)으로 만든 결과가 바로 채워집니다. 예시 이미지도 함께 들어가요.</div>
+    </div>
+
+    <div class="sec">
+      <h3><span class="n">2</span>템플릿 <span class="tag">6종 · 글꼴 위계 3단</span></h3>
+      <div class="tplGrid" id="tplGrid"></div>
+      <div class="hint">선택한 템플릿의 색 팔레트(5색 이내)와 배치가 상세페이지·썸네일 3종에 함께 적용됩니다.</div>
+    </div>
+
+    <div class="sec">
+      <h3><span class="n">3</span>상품 정보</h3>
+      <div class="field">
+        <label for="fName">상품명 <b style="color:#b04a3a">*</b></label>
+        <input id="fName" class="in" type="text" placeholder="예: 미니 집게핀 5종 세트" autocomplete="off">
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="fPrice">판매가</label>
+          <div class="priceWrap"><input id="fPrice" class="in" type="text" inputmode="numeric" placeholder="12,900"><span class="unit">원</span></div>
+        </div>
+        <div class="field">
+          <label for="fShop">상호명</label>
+          <input id="fShop" class="in" type="text" value="행복을 나누다" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label for="fCopy">한 줄 카피</label>
+        <input id="fCopy" class="in" type="text" placeholder="예: 앞머리 하나만 집어도 정리되는 데일리 집게핀" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3><span class="n">4</span>핵심 특징 <span class="tag">3~5개</span></h3>
+      <div class="field">
+        <label for="fFeat">한 줄에 하나씩 · <b>제목 | 설명</b> 형식</label>
+        <textarea id="fFeat" class="in" placeholder="5종 세트 구성 | 매트·무광·진주까지 5가지 디자인&#10;미끄럼 방지 그립 | 실리콘 그립으로 머리를 꽉 잡아요&#10;가벼운 무게 12g | 하루 종일 꽂아도 편해요"></textarea>
+        <div class="hint">처음 5줄까지 사용합니다. 아이콘은 자동으로 배정됩니다.</div>
+      </div>
+      <div class="field">
+        <label for="fTable">옵션·사이즈 표 <span style="font-weight:600">(선택)</span></label>
+        <textarea id="fTable" class="in" placeholder="옵션 | 사이즈 | 수량&#10;기본형 | 600×1200mm | 1개&#10;확장형 | 900×1200mm | 1개"></textarea>
+        <div class="hint">첫 줄은 열 제목, 아래는 내용. <b>|</b> 로 칸을 구분합니다. 비우면 표 섹션이 빠집니다.</div>
+      </div>
+      <div class="field">
+        <label for="fShip">배송·교환 안내</label>
+        <textarea id="fShip" class="in" placeholder="배송 | 결제 후 영업일 1~3일 이내 발송&#10;교환·환불 | 수령 후 7일 이내 미사용 상품에 한해 가능&#10;주의 | 단순 변심 반품 시 왕복 배송비는 구매자 부담"></textarea>
+        <div class="hint">한 줄에 하나씩. <b>항목 | 내용</b> 형식이면 항목이 굵게 표시됩니다.</div>
+      </div>
+      <div class="field">
+        <label>대표 이미지 <span style="font-weight:600">(선택 · 1장)</span></label>
+        <div class="imgDrop" id="imgDrop">
+          <img id="imgPrev" alt="대표 이미지 미리보기" hidden>
+          <label class="fakebtn" for="fImg">이미지 고르기</label>
+          <input id="fImg" type="file" accept="image/*">
+          <button type="button" class="rm" id="btnImgDel" hidden>삭제</button>
+          <div class="nm" id="imgName">이미지는 브라우저 안에서만 쓰이고 서버로 보내지 않습니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec" style="background:#fbfaf6">
+      <h3 style="margin-bottom:8px"><span class="n" style="background:var(--gold)">i</span>안심하고 쓰세요</h3>
+      <div class="hint" style="margin-top:0">AI 이미지 생성·서버·API 호출 <b>0회</b>. 입력 내용은 이 브라우저 밖으로 나가지 않고, 결과물은 템플릿 렌더링(HTML/CSS·Canvas)으로만 만들어집니다. 크레딧 소모 없음.</div>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="detail" type="button" role="tab">① 상세페이지<span class="cnt">860px HTML</span></button>
+      <button class="tab" data-tab="thumb" type="button" role="tab">② 썸네일 3종<span class="cnt">PNG</span></button>
+      <button class="tab" data-tab="seo" type="button" role="tab">③ 상품명 SEO<span class="cnt">3안</span></button>
+    </div>
+
+    <section class="tabPanel on" id="tab-detail">
+      <div class="card">
+        <div class="cap">
+          <b>상세페이지 미리보기</b>
+          <span>폭 860px · 인라인 스타일만 사용 · 표는 table 기반</span>
+        </div>
+        <div class="acts">
+          <button id="btnCopyRich" class="btn primary" type="button">📋 에디터에 붙여넣기 복사</button>
+          <button id="btnCopySrc" class="btn" type="button">HTML 소스 복사</button>
+          <button id="btnDlHtml" class="btn" type="button">⬇ HTML 파일 다운로드</button>
+          <button id="btnDlTxt" class="btn" type="button">⬇ 텍스트만 복사용</button>
+        </div>
+        <div class="frameWrap" id="frameWrap">
+          <iframe id="pvFrame" title="상세페이지 미리보기" scrolling="no"></iframe>
+        </div>
+        <div class="hint">스마트스토어·11번가 에디터에서 <b>서식 유지</b>로 붙여넣으려면 첫 번째 버튼(에디터에 붙여넣기 복사)을 누른 뒤 에디터에 Ctrl/Cmd+V 하세요. 에디터가 서식을 지우면 [HTML 파일 다운로드]로 받은 파일을 열어 전체 선택·복사해 붙여넣으세요.</div>
+      </div>
+    </section>
+
+    <section class="tabPanel" id="tab-thumb">
+      <div class="card">
+        <div class="cap">
+          <b>썸네일 3종</b>
+          <span>1000×1000 정방형 · 1200×628 가로형 · 750×1000 세로형 · 자동 줄바꿈/자동 글자 축소</span>
+        </div>
+        <div class="acts">
+          <button id="btnDlAllThumbs" class="btn primary" type="button">⬇ 3종 한 번에 PNG 다운로드</button>
+          <span class="hint" style="margin:0; align-self:center">상품명이 길어도 영역을 넘치지 않게 글자를 줄이고 줄바꿈합니다.</span>
+        </div>
+      </div>
+      <div class="thumbGrid">
+        <div class="card thumbCard">
+          <canvas id="cSq" width="1000" height="1000"></canvas>
+          <div class="cap"><b>정방형 1000×1000</b><span>스마트스토어·인스타 대표이미지</span></div>
+          <div class="acts"><button class="btn thumbDl" data-k="sq" type="button">⬇ PNG 다운로드</button></div>
+        </div>
+        <div class="card thumbCard">
+          <canvas id="cWide" width="1200" height="628"></canvas>
+          <div class="cap"><b>가로형 1200×628</b><span>오픈마켓·블로그·카톡 공유</span></div>
+          <div class="acts"><button class="btn thumbDl" data-k="wide" type="button">⬇ PNG 다운로드</button></div>
+        </div>
+        <div class="card thumbCard">
+          <canvas id="cTall" width="750" height="1000"></canvas>
+          <div class="cap"><b>세로형 750×1000</b><span>모바일 상품 카드·릴스 커버</span></div>
+          <div class="acts"><button class="btn thumbDl" data-k="tall" type="button">⬇ PNG 다운로드</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabPanel" id="tab-seo">
+      <div id="seoWarn"></div>
+      <div id="seoList"></div>
+      <div class="warn small">
+        <b>규칙</b> · 금지어는 <b>banned_words.txt</b> 목록에서 자동으로 걸러냅니다. 결과는 규칙 기반 조합(핵심키워드 + 속성 + 수량·사이즈)이라 50자 안에서 잘리며, 마켓 정책·경쟁 상품에 맞게 마지막 한두 단어는 직접 바꿔 주세요.
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="site">
+  <b>상세메이커</b> · 상호 <b>행복을 나누다</b> · 모든 처리는 브라우저 안에서만 · 입력값 서버 전송 없음 · 이미지 생성 AI 호출 0회 ·
+  문의는 크몽 메시지 또는 구매하신 마켓의 「판매자에게 문의」를 이용해 주세요.
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 금지어 목록: banned_words.txt (build.py 가 자동 삽입) */
+const BANNED = [{"w": "최고", "g": "과장·최상급"}, {"w": "최상", "g": "과장·최상급"}, {"w": "최저가", "g": "과장·최상급"}, {"w": "1위", "g": "과장·최상급"}, {"w": "판매1위", "g": "과장·최상급"}, {"w": "전국1위", "g": "과장·최상급"}, {"w": "인기1위", "g": "과장·최상급"}, {"w": "완벽", "g": "과장·최상급"}, {"w": "무조건", "g": "과장·최상급"}, {"w": "100%", "g": "과장·최상급"}, {"w": "국내유일", "g": "과장·최상급"}, {"w": "국내최초", "g": "과장·최상급"}, {"w": "최초", "g": "과장·최상급"}, {"w": "유일", "g": "과장·최상급"}, {"w": "독보적", "g": "과장·최상급"}, {"w": "업계1등", "g": "과장·최상급"}, {"w": "압도적", "g": "과장·최상급"}, {"w": "최강", "g": "과장·최상급"}, {"w": "역대급", "g": "과장·최상급"}, {"w": "절대", "g": "과장·최상급"}, {"w": "베스트셀러", "g": "과장·최상급"}, {"w": "대박", "g": "과장·최상급"}, {"w": "최고급", "g": "과장·최상급"}, {"w": "프리미엄급", "g": "과장·최상급"}, {"w": "효도", "g": "효능·오인·과대 표시"}, {"w": "효자상품", "g": "효능·오인·과대 표시"}, {"w": "명품", "g": "효능·오인·과대 표시"}, {"w": "정품", "g": "효능·오인·과대 표시"}, {"w": "특가", "g": "효능·오인·과대 표시"}, {"w": "떨이", "g": "효능·오인·과대 표시"}, {"w": "재고정리", "g": "효능·오인·과대 표시"}, {"w": "한정수량", "g": "효능·오인·과대 표시"}, {"w": "품절임박", "g": "효능·오인·과대 표시"}, {"w": "사은품", "g": "효능·오인·과대 표시"}, {"w": "서비스증정", "g": "효능·오인·과대 표시"}, {"w": "친환경", "g": "효능·오인·과대 표시"}, {"w": "무독성", "g": "효능·오인·과대 표시"}, {"w": "천연", "g": "효능·오인·과대 표시"}, {"w": "항균", "g": "효능·오인·과대 표시"}, {"w": "살균", "g": "효능·오인·과대 표시"}, {"w": "99.9%", "g": "효능·오인·과대 표시"}, {"w": "의료기", "g": "효능·오인·과대 표시"}, {"w": "식약처", "g": "효능·오인·과대 표시"}, {"w": "FDA", "g": "효능·오인·과대 표시"}, {"w": "특허", "g": "효능·오인·과대 표시"}, {"w": "KC인증", "g": "효능·오인·과대 표시"}, {"w": "안전인증", "g": "효능·오인·과대 표시"}, {"w": "다이어트", "g": "효능·오인·과대 표시"}, {"w": "치료", "g": "효능·오인·과대 표시"}, {"w": "치유", "g": "효능·오인·과대 표시"}, {"w": "탈모", "g": "효능·오인·과대 표시"}, {"w": "면역력", "g": "효능·오인·과대 표시"}, {"w": "통증완화", "g": "효능·오인·과대 표시"}, {"w": "피부재생", "g": "효능·오인·과대 표시"}, {"w": "미백", "g": "효능·오인·과대 표시"}, {"w": "주름개선", "g": "효능·오인·과대 표시"}, {"w": "브라운", "g": "브랜드·상표"}, {"w": "로에베", "g": "브랜드·상표"}, {"w": "헤네시", "g": "브랜드·상표"}, {"w": "반스", "g": "브랜드·상표"}, {"w": "리복", "g": "브랜드·상표"}, {"w": "헤로키티", "g": "브랜드·상표"}, {"w": "헬로키티", "g": "브랜드·상표"}, {"w": "포켓몬", "g": "브랜드·상표"}, {"w": "피카츄", "g": "브랜드·상표"}, {"w": "산리오", "g": "브랜드·상표"}, {"w": "쿠로미", "g": "브랜드·상표"}, {"w": "마이멜로디", "g": "브랜드·상표"}, {"w": "시나모롤", "g": "브랜드·상표"}, {"w": "디즈니", "g": "브랜드·상표"}, {"w": "미키마우스", "g": "브랜드·상표"}, {"w": "마블", "g": "브랜드·상표"}, {"w": "지브리", "g": "브랜드·상표"}, {"w": "짱구", "g": "브랜드·상표"}, {"w": "뽀로로", "g": "브랜드·상표"}, {"w": "나이키", "g": "브랜드·상표"}, {"w": "아디다스", "g": "브랜드·상표"}, {"w": "컨버스", "g": "브랜드·상표"}, {"w": "뉴발란스", "g": "브랜드·상표"}, {"w": "푸마", "g": "브랜드·상표"}, {"w": "언더아머", "g": "브랜드·상표"}, {"w": "노스페이스", "g": "브랜드·상표"}, {"w": "샤넬", "g": "브랜드·상표"}, {"w": "구찌", "g": "브랜드·상표"}, {"w": "루이비통", "g": "브랜드·상표"}, {"w": "프라다", "g": "브랜드·상표"}, {"w": "에르메스", "g": "브랜드·상표"}, {"w": "버버리", "g": "브랜드·상표"}, {"w": "디올", "g": "브랜드·상표"}, {"w": "몽클레르", "g": "브랜드·상표"}, {"w": "애플", "g": "브랜드·상표"}, {"w": "아이폰", "g": "브랜드·상표"}, {"w": "에어팟", "g": "브랜드·상표"}, {"w": "아이패드", "g": "브랜드·상표"}, {"w": "갤럭시", "g": "브랜드·상표"}, {"w": "삼성", "g": "브랜드·상표"}, {"w": "소니", "g": "브랜드·상표"}, {"w": "다이슨", "g": "브랜드·상표"}, {"w": "발뮤다", "g": "브랜드·상표"}, {"w": "스타벅스", "g": "브랜드·상표"}, {"w": "코카콜라", "g": "브랜드·상표"}, {"w": "크록스", "g": "브랜드·상표"}, {"w": "레고", "g": "브랜드·상표"}, {"w": "MLB", "g": "브랜드·상표"}, {"w": "폴로", "g": "브랜드·상표"}, {"w": "타미힐피거", "g": "브랜드·상표"}, {"w": "캘빈클라인", "g": "브랜드·상표"}, {"w": "스탠리", "g": "브랜드·상표"}, {"w": "락앤락", "g": "브랜드·상표"}, {"w": "테팔", "g": "브랜드·상표"}, {"w": "필립스", "g": "브랜드·상표"}, {"w": "오뚜기", "g": "브랜드·상표"}, {"w": "농심", "g": "브랜드·상표"}, {"w": "비비고", "g": "브랜드·상표"}, {"w": "짝퉁", "g": "모조·위조"}, {"w": "레플리카", "g": "모조·위조"}, {"w": "이미테이션", "g": "모조·위조"}, {"w": "카피제품", "g": "모조·위조"}, {"w": "미러급", "g": "모조·위조"}, {"w": "정품급", "g": "모조·위조"}];
+
+/* ============ DATA ============ */
+/* 금지어 목록은 banned_words.txt 에서 build.py 가 자동으로 끼워 넣습니다 (아래 BANNED). */
+
+const FF = "Pretendard,-apple-system,BlinkMacSystemFont,'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif";
+const FF_SERIF = "'Noto Serif KR','Nanum Myeongjo',Batang,'AppleMyungjo',serif";
+
+/* 템플릿 6종 — 각 팔레트는 5색 이내 (bg · surface · ink · sub · accent) */
+const TEMPLATES = [
+  { id:'minimal',  name:'미니멀 화이트', kind:'미니멀',
+    pal:{ bg:'#ffffff', surface:'#f4f2ec', ink:'#15171c', sub:'#6b7280', accent:'#1f3a5f' } },
+  { id:'commerce', name:'컬러 커머스',  kind:'커머스형',
+    pal:{ bg:'#ffffff', surface:'#fff2ea', ink:'#1a1b20', sub:'#6f645e', accent:'#f0552d' } },
+  { id:'spec',     name:'스펙 정보형',  kind:'정보형',
+    pal:{ bg:'#ffffff', surface:'#f1f5f9', ink:'#0f172a', sub:'#5b6b82', accent:'#1d4ed8' } },
+  { id:'soft',     name:'파스텔 소프트', kind:'커머스형',
+    pal:{ bg:'#fdf4f0', surface:'#ffffff', ink:'#3b3340', sub:'#8b8192', accent:'#e0708f' } },
+  { id:'dark',     name:'다크 프리미엄', kind:'미니멀',
+    pal:{ bg:'#101218', surface:'#1b1e27', ink:'#f4efe4', sub:'#a9a397', accent:'#d9b36a' } },
+  { id:'natural',  name:'내추럴 그린',  kind:'정보형',
+    pal:{ bg:'#f6f4ec', surface:'#ffffff', ink:'#26302a', sub:'#6c776e', accent:'#3f7d5c' } }
+];
+
+/* 특징 아이콘 10종 (24×24 stroke) */
+const ICONS = [
+  '<path d="M12 3l2.4 5.6L20 10l-4.4 3.6L17 20l-5-3-5 3 1.4-6.4L4 10l5.6-1.4z"/>',
+  '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/>',
+  '<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
+  '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  '<path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14z"/><path d="M5 19c3-5 7-8 11-10"/>',
+  '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  '<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',
+  '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  '<path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 005.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+  '<path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>'
+];
+
+/* 예시 상품 3종 — 가상 데이터입니다. 대표 이미지는 앱이 그림(캔버스)으로 그려 넣습니다. */
+const SAMPLES = [
+  {
+    id:'dressroom', label:'드레스룸 시공', chip:'드레스룸 시공', tpl:'spec',
+    name:'드레스룸 시스템가구 시공 (조립·재단·이전설치)',
+    price:'350000',
+    copy:'현장 실측부터 조립까지, 우리 집에 딱 맞게 시공합니다',
+    feats:
+'현장 실측 맞춤 설계 | 벽면·천장 높이를 재서 틈 없이 맞춥니다\n' +
+'자체 재단 가공 | 상판·선반·서랍장을 현장에 맞게 재단합니다\n' +
+'조립·설치 한 번에 | 부품 조립부터 마감 정리까지 직접 시공합니다\n' +
+'이전 설치 가능 | 이사 갈 때 해체·재조립까지 챙겨 드립니다\n' +
+'시스템가구 전문 | 붙박이장·일반 집수리는 하지 않고 시스템가구만 시공합니다',
+    table:
+'구성 | 사이즈 (폭×높이×깊이) | 예상 일정\n' +
+'기본형 1단 | 600×2000×500mm | 반나절\n' +
+'스탠다드 3단 | 1800×2200×550mm | 1일\n' +
+'프리미엄 4단+서랍 | 2400×2400×600mm | 1~2일',
+    ship:
+'시공 지역 | 경기도 양주시·의정부·서울 북부 권역 (지역에 따라 추가 비용)\n' +
+'일정 조율 | 주문 후 실측 가능한 날짜를 메시지로 조율합니다\n' +
+'변경·취소 | 실측 전에는 자유롭게 변경·취소할 수 있습니다\n' +
+'비용 안내 | 계단·엘리베이터 사정, 자재 변경에 따라 추가 비용이 생길 수 있습니다'
+  },
+  {
+    id:'clips', label:'집게핀 세트', chip:'집게핀 세트', tpl:'commerce',
+    name:'미니 집게핀 5종 세트',
+    price:'12900',
+    copy:'앞머리 하나만 집어도 정리되는, 매일 쓰는 데일리 집게핀',
+    feats:
+'5종 세트 구성 | 매트·무광·진주까지 5가지 디자인\n' +
+'미끄럼 방지 그립 | 실리콘 그립으로 머리를 꽉 잡아요\n' +
+'가벼운 무게 12g | 하루 종일 꽂아도 머리가 아프지 않아요\n' +
+'무광 도금 | 각도에 따라 은은하게 빛나는 무광 코팅\n' +
+'휴대용 케이스 | 가방에 쏙 들어가는 미니 사이즈',
+    table:
+'옵션 | 색상 | 구성\n' +
+'매트 세트 | 블랙·버건디·아이보리·핑크 | 5종\n' +
+'진주 세트 | 화이트·크림·실버 | 5종',
+    ship:
+'배송 | 결제 후 영업일 1~3일 이내 발송 (택배)\n' +
+'교환·환불 | 상품 수령 후 7일 이내 미사용 상품에 한해 가능\n' +
+'주의 | 단순 변심 반품 시 왕복 배송비는 구매자 부담입니다\n' +
+'포장 | 파손 방지 개별 포장 후 발송합니다'
+  },
+  {
+    id:'lamp', label:'LED 무드등', chip:'LED 무드등', tpl:'dark',
+    name:'무선 LED 충전식 무드등 (3색 조절)',
+    price:'24900',
+    copy:'버튼 하나로 분위기 바꾸는 무선 미니 무드등',
+    feats:
+'3색 무드 조절 | 웜화이트·내추럴·쿨화이트 3단계\n' +
+'USB-C 충전 | 최대 12시간 사용, 충전 2시간\n' +
+'터치 스위치 | 상단을 가볍게 터치하면 켜지고 꺼져요\n' +
+'무선 휴대 | 거실·침실·캠핑 어디서나 들고 다녀요\n' +
+'과충전 방지 회로 | 충전이 끝나면 전류를 자동으로 차단해요',
+    table:
+'모델 | 크기 | 사용 시간\n' +
+'미니 | 80×110mm | 최대 8시간\n' +
+'스탠다드 | 100×150mm | 최대 12시간',
+    ship:
+'배송 | 결제 후 영업일 1~3일 이내 발송 (택배)\n' +
+'교환·환불 | 상품 수령 후 7일 이내 미사용 상품에 한해 가능\n' +
+'주의 | 단순 변심 반품 시 왕복 배송비는 구매자 부담입니다\n' +
+'구성품 | 본체 · USB-C 케이블 · 사용 설명서'
+  }
+];
+
+const DEFAULT_SHIP =
+'배송 | 결제 후 영업일 1~3일 이내 발송\n' +
+'교환·환불 | 상품 수령 후 7일 이내 미사용 상품에 한해 가능\n' +
+'주의 | 단순 변심 반품 시 왕복 배송비는 구매자 부담입니다';
+
+/* ============ ENGINE — 상세페이지 / SEO / 썸네일 (전부 브라우저 안에서) ============ */
+const CFF = "Pretendard, 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif";
+const CFS = "'Noto Serif KR', 'Nanum Myeongjo', Batang, serif";
+
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function rgba(hex, a){
+  let h = String(hex||'#000').replace('#','');
+  if(h.length===3) h = h.split('').map(c=>c+c).join('');
+  const n = parseInt(h,16)||0;
+  return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')';
+}
+function money(v){
+  const n = Number(String(v==null?'':v).replace(/[^\d]/g,''));
+  return n>0 ? n.toLocaleString('ko-KR')+'원' : '';
+}
+function cleanLine(s){ return String(s||'').replace(/\s+/g,' ').trim(); }
+
+function parseFeats(text){
+  return String(text||'').split(/\n/).map(l=>l.trim()).filter(Boolean).slice(0,5).map(l=>{
+    const i = l.indexOf('|');
+    if(i>=0) return {title:l.slice(0,i).trim(), desc:l.slice(i+1).trim()};
+    return {title:l, desc:''};
+  }).filter(f=>f.title);
+}
+function parseTable(text){
+  const lines = String(text||'').split(/\n/).map(l=>l.trim()).filter(Boolean);
+  if(!lines.length) return null;
+  let rows = lines.map(l=>l.split('|').map(c=>c.trim()));
+  const cols = Math.max.apply(null, rows.map(r=>r.length));
+  if(cols<2) return null;
+  rows = rows.map(r=>{ while(r.length<cols) r.push(''); return r; });
+  const headRe = /^(옵션|사이즈|규격|색상|수량|구성|항목|모델|가격|구분|내용|크기|재질|배송|사이즈\s*\()/;
+  let head = null;
+  if(rows.length>1 && rows[0].some(c=>headRe.test(c))) head = rows.shift();
+  return {head:head, rows:rows, cols:cols};
+}
+function parseShip(text){
+  return String(text||'').split(/\n/).map(l=>l.trim()).filter(Boolean).map(l=>{
+    const i = l.indexOf('|');
+    if(i>=0) return {label:l.slice(0,i).trim(), body:l.slice(i+1).trim()};
+    return {label:'', body:l};
+  });
+}
+
+function modelFromState(){
+  return {
+    name: cleanLine(state.name),
+    price: String(state.price||'').replace(/[^\d]/g,''),
+    copy: cleanLine(state.copy),
+    feats: parseFeats(state.feats),
+    table: parseTable(state.table),
+    ship: parseShip(state.ship),
+    shop: cleanLine(state.shop) || '행복을 나누다',
+    img: state.img || null
+  };
+}
+
+/* ---------------- 상세페이지 (인라인 스타일 전용, 표는 <table>) ---------------- */
+function iconSvg(i, color){
+  return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;">'+ICONS[i%ICONS.length]+'</svg>';
+}
+
+function buildDetail(m, tpl){
+  const p = tpl.pal, id = tpl.id;
+  const B=p.bg, SF=p.surface, INK=p.ink, SUB=p.sub, AC=p.accent;
+  const dark = (id==='dark');
+  const line = rgba(INK, dark?0.18:0.12);
+  const softTint = rgba(AC, dark?0.16:0.09);
+  const onAc = dark ? '#101218' : '#ffffff';
+  const nameH = esc(m.name || '상품명을 입력하세요');
+  const copyH = esc(m.copy);
+  const priceH = money(m.price);
+  const shopH = esc(m.shop);
+  const feats = m.feats;
+
+  const imgTag = (radius) => m.img ? '<img src="'+m.img+'" alt="'+nameH+'" style="display:block;width:100%;height:auto;border-radius:'+radius+'px;border:1px solid '+line+';box-sizing:border-box;">' : '';
+
+  function secHead(kick, title){
+    return '<div style="font-size:12px;font-weight:800;letter-spacing:2.4px;color:'+AC+';margin-bottom:8px;">'+kick+'</div>'+
+           '<h2 style="margin:0 0 22px;font-size:28px;line-height:1.35;font-weight:800;letter-spacing:-.9px;color:'+INK+';">'+title+'</h2>';
+  }
+  function iconBox(i, filled){
+    const bg = filled ? AC : softTint;
+    const col = filled ? onAc : AC;
+    return '<div style="width:46px;height:46px;border-radius:13px;background:'+bg+';text-align:center;line-height:46px;">'+iconSvg(i,col)+'</div>';
+  }
+
+  /* ---- 1. HERO ---- */
+  let hero = '';
+  if(id==='commerce'){
+    hero =
+    '<div style="background:'+AC+';padding:54px 48px 48px;">'+
+      '<div style="font-size:12px;font-weight:800;letter-spacing:2.2px;color:rgba(255,255,255,.86);margin-bottom:14px;">'+shopH+'</div>'+
+      '<h1 style="margin:0 0 14px;font-size:44px;line-height:1.28;font-weight:800;letter-spacing:-1.6px;color:#ffffff;">'+nameH+'</h1>'+
+      (copyH?'<p style="margin:0 0 28px;font-size:18px;line-height:1.7;color:rgba(255,255,255,.92);">'+copyH+'</p>':'')+
+      (priceH?'<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:separate;"><tr><td style="background:#ffffff;border-radius:999px;padding:10px 24px;font-size:13px;font-weight:800;color:'+SUB+';"><span style="margin-right:10px;">판매가</span><span style="font-size:28px;font-weight:800;color:'+AC+';letter-spacing:-.5px;">'+priceH+'</span></td></tr></table>':'')+
+    '</div>'+
+    (m.img?'<div style="padding:0 48px;margin-top:26px;">'+imgTag(18)+'</div>':'');
+  } else if(id==='spec'){
+    hero =
+    '<div style="border-top:10px solid '+AC+';padding:46px 48px 34px;">'+
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;"><tr>'+
+        '<td style="vertical-align:top;padding-right:22px;">'+
+          '<div style="font-size:12px;font-weight:800;letter-spacing:2.2px;color:'+AC+';margin-bottom:12px;">PRODUCT SPEC &middot; '+shopH+'</div>'+
+          '<h1 style="margin:0 0 14px;font-size:40px;line-height:1.32;font-weight:800;letter-spacing:-1.3px;color:'+INK+';">'+nameH+'</h1>'+
+          (copyH?'<p style="margin:0;font-size:18px;line-height:1.7;color:'+SUB+';">'+copyH+'</p>':'')+
+        '</td>'+
+        (priceH?'<td width="196" style="width:196px;vertical-align:top;text-align:right;border-left:1px solid '+line+';padding-left:20px;"><div style="font-size:12px;font-weight:700;color:'+SUB+';letter-spacing:1px;margin-bottom:4px;">판매가</div><div style="font-size:28px;font-weight:800;color:'+INK+';letter-spacing:-.5px;line-height:1.3;">'+priceH+'</div></td>':'')+
+      '</tr></table>'+
+      (m.img?'<div style="margin-top:30px;">'+imgTag(6)+'</div>':'')+
+    '</div>';
+  } else if(id==='dark'){
+    hero =
+    '<div style="padding:62px 56px 44px;border-top:3px solid '+AC+';background:linear-gradient(180deg,'+rgba(AC,0.12)+' 0%,'+rgba(AC,0)+' 340px);">'+
+      '<div style="font-size:12px;font-weight:700;letter-spacing:4px;color:'+AC+';margin-bottom:18px;">'+shopH+'</div>'+
+      '<h1 style="font-family:'+FF_SERIF+';margin:0 0 16px;font-size:42px;line-height:1.4;font-weight:700;letter-spacing:-.5px;color:'+INK+';">'+nameH+'</h1>'+
+      (copyH?'<p style="margin:0;font-size:18px;line-height:1.8;color:'+SUB+';">'+copyH+'</p>':'')+
+      (priceH?'<div style="margin-top:26px;padding-top:20px;border-top:1px solid '+line+';"><span style="font-size:12px;font-weight:700;letter-spacing:2px;color:'+SUB+';margin-right:12px;">PRICE</span><span style="font-size:34px;font-weight:700;color:'+AC+';letter-spacing:-.5px;">'+priceH+'</span></div>':'')+
+      (m.img?'<div style="margin-top:34px;">'+imgTag(10)+'</div>':'')+
+    '</div>';
+  } else if(id==='soft'){
+    hero =
+    '<div style="padding:34px 28px 0;">'+
+      '<div style="background:'+SF+';border-radius:30px;padding:46px 38px 42px;">'+
+        '<div style="display:inline-block;background:'+softTint+';color:'+AC+';font-size:12px;font-weight:800;letter-spacing:1.4px;border-radius:999px;padding:5px 13px;margin-bottom:16px;">'+shopH+'</div>'+
+        '<h1 style="margin:0 0 14px;font-size:40px;line-height:1.35;font-weight:800;letter-spacing:-1.2px;color:'+INK+';">'+nameH+'</h1>'+
+        (copyH?'<p style="margin:0 0 22px;font-size:18px;line-height:1.7;color:'+SUB+';">'+copyH+'</p>':'')+
+        (priceH?'<div><span style="display:inline-block;background:'+AC+';border-radius:14px;padding:10px 22px;font-size:26px;font-weight:800;color:#ffffff;letter-spacing:-.4px;">'+priceH+'</span><span style="font-size:12px;font-weight:700;color:'+SUB+';margin-left:10px;">판매가</span></div>':'')+
+        (m.img?'<div style="margin-top:30px;">'+imgTag(22)+'</div>':'')+
+      '</div>'+
+    '</div>';
+  } else if(id==='natural'){
+    hero =
+    '<div style="padding:56px 48px 36px;">'+
+      '<div style="font-size:12px;font-weight:800;letter-spacing:2.2px;color:'+AC+';margin-bottom:14px;">'+shopH+'</div>'+
+      '<h1 style="margin:0 0 14px;font-size:42px;line-height:1.33;font-weight:800;letter-spacing:-1.3px;color:'+INK+';">'+nameH+'</h1>'+
+      (copyH?'<p style="margin:0 0 24px;font-size:18px;line-height:1.7;color:'+SUB+';">'+copyH+'</p>':'')+
+      (priceH?'<div style="padding-bottom:14px;border-bottom:4px solid '+rgba(AC,0.35)+';"><span style="font-size:13px;font-weight:700;color:'+SUB+';margin-right:10px;">판매가</span><span style="font-size:36px;font-weight:800;color:'+AC+';letter-spacing:-.8px;">'+priceH+'</span></div>':'')+
+      (m.img?'<div style="margin-top:30px;">'+imgTag(18)+'</div>':'')+
+    '</div>';
+  } else { /* minimal */
+    hero =
+    '<div style="padding:58px 48px 36px;border-top:8px solid '+AC+';">'+
+      '<div style="font-size:12px;font-weight:800;letter-spacing:2.4px;color:'+AC+';margin-bottom:16px;">'+shopH+'</div>'+
+      '<h1 style="margin:0 0 14px;font-size:42px;line-height:1.32;font-weight:800;letter-spacing:-1.4px;color:'+INK+';">'+nameH+'</h1>'+
+      (copyH?'<p style="margin:0 0 24px;font-size:18px;line-height:1.7;color:'+SUB+';">'+copyH+'</p>':'')+
+      (priceH?'<div style="padding-top:20px;border-top:1px solid '+line+';"><span style="font-size:13px;font-weight:700;color:'+SUB+';margin-right:10px;">판매가</span><span style="font-size:36px;font-weight:800;letter-spacing:-1px;color:'+INK+';">'+priceH+'</span></div>':'')+
+      (m.img?'<div style="margin-top:32px;">'+imgTag(18)+'</div>':'')+
+    '</div>';
+  }
+
+  /* ---- 2. FEATURES ---- */
+  let featsHtml = '';
+  if(feats.length){
+    let body = '';
+    if(id==='spec'){
+      body = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;">'+
+        feats.map((f,i)=>
+          '<tr>'+
+            '<td width="64" style="width:64px;padding:16px 0;border-top:1px solid '+line+';vertical-align:top;">'+iconBox(i,false)+'</td>'+
+            '<td style="padding:16px 0;border-top:1px solid '+line+';vertical-align:top;">'+
+              '<div style="font-size:17px;font-weight:800;line-height:1.45;color:'+INK+';'+(f.desc?'margin-bottom:4px;':'')+'"><span style="color:'+AC+';font-size:13px;font-weight:800;letter-spacing:1px;margin-right:8px;">'+('0'+(i+1))+'</span>'+esc(f.title)+'</div>'+
+              (f.desc?'<div style="font-size:15px;line-height:1.7;color:'+SUB+';">'+esc(f.desc)+'</div>':'')+
+            '</td>'+
+          '</tr>').join('')+
+        '</table>';
+    } else {
+      const cardBg = (id==='commerce') ? softTint : (id==='dark' ? SF : (id==='minimal' ? SF : (id==='natural' ? SF : SF)));
+      const cardBorder = (id==='commerce') ? 'border:1px solid '+rgba(AC,0.18)+';' : (id==='dark' ? 'border:1px solid '+line+';' : (id==='soft' ? 'border:1px solid '+rgba(AC,0.20)+';' : (id==='natural' ? 'border:1px solid '+rgba(INK,0.08)+';' : 'border:1px solid '+line+';')));
+      const filled = (id==='commerce');
+      const radius = (id==='soft') ? 22 : (id==='commerce' ? 18 : 16);
+      function fcard(f,i){
+        return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;background:'+cardBg+';'+cardBorder+'border-radius:'+radius+'px;">'+
+          '<tr>'+
+            '<td width="70" style="width:70px;padding:20px 0 20px 20px;vertical-align:top;">'+iconBox(i,filled)+'</td>'+
+            '<td style="padding:19px 20px 19px 12px;vertical-align:top;">'+
+              '<div style="font-size:17px;font-weight:800;line-height:1.45;color:'+INK+';'+(f.desc?'margin-bottom:5px;':'')+'">'+esc(f.title)+'</div>'+
+              (f.desc?'<div style="font-size:14px;line-height:1.7;color:'+SUB+';">'+esc(f.desc)+'</div>':'')+
+            '</td>'+
+          '</tr>'+
+        '</table>';
+      }
+      let rows = '';
+      for(let i=0;i<feats.length;i+=2){
+        const a = fcard(feats[i], i);
+        const b = feats[i+1] ? fcard(feats[i+1], i+1) : '';
+        rows += '<tr><td width="50%" style="width:50%;vertical-align:top;padding:0 7px 14px 0;">'+a+'</td>'+
+                '<td width="50%" style="width:50%;vertical-align:top;padding:0 0 14px 7px;">'+b+'</td></tr>';
+      }
+      body = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;">'+rows+'</table>';
+    }
+    featsHtml = '<div style="padding:52px 48px 26px;">'+secHead('POINT','핵심 포인트')+body+'</div>';
+  }
+
+  /* ---- 3. TABLE ---- */
+  let tableHtml = '';
+  if(m.table){
+    const tb = m.table;
+    const headBg = (id==='spec') ? AC : SF;
+    const headInk = (id==='spec') ? '#ffffff' : INK;
+    let rowsHtml = '';
+    if(tb.head){
+      rowsHtml += '<tr>'+tb.head.map(c=>'<th style="padding:13px 14px;background:'+headBg+';color:'+headInk+';font-size:13px;font-weight:800;text-align:left;border-bottom:1px solid '+line+';letter-spacing:.2px;">'+esc(c)+'</th>').join('')+'</tr>';
+    }
+    tb.rows.forEach((r,ri)=>{
+      const zebra = (ri%2===1) ? rgba(INK, dark?0.07:0.035) : 'transparent';
+      rowsHtml += '<tr>'+r.map((c,ci)=>{
+        const topBorder = (tb.head || ri>0) ? 'border-top:1px solid '+line+';' : '';
+        return '<td style="padding:13px 14px;'+(ci===0?'font-weight:800;':'')+'color:'+(ci===0?INK:SUB)+';'+topBorder+'background:'+zebra+';vertical-align:top;">'+esc(c)+'</td>';
+      }).join('')+'</tr>';
+    });
+    tableHtml = '<div style="padding:30px 48px 8px;">'+secHead('OPTION','옵션 · 사이즈')+
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;border:1px solid '+line+';font-size:14.5px;line-height:1.6;">'+rowsHtml+'</table></div>';
+  }
+
+  /* ---- 4. SHIPPING ---- */
+  let shipHtml = '';
+  if(m.ship.length){
+    const items = m.ship.map(it=>
+      '<p style="margin:15px 0;font-size:15px;line-height:1.75;color:'+INK+';">'+
+        '<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:'+AC+';margin-right:10px;vertical-align:middle;"></span>'+
+        (it.label?'<b style="font-weight:800;color:'+INK+';">'+esc(it.label)+'</b><span style="color:'+SUB+';margin:0 6px;">·</span>':'')+
+        '<span style="color:'+SUB+';">'+esc(it.body)+'</span>'+
+      '</p>').join('');
+    shipHtml = '<div style="padding:30px 48px 44px;">'+secHead('GUIDE','배송 · 교환 안내')+
+      '<div style="background:'+SF+';border:1px solid '+line+';border-radius:16px;padding:8px 24px;">'+items+'</div></div>';
+  }
+
+  /* ---- 5. CTA ---- */
+  let ctaBg, ctaInk, ctaSub;
+  if(id==='dark'){ ctaBg=AC; ctaInk='#101218'; ctaSub='rgba(16,18,24,.72)'; }
+  else if(id==='spec'){ ctaBg=INK; ctaInk='#ffffff'; ctaSub='rgba(255,255,255,.78)'; }
+  else { ctaBg=AC; ctaInk='#ffffff'; ctaSub='rgba(255,255,255,.82)'; }
+  const cta =
+    '<div style="padding:0 32px 30px;">'+
+      '<div style="background:'+ctaBg+';border-radius:24px;padding:42px 36px;text-align:center;">'+
+        '<div style="font-size:24px;font-weight:800;letter-spacing:-.5px;color:'+ctaInk+';margin-bottom:8px;">지금 주문하기</div>'+
+        '<p style="margin:0 auto 20px;max-width:520px;font-size:15px;line-height:1.7;color:'+ctaSub+';">주문 전 궁금한 점은 문의하기로 편하게 남겨 주세요. 영업일 기준 1일 이내 답변드립니다.</p>'+
+        (priceH?'<div><span style="font-size:13px;font-weight:700;color:'+ctaSub+';margin-right:8px;">판매가</span><span style="font-size:30px;font-weight:800;letter-spacing:-.8px;color:'+ctaInk+';">'+priceH+'</span></div>':'')+
+      '</div>'+
+    '</div>';
+
+  /* ---- 6. FOOTER ---- */
+  const footer =
+    '<div style="padding:28px 48px 46px;border-top:1px solid '+line+';">'+
+      '<div style="font-size:14px;font-weight:800;color:'+INK+';margin-bottom:8px;">'+shopH+'</div>'+
+      '<div style="font-size:13px;line-height:1.9;color:'+SUB+';">'+
+        '문의 · 크몽 메시지 또는 구매하신 마켓의 「판매자에게 문의」로 연락 주세요.<br>'+
+        '답변 · 영업일 기준 1일 이내<br>'+
+        '안내 · 표시된 색상·이미지는 화면 설정에 따라 실제와 다를 수 있습니다.'+
+      '</div>'+
+    '</div>';
+
+  const fragment =
+    '<div style="max-width:860px;margin:0 auto;background:'+B+';color:'+INK+';font-family:'+FF+';font-size:16px;line-height:1.8;letter-spacing:-0.015em;text-align:left;box-sizing:border-box;word-break:keep-all;overflow-wrap:anywhere;border-radius:2px;">'+
+      hero+featsHtml+tableHtml+shipHtml+cta+footer+
+    '</div>';
+
+  const full = '<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+nameH+'</title>\n</head>\n<body style="margin:0;padding:0;background:#ffffff;">\n'+fragment+'\n</body>\n</html>';
+
+  const plainLines = [m.name, m.copy, priceH?'판매가 '+priceH:'', '']
+    .concat(feats.map(f=>'· '+f.title+(f.desc?' — '+f.desc:'')))
+    .concat(m.table ? [''] .concat([m.table.head? m.table.head.join(' | '):null].filter(Boolean)).concat(m.table.rows.map(r=>r.join(' | '))) : [])
+    .concat(m.ship.length ? [''] .concat(m.ship.map(it=>(it.label?it.label+' | ':'')+it.body)) : [])
+    .concat(['', m.shop]);
+  return {fragment:fragment, full:full, plain:plainLines.join('\n')};
+}
+
+/* ---------------- 상품명 SEO 3안 (규칙 기반) ---------------- */
+function escRe(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+function bannedScan(text){
+  const t = String(text||'').toLowerCase();
+  const hits = [];
+  BANNED.forEach(b=>{
+    if(!b.w) return;
+    const w = String(b.w);
+    if(t.indexOf(w.toLowerCase())>=0 && !hits.some(h=>h.w===w)) hits.push(b);
+  });
+  return hits;
+}
+function stripBanned(text){
+  let t = String(text||'');
+  // 긴 단어부터 지워야 '최고급'이 '최고'+'급'으로 찢어지지 않음
+  const list = BANNED.slice().sort((a,b)=>String(b.w).length-String(a.w).length);
+  list.forEach(b=>{
+    if(!b.w) return;
+    try{ t = t.replace(new RegExp(escRe(b.w),'gi'),' '); }catch(e){}
+  });
+  return t;
+}
+function coreKeyword(name){
+  let t = stripBanned(name)
+    .replace(/\[[^\]]*\]|\([^)]*\)|\{[^}]*\}/g,' ')
+    .replace(/[\/|,·•~_]+/g,' ')
+    .replace(/[^0-9A-Za-z가-힣\s+\-×*.%]/g,' ')
+    .replace(/\s+/g,' ').trim();
+  return t;
+}
+function extractAttrs(feats){
+  const out = [];
+  feats.forEach(f=>{
+    let t = stripBanned(f.title||'').replace(/[()\[\]]/g,' ').replace(/[·•]/g,' ').replace(/\s+/g,' ').trim();
+    let toks = t.split(' ').filter(Boolean);
+    while(toks.length>1 && /^(구성|가능|전문|조절|포함|제공|지원|완료|세트)$/.test(toks[toks.length-1])) toks.pop();
+    // 12자 이내로 토큰 단위 자르기
+    let a = '';
+    for(const w of toks){
+      const trial = a ? a+' '+w : w;
+      if(trial.length>12) break;
+      a = trial;
+    }
+    if(!a && toks.length) a = toks[0].slice(0,12);
+    if(a && !out.includes(a)) out.push(a);
+  });
+  return out;
+}
+function extractQty(text){
+  const t = stripBanned(text);
+  const out = [];
+  const re = /(\d+(?:\s*[+~xX×]\s*\d+)*\s*(?:개입|개|종|입|매입|매|장|세트|단계|단|색|시간|분|mm|cm|kg|ml|L|g|W|P|피스|호))/g;
+  let m;
+  while((m = re.exec(t))){
+    const s = m[1].replace(/\s+/g,' ').trim();
+    if(s && !out.includes(s)) out.push(s);
+  }
+  return out.slice(0,5);
+}
+const EXTRA_WORDS = ['가정용','사무용','차량용','캠핑용','선물용','휴대용','데일리','주방용','욕실용','침실용','거실용','여행용','반려동물','아이방','선물','미니','대형','소형','세트'];
+
+function buildSeo(m){
+  const allText = [m.name, m.copy, m.feats.map(f=>f.title+' '+f.desc).join(' '), m.table ? ((m.table.head?m.table.head.join(' '):'')+' '+m.table.rows.map(r=>r.join(' ')).join(' ')) : ''].join(' ');
+  const hits = bannedScan(allText);
+  const key = coreKeyword(m.name);
+  const attrs = extractAttrs(m.feats);
+  const qtys = extractQty(allText);
+  const extras = EXTRA_WORDS.filter(w=>allText.indexOf(w)>=0 && key.indexOf(w)<0 && !attrs.some(a=>a.indexOf(w)>=0));
+
+  const MAX = 50;
+  function compose(parts){
+    let acc = '';
+    for(const part of parts){
+      const pc = String(part||'').trim();
+      if(!pc) continue;
+      if(acc.toLowerCase().indexOf(pc.toLowerCase())>=0) continue;
+      const trial = acc ? acc+' '+pc : pc;
+      if(trial.length<=MAX){ acc = trial; continue; }
+      // 토큰 단위로 채우기
+      for(const w of pc.split(' ')){
+        if(!w) continue;
+        if(acc.toLowerCase().indexOf(w.toLowerCase())>=0) continue;
+        const t2 = acc ? acc+' '+w : w;
+        if(t2.length<=MAX) acc = t2;
+      }
+    }
+    return acc;
+  }
+
+  const defs = [
+    { kind:'검색 최적형', rule:'핵심키워드 + 속성 + 수량·사이즈',
+      alts: [[key, attrs[0], attrs[1], qtys[0]], [qtys[0], key, attrs[0]]] },
+    { kind:'속성 앞세움형', rule:'속성 + 핵심키워드 + 수량·사이즈',
+      alts: [[attrs[0]||qtys[0], key, qtys[0], attrs[2]], [qtys[0], key, attrs[0], attrs[1]], [key, attrs[1], attrs[0], qtys[0]]] },
+    { kind:'롱테일형', rule:'핵심키워드 + 수량·사이즈 + 속성 + 용도',
+      alts: [[key, qtys[0], attrs[1]||attrs[0], extras[0]||attrs[2]], [key, qtys[1]||qtys[0], attrs[2], extras[1]||attrs[3]||attrs[0]], [key, attrs[2], qtys[0], attrs[0]]] }
+  ];
+  const chosen = [];
+  const out = defs.map(d=>{
+    let text = '';
+    for(const alt of d.alts){
+      const t = compose(alt);
+      if(t && chosen.indexOf(t)<0){ text = t; break; }
+      if(t && !text) text = t;
+    }
+    if(!text) text = compose(d.alts[0]);
+    chosen.push(text);
+    return {kind:d.kind, rule:d.rule, text:text};
+  });
+  const withMeta = out.map(o=>({kind:o.kind, rule:o.rule, text:o.text, len:o.text.length, over:o.text.length>MAX}));
+  return {hits:hits, variants:withMeta, key:key, attrs:attrs, qtys:qtys, extras:extras};
+}
+
+/* ---------------- 예시 상품 대표 이미지 (캔버스로 그린 일러스트) ---------------- */
+function makeSampleImage(kind){
+  const cv = document.createElement('canvas'); cv.width = 1000; cv.height = 750;
+  const c = cv.getContext('2d');
+  function rr(x,y,w,h,r){ roundRect(c,x,y,w,h,r); c.fill(); }
+  if(kind==='dressroom'){
+    const g = c.createLinearGradient(0,0,0,750); g.addColorStop(0,'#efe7d8'); g.addColorStop(1,'#e3d8c4');
+    c.fillStyle=g; c.fillRect(0,0,1000,750);
+    c.fillStyle='#cdbca4'; c.fillRect(0,560,1000,190);
+    c.fillStyle='#bfa98e'; c.fillRect(0,556,1000,8);
+    // 창문 빛
+    c.fillStyle='rgba(255,255,255,.30)'; c.fillRect(40,70,120,320);
+    c.strokeStyle='#d6cab5'; c.lineWidth=8; c.strokeRect(40,70,120,320);
+    // 옷장
+    c.fillStyle='#8d7458'; rr(250,60,500,560,10);
+    c.fillStyle='#f5f0e6'; rr(268,78,464,524,4);
+    // 칸막이 선반
+    c.fillStyle='#b39a7a'; c.fillRect(268,236,464,12); c.fillRect(268,404,464,12);
+    // 옷걸이 옷
+    const clothes=['#a8b59b','#c9b3a3','#8d9ca8','#d8c9b0'];
+    c.fillStyle='#b7a88f'; c.fillRect(290,104,200,6);
+    clothes.forEach((col,i)=>{
+      c.fillStyle=col; rr(296+i*46,112,40,116,8);
+      c.strokeStyle='#9c8a70'; c.lineWidth=3; c.beginPath(); c.arc(316+i*46,108,5,0,7); c.stroke();
+    });
+    // 접힌 옷 stacks
+    const folds=['#d9c7b2','#9fb0a0','#c7a5a0','#8ea0ae'];
+    folds.forEach((col,i)=>{ c.fillStyle=col; rr(500,150+i*0,120,22,6); });
+    c.fillStyle='#d9c7b2'; rr(500,150,150,24,6); rr(500,180,150,24,6);
+    c.fillStyle='#9fb0a0'; rr(500,318,150,24,6); rr(500,348,150,24,6);
+    c.fillStyle='#c7a5a0'; rr(500,482,150,24,6); rr(500,512,150,24,6);
+    // 서랍
+    c.fillStyle='#cdb79a'; rr(280,430,190,76,6); rr(280,516,190,76,6);
+    c.fillStyle='#9a8468'; c.beginPath(); c.arc(375,468,8,0,7); c.fill(); c.beginPath(); c.arc(375,554,8,0,7); c.fill();
+    // 화분
+    c.fillStyle='#b98a6a'; rr(800,520,96,110,8); rr(788,506,120,24,6);
+    c.fillStyle='#6e8f6a';
+    c.beginPath(); c.ellipse(848,430,26,66,-.35,0,7); c.fill();
+    c.beginPath(); c.ellipse(818,462,22,54,-.75,0,7); c.fill();
+    c.beginPath(); c.ellipse(880,458,22,54,.55,0,7); c.fill();
+    // 러그
+    c.fillStyle='rgba(160,140,112,.35)'; c.beginPath(); c.ellipse(500,690,300,34,0,0,7); c.fill();
+  } else if(kind==='clips'){
+    c.fillStyle='#fbe7ec'; c.fillRect(0,0,1000,750);
+    c.fillStyle='#f7d2dd'; c.beginPath(); c.arc(500,375,330,0,7); c.fill();
+    c.fillStyle='rgba(0,0,0,.06)'; rr(112,120,800,520,40);
+    c.fillStyle='#ffffff'; rr(100,104,800,520,40);
+    const cols=['#1f1f24','#8c2f45','#efe5d4','#e7a3b6','#c9cdd4'];
+    const angles=[-42,-21,0,21,42];
+    cols.forEach((col,i)=>{
+      c.save(); c.translate(500,380+i*22-44); c.rotate(angles[i]*Math.PI/180);
+      // 집게 몸통
+      c.fillStyle=col; rr(-150,-24,300,48,24);
+      c.fillStyle='rgba(255,255,255,.25)'; rr(-132,-16,264,9,4);
+      // 진주
+      c.fillStyle='#f6efe6'; c.beginPath(); c.arc(144,0,26,0,7); c.fill();
+      c.fillStyle='rgba(255,255,255,.85)'; c.beginPath(); c.arc(136,-8,8,0,7); c.fill();
+      c.strokeStyle='#b9b1a4'; c.lineWidth=3; c.beginPath(); c.arc(144,0,26,0,7); c.stroke();
+      // 경첩
+      c.fillStyle='rgba(0,0,0,.18)'; c.beginPath(); c.arc(-120,0,7,0,7); c.fill();
+      c.restore();
+    });
+    c.fillStyle='rgba(224,112,143,.14)';
+    c.beginPath(); c.arc(120,640,70,0,7); c.fill();
+    c.beginPath(); c.arc(890,120,54,0,7); c.fill();
+  } else { /* lamp */
+    const g = c.createLinearGradient(0,0,0,750); g.addColorStop(0,'#1a1e2a'); g.addColorStop(1,'#0e1017');
+    c.fillStyle=g; c.fillRect(0,0,1000,750);
+    const glow = c.createRadialGradient(500,350,10,500,350,330);
+    glow.addColorStop(0,'rgba(255,220,150,.85)'); glow.addColorStop(.45,'rgba(255,200,120,.28)'); glow.addColorStop(1,'rgba(255,200,120,0)');
+    c.fillStyle=glow; c.fillRect(0,0,1000,750);
+    // 별 점
+    c.fillStyle='rgba(255,255,255,.35)';
+    [[120,110],[210,190],[830,130],[880,260],[740,90],[300,90]].forEach(p=>{ c.beginPath(); c.arc(p[0],p[1],2.6,0,7); c.fill(); });
+    // 테이블
+    c.fillStyle='#222634'; c.fillRect(0,600,1000,150);
+    c.fillStyle='#2c3142'; c.fillRect(0,596,1000,8);
+    // 무드등
+    c.fillStyle='#e7e1d5'; rr(388,556,224,46,23);
+    c.fillStyle='#d3ccbd'; c.fillRect(480,430,40,130);
+    const bulb = c.createRadialGradient(482,330,8,500,340,118);
+    bulb.addColorStop(0,'#fff8e4'); bulb.addColorStop(.55,'#ffd88f'); bulb.addColorStop(1,'#f0b55f');
+    c.fillStyle=bulb; c.beginPath(); c.arc(500,340,112,0,7); c.fill();
+    c.fillStyle='rgba(255,255,255,.5)'; c.beginPath(); c.ellipse(462,300,30,18,-.5,0,7); c.fill();
+    c.fillStyle='#cfc7b5'; rr(478,222,44,26,8);
+  }
+  return cv.toDataURL('image/jpeg', .92);
+}
+function roundRect(ctx,x,y,w,h,r){
+  r = Math.min(r, w/2, h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath();
+}
+
+/* ---------------- 썸네일 (Canvas 3종) ---------------- */
+function wrapAll(ctx, text, maxW){
+  const lines = [];
+  const words = String(text||'').replace(/\s+/g,' ').trim().split(' ').filter(Boolean);
+  let cur = '';
+  for(const w of words){
+    if(ctx.measureText(w).width > maxW){
+      if(cur){ lines.push(cur); cur = ''; }
+      let chunk = '';
+      for(const ch of w){
+        if(chunk && ctx.measureText(chunk+ch).width > maxW){ lines.push(chunk); chunk = ch; }
+        else chunk += ch;
+      }
+      cur = chunk;
+      continue;
+    }
+    const t = cur ? cur+' '+w : w;
+    if(cur && ctx.measureText(t).width > maxW){ lines.push(cur); cur = w; }
+    else cur = t;
+  }
+  if(cur) lines.push(cur);
+  return lines;
+}
+function fitText(ctx, text, maxW, maxLines, maxSize, minSize, weight, fam){
+  fam = fam || CFF; text = String(text||'');
+  let size = maxSize;
+  for(; size>=minSize; size-=2){
+    ctx.font = weight+' '+size+'px '+fam;
+    const ls = wrapAll(ctx, text, maxW);
+    if(ls.length<=maxLines) return {size:size, lines:ls};
+  }
+  ctx.font = weight+' '+minSize+'px '+fam;
+  let ls = wrapAll(ctx, text, maxW);
+  if(ls.length>maxLines){
+    ls = ls.slice(0, maxLines);
+    let last = ls[maxLines-1];
+    while(last.length>1 && ctx.measureText(last+'…').width>maxW) last = last.slice(0,-1);
+    ls[maxLines-1] = last+'…';
+  }
+  return {size:minSize, lines:ls};
+}
+function drawLines(ctx, lines, x, yTop, size, lineH, color){
+  ctx.fillStyle = color; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  const lh = size*lineH;
+  for(let i=0;i<lines.length;i++) ctx.fillText(lines[i], x, yTop + size*0.84 + i*lh);
+  return yTop + lines.length*lh;
+}
+function tracked(ctx, text, x, y, gap){
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  let cx = x;
+  for(const ch of String(text||'')){
+    ctx.fillText(ch, cx, y);
+    cx += ctx.measureText(ch).width + gap;
+  }
+  return cx;
+}
+function drawCover(ctx, img, x, y, w, h, r){
+  ctx.save();
+  if(r>0){ roundRect(ctx,x,y,w,h,r); ctx.clip(); } else { ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); }
+  const ir = img.width/img.height, br = w/h;
+  let sw, sh, sx, sy;
+  if(ir > br){ sh = img.height; sw = sh*br; sx = (img.width-sw)/2; sy = 0; }
+  else { sw = img.width; sh = sw/br; sx = 0; sy = (img.height-sh)/2; }
+  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  ctx.restore();
+}
+function featsOf(m){ return m.feats.map(f=>f.title).filter(Boolean); }
+
+function drawThumb(canvas, m, tpl, img){
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const T = { ctx:ctx, W:W, H:H, p:tpl.pal, id:tpl.id,
+    name: m.name || '상품명을 입력하세요', copy: m.copy || '', price: money(m.price),
+    shop: m.shop || '행복을 나누다', feats: featsOf(m), featsFull: m.feats, img: img || null };
+  if(tpl.id==='commerce') drawCommerce(T);
+  else if(tpl.id==='spec') drawSpec(T);
+  else if(tpl.id==='soft') drawSoft(T);
+  else if(tpl.id==='dark') drawDark(T);
+  else if(tpl.id==='natural') drawNatural(T);
+  else drawMinimal(T);
+}
+
+function panelFeaturesRows(T, x, y, w, h, opt){
+  // 이미지가 없을 때 특징 제목 2~3개를 담는 패널
+  const {ctx,p} = T;
+  opt = opt||{};
+  roundRect(ctx,x,y,w,h,opt.r||20); ctx.fillStyle = opt.bg || p.surface; ctx.fill();
+  if(opt.border){ ctx.strokeStyle = opt.border; ctx.lineWidth = opt.lw||1; roundRect(ctx,x+0.5,y+0.5,w-1,h-1,opt.r||20); ctx.stroke(); }
+  const n = Math.min(T.feats.length, opt.max||3);
+  if(!n) return;
+  const pad = opt.pad||28;
+  const rowH = (h-pad*2)/n;
+  for(let i=0;i<n;i++){
+    const yy = y + pad + i*rowH;
+    if(opt.divider && i>0){ ctx.fillStyle = opt.divider; ctx.fillRect(x+pad, yy-2, w-pad*2, 1); }
+    ctx.fillStyle = opt.num || p.accent;
+    ctx.font = '800 '+(opt.numSize||20)+'px '+CFF; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+    ctx.fillText(('0'+(i+1)), x+pad, yy + rowH*0.5 + 6);
+    const tf = fitText(ctx, T.feats[i], w-pad*2-(opt.numSize||20)-26, opt.maxLines||1, opt.titleSize||27, 16, 700);
+    ctx.fillStyle = opt.ink || p.ink; ctx.font = '700 '+tf.size+'px '+CFF;
+    ctx.fillText(tf.lines[0], x+pad+(opt.numSize||20)+16, yy + rowH*0.5 + 6);
+    if(opt.desc && T.featsFull[i] && T.featsFull[i].desc && rowH>=80){
+      const df = fitText(ctx, T.featsFull[i].desc, w-pad*2-(opt.numSize||20)-26, 1, 19, 13, 400);
+      ctx.fillStyle = opt.sub || p.sub; ctx.font = '400 '+df.size+'px '+CFF;
+      ctx.fillText(df.lines[0], x+pad+(opt.numSize||20)+16, yy + rowH*0.5 + 34);
+    }
+  }
+}
+
+/* 1) 미니멀 화이트 */
+function drawMinimal(T){
+  const {ctx,W,H,p} = T;
+  const land = W > H*1.3, tall = H > W*1.15;
+  ctx.fillStyle = p.bg; ctx.fillRect(0,0,W,H);
+  const M = land?64:(tall?56:72);
+  const panelW = land ? 430 : 0;
+  const maxW = land ? (W - M*2 - panelW - 44) : (W - M*2);
+  ctx.fillStyle = p.accent; ctx.fillRect(M, Math.round(M*0.8), 56, 8);
+  ctx.font = '700 21px '+CFF; ctx.fillStyle = p.accent;
+  tracked(ctx, T.shop, M, Math.round(M*0.8)+56, 4);
+  const titleTop = Math.round(M*0.8) + 96;
+  const tFit = fitText(ctx, T.name, maxW, land?3:3, land?72:(tall?78:90), 38, 800);
+  let y = drawLines(ctx, tFit.lines, M, titleTop, tFit.size, 1.2, p.ink);
+  if(T.copy){
+    y += 16;
+    const cFit = fitText(ctx, T.copy, maxW, 2, land?26:(tall?28:32), 19, 500);
+    y = drawLines(ctx, cFit.lines, M, y, cFit.size, 1.5, p.sub);
+  }
+  const hasPrice = !!T.price;
+  const P = land?44:(tall?42:46);
+  const priceBase = H - M + 4;
+  const captionBase = priceBase - P - 14;
+  if(hasPrice){
+    ctx.fillStyle = rgba(p.ink, .12); ctx.fillRect(M, captionBase - P - 22, maxW, 1);
+    ctx.font = '700 20px '+CFF; ctx.fillStyle = p.sub; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText('판매가', M, captionBase);
+    const pf = fitText(ctx, T.price, maxW-140, 1, P, 26, 800);
+    ctx.fillStyle = p.ink; ctx.font = '800 '+pf.size+'px '+CFF; ctx.fillText(pf.lines[0], M, priceBase);
+  }
+  const zoneTop = y + (land?0:28);
+  const zoneBottom = hasPrice ? (captionBase - P - 40) : (H - M + 4);
+  if(land){
+    const rx = W - M - panelW, ry = M, rw = panelW, rh = H - M*2;
+    if(T.img) drawCover(ctx, T.img, rx, ry, rw, rh, 22);
+    else panelFeaturesRows(T, rx, ry, rw, rh, {r:22, bg:p.surface, pad:34, max:3, titleSize:27, desc:true, divider:rgba(p.ink,.10), numSize:20});
+  } else {
+    const zx = M, zw = W - M*2, zh = zoneBottom - zoneTop;
+    if(zh >= 130){
+      if(T.img) drawCover(ctx, T.img, zx, zoneTop, zw, zh, 22);
+      else panelFeaturesRows(T, zx, zoneTop, zw, zh, {r:22, bg:p.surface, pad:30, max:zh>260?3:2, titleSize:26, desc:zh>230, divider:rgba(p.ink,.10)});
+    }
+  }
+}
+
+/* 2) 컬러 커머스 */
+function drawCommerce(T){
+  const {ctx,W,H,p} = T;
+  const land = W > H*1.3, tall = H > W*1.15;
+  const M = land?56:(tall?48:68);
+  ctx.fillStyle = p.bg; ctx.fillRect(0,0,W,H);
+  const blockH = land ? H : (tall ? Math.round(H*0.58) : Math.round(H*0.655));
+  const blockW = land ? Math.round(W*0.58) : W;
+  ctx.fillStyle = p.accent; ctx.fillRect(0,0,blockW,blockH);
+  ctx.save(); ctx.beginPath(); ctx.arc(blockW-70, 70, Math.round(Math.min(W,H)*0.23), 0, Math.PI*2); ctx.fillStyle = 'rgba(255,255,255,.09)'; ctx.fill(); ctx.restore();
+  // shop pill
+  ctx.font = '800 21px '+CFF;
+  const shopW = ctx.measureText(T.shop).width;
+  roundRect(ctx, M, M, shopW+44, 46, 23); ctx.fillStyle = '#ffffff'; ctx.fill();
+  ctx.fillStyle = p.accent; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(T.shop, M+22, M+24);
+  ctx.textBaseline = 'alphabetic';
+  const maxW = land ? (blockW - M*2) : (W - M*2);
+  const titleTop = M + 46 + 34;
+  const tFit = fitText(ctx, T.name, maxW, land?4:3, land?72:(tall?74:88), 38, 800);
+  let y = drawLines(ctx, tFit.lines, M, titleTop, tFit.size, 1.17, '#ffffff');
+  if(T.copy){
+    y += 12;
+    const cFit = fitText(ctx, T.copy, maxW, 2, land?25:(tall?26:30), 18, 500);
+    y = drawLines(ctx, cFit.lines, M, y, cFit.size, 1.5, 'rgba(255,255,255,.92)');
+  }
+  // price bottom-left
+  const hasPrice = !!T.price;
+  const P = land?54:(tall?54:62);
+  const priceBase = H - M + 2;
+  if(hasPrice){
+    ctx.font = '700 21px '+CFF; ctx.fillStyle = p.sub; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText('판매가', M, priceBase - P - 12);
+    const pf = fitText(ctx, T.price, (land?blockW:W) - M*2 - 20, 1, P, 28, 800);
+    ctx.fillStyle = p.accent; ctx.font = '800 '+pf.size+'px '+CFF; ctx.fillText(pf.lines[0], M, priceBase);
+  }
+  if(land){
+    const rx = blockW, rw = W - blockW;
+    if(T.img) drawCover(ctx, T.img, rx, 0, rw, H, 0);
+    else panelFeaturesRows(T, rx+20, M, rw-40, H-M*2, {r:24, bg:p.surface, pad:30, max:3, titleSize:28, desc:true, divider:rgba(p.accent,.18)});
+  } else {
+    if(T.img){
+      const cardSize = tall ? 260 : 320;
+      const cx = W - M - cardSize, cy = H - M - cardSize;
+      roundRect(ctx, cx-9, cy-9, cardSize+18, cardSize+18, 34); ctx.fillStyle = '#ffffff'; ctx.fill();
+      drawCover(ctx, T.img, cx, cy, cardSize, cardSize, 26);
+    } else {
+      // right-side feature list on white area
+      const fx = Math.round(W*0.52), fy = blockH + 36;
+      const fw = W - M - fx, fh = H - M - fy - 4;
+      const n = Math.min(T.feats.length, 3);
+      if(fh > 120 && n){
+        const rowH = fh/n;
+        for(let i=0;i<n;i++){
+          const yy = fy + i*rowH;
+          ctx.fillStyle = p.accent; ctx.beginPath(); ctx.arc(fx+7, yy+rowH/2-2, 6, 0, 7); ctx.fill();
+          const tf = fitText(ctx, T.feats[i], fw-26, 1, 24, 15, 700);
+          ctx.fillStyle = p.ink; ctx.font = '700 '+tf.size+'px '+CFF; ctx.textAlign='left';
+          ctx.fillText(tf.lines[0], fx+24, yy+rowH/2+3);
+        }
+      }
+    }
+  }
+}
+
+/* 3) 스펙 정보형 */
+function drawSpec(T){
+  const {ctx,W,H,p} = T;
+  const land = W > H*1.3, tall = H > W*1.15;
+  ctx.fillStyle = p.bg; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = p.accent; ctx.fillRect(0,0,W,12);
+  const M = land?52:(tall?44:60);
+  const panelW = land?320:(tall?212:244);
+  const panelX = W - panelW;
+  const maxW = panelX - M - 26;
+  const top = M + 30;
+  ctx.font = '800 19px '+CFF; ctx.fillStyle = p.accent;
+  tracked(ctx, 'PRODUCT SPEC', M, top, 3.5);
+  const tFit = fitText(ctx, T.name, maxW, land?3:(tall?4:3), land?66:(tall?62:80), 34, 800);
+  let y = drawLines(ctx, tFit.lines, M, top+32, tFit.size, 1.2, p.ink);
+  if(T.copy){
+    y += 12;
+    const cFit = fitText(ctx, T.copy, maxW, 2, land?24:(tall?23:27), 17, 500);
+    y = drawLines(ctx, cFit.lines, M, y, cFit.size, 1.5, p.sub);
+  }
+  // feature rows
+  const bottomLimit = H - M - 26;
+  let ry = y + 22;
+  const n = Math.min(T.feats.length, land?3:(tall?4:3));
+  if(n && bottomLimit - ry > 90){
+    const rowH = Math.min(land?84:(tall?86:98), (bottomLimit-ry)/n);
+    for(let i=0;i<n;i++){
+      ctx.fillStyle = rgba(p.ink,.14); ctx.fillRect(M, ry, maxW, 1);
+      ctx.font = '800 19px '+CFF; ctx.fillStyle = p.accent; ctx.textAlign = 'left'; ctx.textBaseline='alphabetic';
+      ctx.fillText('0'+(i+1), M, ry+34);
+      const tf = fitText(ctx, T.feats[i], maxW-52, 1, 26, 16, 700);
+      ctx.fillStyle = p.ink; ctx.font = '700 '+tf.size+'px '+CFF; ctx.fillText(tf.lines[0], M+48, ry+34);
+      if(T.featsFull[i].desc && rowH>=80){
+        const df = fitText(ctx, T.featsFull[i].desc, maxW-52, 1, 19, 13, 400);
+        ctx.fillStyle = p.sub; ctx.font = '400 '+df.size+'px '+CFF; ctx.fillText(df.lines[0], M+48, ry+62);
+      }
+      ry += rowH;
+    }
+  }
+  ctx.fillStyle = p.sub; ctx.font = '600 18px '+CFF; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  ctx.fillText(T.shop, M, H - M + 2);
+  // right panel
+  if(T.img){
+    drawCover(ctx, T.img, panelX, 12, panelW, H-12, 0);
+    ctx.fillStyle = rgba(p.accent, .58); ctx.fillRect(panelX, 12, panelW, H-12);
+  } else {
+    ctx.fillStyle = p.accent; ctx.fillRect(panelX, 12, panelW, H-12);
+    ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(panelX+panelW/2, H*0.36, Math.min(panelW,H)*0.26, 0, Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(panelX+panelW/2, H*0.36, Math.min(panelW,H)*0.14, 0, Math.PI*2); ctx.stroke();
+  }
+  if(T.price){
+    const px = panelX + 16, pw = panelW - 32;
+    ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = '700 17px '+CFF; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+    ctx.fillText('판매가', px, H - M - 44);
+    const pf = fitText(ctx, T.price, pw, 2, 36, 20, 800);
+    ctx.fillStyle = '#ffffff';
+    const lh = pf.size*1.2, pb = H - M + 4;
+    ctx.font = '800 '+pf.size+'px '+CFF;
+    pf.lines.forEach((ln,i)=>ctx.fillText(ln, px, pb - (pf.lines.length-1-i)*lh));
+  }
+}
+
+/* 4) 파스텔 소프트 */
+function drawSoft(T){
+  const {ctx,W,H,p} = T;
+  const land = W > H*1.3, tall = H > W*1.15;
+  ctx.fillStyle = p.bg; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = rgba(p.accent,.14); ctx.beginPath(); ctx.arc(W*0.93, H*0.08, Math.min(W,H)*0.21, 0, 7); ctx.fill();
+  ctx.fillStyle = rgba(p.accent,.10); ctx.beginPath(); ctx.arc(W*0.05, H*0.95, Math.min(W,H)*0.17, 0, 7); ctx.fill();
+  const CM = land?34:(tall?40:46);
+  roundRect(ctx, CM, CM, W-CM*2, H-CM*2, land?34:44); ctx.fillStyle = p.surface; ctx.fill();
+  const M = CM + (land?42:(tall?46:54));
+  const innerW = W - M*2;
+  let colW = innerW;
+  const imgRect = land ? {x: W-M-410, y: M, w:410, h:H-M*2, r:28} : null;
+  if(land) colW = innerW - 440;
+  // shop pill
+  ctx.font = '800 20px '+CFF;
+  const sw = ctx.measureText(T.shop).width;
+  roundRect(ctx, M, M, sw+36, 42, 21); ctx.fillStyle = rgba(p.accent,.13); ctx.fill();
+  ctx.fillStyle = p.accent; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText(T.shop, M+18, M+22);
+  ctx.textBaseline='alphabetic';
+  const titleTop = M + 42 + 28;
+  const tFit = fitText(ctx, T.name, colW, land?4:(tall?4:3), land?62:(tall?70:82), 36, 800);
+  let y = drawLines(ctx, tFit.lines, M, titleTop, tFit.size, 1.22, p.ink);
+  if(T.copy){
+    y += 12;
+    const cFit = fitText(ctx, T.copy, colW, 2, land?23:(tall?26:29), 17, 500);
+    y = drawLines(ctx, cFit.lines, M, y, cFit.size, 1.5, p.sub);
+  }
+  // price pill bottom-left
+  let pillY = H - CM - 46;
+  if(T.price){
+    const pf = fitText(ctx, T.price, colW-56, 1, land?38:(tall?40:44), 22, 800);
+    ctx.font = '800 '+pf.size+'px '+CFF;
+    const tw = ctx.measureText(pf.lines[0]).width;
+    const pillH = pf.size + 34, pillW = tw + 52;
+    pillY = H - CM - (land?34:(tall?42:50)) - pillH;
+    roundRect(ctx, M, pillY, pillW, pillH, pillH/2); ctx.fillStyle = p.accent; ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+    ctx.fillText(pf.lines[0], M+26, pillY + pillH/2 + pf.size*0.34);
+    ctx.fillStyle = p.sub; ctx.font = '700 18px '+CFF;
+    ctx.fillText('판매가', M + pillW + 14, pillY + pillH/2 + 6);
+  }
+  if(land){
+    if(T.img) drawCover(ctx, T.img, imgRect.x, imgRect.y, imgRect.w, imgRect.h, imgRect.r);
+    else panelFeaturesRows(T, imgRect.x, imgRect.y, imgRect.w, imgRect.h, {r:28, bg:rgba(p.accent,.08), pad:34, max:3, titleSize:27, desc:true, divider:rgba(p.accent,.18)});
+  } else {
+    const zx = M, zw = innerW, zt = y + 24, zb = pillY - 20, zh = zb - zt;
+    if(zh >= 120){
+      if(T.img) drawCover(ctx, T.img, zx, zt, zw, zh, 26);
+      else panelFeaturesRows(T, zx, zt, zw, zh, {r:26, bg:rgba(p.accent,.08), pad:30, max:zh>240?3:2, titleSize:26, desc:zh>220, divider:rgba(p.accent,.18)});
+    }
+  }
+}
+
+/* 5) 다크 프리미엄 */
+function drawDark(T){
+  const {ctx,W,H,p} = T;
+  const land = W > H*1.3, tall = H > W*1.15;
+  ctx.fillStyle = p.bg; ctx.fillRect(0,0,W,H);
+  let g = ctx.createRadialGradient(W*0.84,H*0.1,0,W*0.84,H*0.1,Math.max(W,H)*0.6);
+  g.addColorStop(0,'rgba(217,179,106,.24)'); g.addColorStop(1,'rgba(217,179,106,0)'); ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  g = ctx.createRadialGradient(W*0.08,H*0.96,0,W*0.08,H*0.96,Math.max(W,H)*0.5);
+  g.addColorStop(0,'rgba(217,179,106,.12)'); g.addColorStop(1,'rgba(217,179,106,0)'); ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  const F = land?22:28;
+  ctx.strokeStyle = rgba(p.accent,.5); ctx.lineWidth = 1.5; ctx.strokeRect(F, F, W-F*2, H-F*2);
+  const M = F + (land?44:(tall?42:52));
+  const panelW = land ? 400 : 0;
+  const maxW = land ? (W - M*2 - panelW - 40) : (W - M*2);
+  ctx.font = '700 20px '+CFF; ctx.fillStyle = p.accent;
+  tracked(ctx, T.shop, M, M+10, 5);
+  const titleTop = M + 46;
+  const tFit = fitText(ctx, T.name, maxW, land?4:3, land?62:(tall?68:78), 34, 700, CFS);
+  let y = drawLines(ctx, tFit.lines, M, titleTop, tFit.size, 1.34, p.ink);
+  if(T.copy){
+    y += 12;
+    const cFit = fitText(ctx, T.copy, maxW, 2, land?24:(tall?25:28), 17, 400);
+    y = drawLines(ctx, cFit.lines, M, y, cFit.size, 1.6, p.sub);
+  }
+  // divider + price
+  const P = land?42:(tall?40:44);
+  const priceBase = H - M - 2;
+  if(T.price){
+    const divY = priceBase - P - 62;
+    ctx.fillStyle = rgba(p.accent,.45); ctx.fillRect(M, divY, maxW, 1);
+    ctx.font = '700 18px '+CFF; ctx.fillStyle = p.sub;
+    tracked(ctx, 'PRICE', M, divY + 32, 3.5);
+    const pf = fitText(ctx, T.price, maxW-110, 1, P, 24, 700);
+    ctx.fillStyle = p.accent; ctx.font = '700 '+pf.size+'px '+CFF; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+    ctx.fillText(pf.lines[0], M+102, divY + 34);
+  }
+  const zoneTop = y + 24;
+  const zoneBottom = T.price ? (priceBase - P - 86) : (H - M - 20);
+  if(land){
+    const rx = W - M - panelW, ry = M, rw = panelW, rh = H - M*2;
+    if(T.img) drawCover(ctx, T.img, rx, ry, rw, rh, 12);
+    else panelFeaturesRows(T, rx, ry, rw, rh, {r:6, bg:p.surface, border:rgba(p.accent,.28), pad:32, max:3, titleSize:25, desc:true, divider:rgba(p.accent,.22), ink:p.ink, sub:p.sub});
+  } else {
+    const zx = M, zw = W - M*2, zh = zoneBottom - zoneTop;
+    if(zh >= 120){
+      if(T.img) drawCover(ctx, T.img, zx, zoneTop, zw, zh, 12);
+      else panelFeaturesRows(T, zx, zoneTop, zw, zh, {r:6, bg:p.surface, border:rgba(p.accent,.28), pad:30, max:zh>240?3:2, titleSize:25, desc:zh>220, divider:rgba(p.accent,.22), ink:p.ink, sub:p.sub});
+    }
+  }
+}
+
+/* 6) 내추럴 그린 */
+function drawNatural(T){
+  const {ctx,W,H,p} = T;
+  const land = W > H*1.3, tall = H > W*1.15;
+  ctx.fillStyle = p.bg; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = rgba(p.accent,.11); ctx.beginPath(); ctx.arc(W*0.94, H*0.04, Math.min(W,H)*0.24, 0, 7); ctx.fill();
+  ctx.fillStyle = rgba(p.accent,.06); ctx.beginPath(); ctx.arc(W*0.04, H*0.98, Math.min(W,H)*0.18, 0, 7); ctx.fill();
+  const M = land?62:(tall?54:74);
+  const panelW = land ? 420 : 0;
+  const maxW = land ? (W - M*2 - panelW - 46) : (W - M*2);
+  // eyebrow dot + shop
+  ctx.fillStyle = p.accent; ctx.beginPath(); ctx.arc(M+7, Math.round(M*0.86)+6, 7, 0, 7); ctx.fill();
+  ctx.font = '800 21px '+CFF; ctx.fillStyle = p.accent;
+  tracked(ctx, T.shop, M+26, Math.round(M*0.86)+14, 3.5);
+  const titleTop = Math.round(M*0.86) + 54;
+  const tFit = fitText(ctx, T.name, maxW, land?3:3, land?70:(tall?76:88), 38, 800);
+  let y = drawLines(ctx, tFit.lines, M, titleTop, tFit.size, 1.22, p.ink);
+  if(T.copy){
+    y += 14;
+    const cFit = fitText(ctx, T.copy, maxW, 2, land?26:(tall?28:31), 19, 500);
+    y = drawLines(ctx, cFit.lines, M, y, cFit.size, 1.5, p.sub);
+  }
+  // underline + price
+  const P = land?46:(tall?44:48);
+  const priceBase = H - M + 2;
+  if(T.price){
+    ctx.fillStyle = p.accent; ctx.fillRect(M, priceBase - P - 78, 64, 6);
+    ctx.font = '700 20px '+CFF; ctx.fillStyle = p.sub; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+    ctx.fillText('판매가', M, priceBase - P - 14);
+    const pf = fitText(ctx, T.price, maxW, 1, P, 26, 800);
+    ctx.fillStyle = p.accent; ctx.font = '800 '+pf.size+'px '+CFF; ctx.fillText(pf.lines[0], M, priceBase);
+  }
+  const zoneTop = y + 24;
+  const zoneBottom = T.price ? (priceBase - P - 104) : (H - M - 20);
+  if(land){
+    const rx = W - M - panelW, ry = M, rw = panelW, rh = H - M*2;
+    if(T.img) drawCover(ctx, T.img, rx, ry, rw, rh, 20);
+    else panelFeaturesRows(T, rx, ry, rw, rh, {r:20, bg:p.surface, border:rgba(p.ink,.08), pad:32, max:3, titleSize:26, desc:true, divider:rgba(p.ink,.10)});
+  } else {
+    const zx = M, zw = W - M*2, zh = zoneBottom - zoneTop;
+    if(zh >= 120){
+      if(T.img) drawCover(ctx, T.img, zx, zoneTop, zw, zh, 20);
+      else panelFeaturesRows(T, zx, zoneTop, zw, zh, {r:20, bg:p.surface, border:rgba(p.ink,.08), pad:30, max:zh>240?3:2, titleSize:26, desc:zh>220, divider:rgba(p.ink,.10)});
+    }
+  }
+}
+
+/* ============ APP — UI 연결 ============ */
+function $(s){ return document.querySelector(s); }
+function $all(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+
+const state = {
+  tpl:'minimal', name:'', price:'', copy:'', feats:'', table:'', ship:'',
+  shop:'행복을 나누다', img:null, sampleIdx:-1, tab:'detail'
+};
+let cachedDetail = null;
+let sampleImgCache = {};
+let thumbImg = null, thumbImgSrc = '';
+let refreshTimer = null, saveTimer = null;
+
+function tplById(id){ for(const t of TEMPLATES) if(t.id===id) return t; return TEMPLATES[0]; }
+
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>el.classList.remove('on'), 2200);
+}
+
+/* ---- 템플릿 칩 ---- */
+function renderTplGrid(){
+  const box = $('#tplGrid');
+  box.innerHTML = TEMPLATES.map(t=>
+    '<button type="button" class="tpl'+(t.id===state.tpl?' on':'')+'" data-tpl="'+t.id+'">'+
+      '<span class="sw">'+[t.pal.bg,t.pal.surface,t.pal.ink,t.pal.sub,t.pal.accent].map(c=>'<i style="background:'+c+'"></i>').join('')+'</span>'+
+      '<b>'+esc(t.name)+'</b>'+
+      '<span>'+esc(t.kind)+'</span>'+
+    '</button>').join('');
+}
+
+/* ---- 예시 칩 ---- */
+function renderSampleRow(){
+  const box = $('#sampleRow');
+  box.innerHTML = SAMPLES.map((s,i)=>
+    '<button type="button" class="smp'+(state.sampleIdx===i?' on':'')+'" data-smp="'+i+'">예시 '+(i+1)+' · '+esc(s.chip)+'</button>'
+  ).join('');
+}
+
+function syncFormFromState(){
+  $('#fName').value = state.name;
+  $('#fPrice').value = state.price ? Number(state.price).toLocaleString('ko-KR') : '';
+  $('#fCopy').value = state.copy;
+  $('#fFeat').value = state.feats;
+  $('#fTable').value = state.table;
+  $('#fShip').value = state.ship;
+  $('#fShop').value = state.shop;
+  syncImgUI();
+}
+function readFormToState(){
+  state.name = $('#fName').value;
+  state.price = $('#fPrice').value.replace(/[^\d]/g,'');
+  state.copy = $('#fCopy').value;
+  state.feats = $('#fFeat').value;
+  state.table = $('#fTable').value;
+  state.ship = $('#fShip').value;
+  state.shop = $('#fShop').value;
+}
+function syncImgUI(){
+  const img = $('#imgPrev'), del = $('#btnImgDel'), drop = $('#imgDrop'), nm = $('#imgName');
+  if(state.img){
+    img.src = state.img; img.hidden = false; del.hidden = false; drop.classList.add('has');
+    nm.textContent = '대표 이미지가 상세페이지와 썸네일에 함께 들어갑니다.';
+  } else {
+    img.removeAttribute('src'); img.hidden = true; del.hidden = true; drop.classList.remove('has');
+    nm.textContent = '이미지는 브라우저 안에서만 쓰이고 서버로 보내지 않습니다.';
+  }
+}
+
+/* ---- 이미지 불러오기 ---- */
+function loadThumbImage(){
+  if(!state.img){ thumbImg = null; thumbImgSrc = ''; return; }
+  if(thumbImgSrc === state.img) return;
+  thumbImgSrc = state.img;
+  const im = new Image();
+  im.onload = ()=>{ thumbImg = im; renderThumbs(); };
+  im.onerror = ()=>{ thumbImg = null; renderThumbs(); };
+  im.src = state.img;
+}
+
+function handleFile(file){
+  if(!file) return;
+  if(!/^image\//.test(file.type)){ toast('이미지 파일만 올릴 수 있어요.'); return; }
+  const fr = new FileReader();
+  fr.onload = ()=>{
+    const im = new Image();
+    im.onload = ()=>{
+      const MAX = 1000;
+      let w = im.width, h = im.height;
+      const k = Math.min(1, MAX/Math.max(w,h));
+      w = Math.round(w*k); h = Math.round(h*k);
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const cx = cv.getContext('2d');
+      cx.fillStyle = '#ffffff'; cx.fillRect(0,0,w,h);
+      cx.drawImage(im,0,0,w,h);
+      state.img = cv.toDataURL('image/jpeg', 0.86);
+      state.sampleIdx = -1; renderSampleRow();
+      syncImgUI(); loadThumbImage(); scheduleRefresh(); saveLocal();
+      toast('대표 이미지를 넣었어요 (' + w + '×' + h + ')');
+    };
+    im.onerror = ()=>toast('이미지를 읽지 못했어요.');
+    im.src = fr.result;
+  };
+  fr.readAsDataURL(file);
+}
+
+/* ---- 렌더 ---- */
+function scheduleRefresh(){ clearTimeout(refreshTimer); refreshTimer = setTimeout(refresh, 140); }
+function refresh(){
+  readFormToState();
+  renderDetail();
+  loadThumbImage();
+  renderThumbs();
+  renderSeo();
+  saveLocal();
+}
+
+function renderDetail(){
+  const m = modelFromState();
+  const tpl = tplById(state.tpl);
+  cachedDetail = buildDetail(m, tpl);
+  const f = $('#pvFrame');
+  f.srcdoc = cachedDetail.full;
+}
+
+function fitFrame(){
+  const f = $('#pvFrame'), wrap = $('#frameWrap');
+  if(!f || !wrap || !wrap.offsetParent) return;
+  const avail = Math.max(200, wrap.clientWidth - 28);
+  const k = Math.max(0.2, Math.min(1, avail/860));
+  f.style.transform = 'scale('+k+')';
+  let h = 1400;
+  try{
+    const d = f.contentDocument;
+    if(d && d.documentElement) h = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0) || h;
+  }catch(e){}
+  f.style.height = h + 'px';
+  wrap.style.height = (Math.round(h*k) + 28) + 'px';
+}
+
+function renderThumbs(){
+  const m = modelFromState();
+  const tpl = tplById(state.tpl);
+  drawThumb($('#cSq'), m, tpl, thumbImg);
+  drawThumb($('#cWide'), m, tpl, thumbImg);
+  drawThumb($('#cTall'), m, tpl, thumbImg);
+}
+
+function renderSeo(){
+  const m = modelFromState();
+  const r = buildSeo(m);
+  const warn = $('#seoWarn');
+  if(!m.name){
+    warn.innerHTML = '<div class="warn">상품명을 입력하면 SEO 문구 3안이 만들어집니다.</div>';
+    $('#seoList').innerHTML = '';
+    return;
+  }
+  if(r.hits.length){
+    warn.innerHTML = '<div class="warn"><b>금지어 '+r.hits.length+'개가 입력에서 발견됐어요.</b> 아래 단어는 결과에서 자동으로 뺐습니다.<br>'+
+      r.hits.map(h=>'<span class="chip">'+esc(h.w)+' <span style="opacity:.65;font-weight:600">'+esc(h.g||'')+'</span></span>').join('')+
+      '</div>';
+  } else {
+    warn.innerHTML = '<div class="warn small"><b>금지어 검사 통과</b> · 상품명·특징·옵션 표에서 banned_words.txt 목록과 겹치는 단어가 없습니다.</div>';
+  }
+  const chips = []
+    .concat(r.key ? ['핵심키워드: '+r.key] : [])
+    .concat(r.attrs.length ? ['속성: '+r.attrs.join(' / ')] : [])
+    .concat(r.qtys.length ? ['수량·사이즈: '+r.qtys.join(' / ')] : [])
+    .concat(r.extras.length ? ['용도: '+r.extras[0]] : []);
+  let html = '<div class="warn small" style="background:#fff;border-color:var(--line);color:var(--muted);"><b style="color:var(--ink)">조합 재료</b><br>'+
+    chips.map(c=>'<span class="chip" style="border-color:var(--line);color:var(--ink)">'+esc(c)+'</span>').join('')+'</div>';
+  html += r.variants.map((v,i)=>
+    '<div class="seoCard">'+
+      '<div class="kind">'+esc(v.kind)+'</div>'+
+      '<div class="rule">'+esc(v.rule)+'</div>'+
+      '<div class="txt">'+(v.text?esc(v.text):'<span style="color:#a7adb9;font-weight:600">입력한 상품명에서 만들 수 있는 키워드가 부족해요</span>')+'</div>'+
+      '<div class="meta">'+
+        '<span class="len '+(v.over?'over':'ok')+'">'+v.len+'자 · 권장 50자 이내 '+(v.over?'초과':'통과')+'</span>'+
+        '<button type="button" class="btn sm seoCopy" data-i="'+i+'"'+(v.text?'':' disabled')+'>복사</button>'+
+      '</div>'+
+    '</div>').join('');
+  $('#seoList').innerHTML = html;
+  window._seoVariants = r.variants;
+}
+
+/* ---- 클립보드 ---- */
+async function copyText(text, msg){
+  try{
+    await navigator.clipboard.writeText(text);
+    toast(msg || '복사했어요.');
+  }catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select();
+    let ok=false; try{ ok = document.execCommand('copy'); }catch(err){}
+    ta.remove();
+    toast(ok ? (msg || '복사했어요.') : '복사 권한이 없어요. 직접 선택해 복사해 주세요.');
+  }
+}
+async function copyRich(){
+  if(!cachedDetail) return;
+  const html = cachedDetail.fragment, text = cachedDetail.plain;
+  try{
+    await navigator.clipboard.write([new ClipboardItem({
+      'text/html': new Blob([html], {type:'text/html'}),
+      'text/plain': new Blob([text], {type:'text/plain'})
+    })]);
+    toast('상세페이지 서식을 복사했어요. 에디터에 붙여넣기(Ctrl/Cmd+V) 하세요.');
+    return;
+  }catch(e){}
+  // fallback: contenteditable 선택 복사
+  const d = document.createElement('div');
+  d.contentEditable = 'true'; d.style.position='fixed'; d.style.left='-9999px'; d.style.top='0';
+  d.innerHTML = html; document.body.appendChild(d);
+  const sel = window.getSelection(); const range = document.createRange();
+  range.selectNodeContents(d); sel.removeAllRanges(); sel.addRange(range);
+  let ok = false; try{ ok = document.execCommand('copy'); }catch(err){}
+  sel.removeAllRanges(); d.remove();
+  if(ok) toast('상세페이지 서식을 복사했어요. 에디터에 붙여넣기 하세요.');
+  else copyText(html, '클립보드 서식 복사가 막혀 HTML 소스를 복사했어요. 에디터 HTML 모드에 붙여넣으세요.');
+}
+
+/* ---- 다운로드 ---- */
+function safeName(s){ return String(s||'상품').replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,'_').slice(0,40) || '상품'; }
+function downloadBlob(filename, blob){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; document.body.appendChild(a); a.click();
+  setTimeout(()=>{ a.remove(); URL.revokeObjectURL(url); }, 800);
+}
+function dlHtml(){
+  if(!cachedDetail) return;
+  const m = modelFromState();
+  const blob = new Blob([cachedDetail.full], {type:'text/html;charset=utf-8'});
+  downloadBlob('상세페이지_'+safeName(m.name)+'_'+state.tpl+'.html', blob);
+  toast('상세페이지 HTML 파일을 저장했어요.');
+}
+function dlThumb(kind){
+  const map = {sq:'#cSq', wide:'#cWide', tall:'#cTall'};
+  const label = {sq:'1000x1000', wide:'1200x628', tall:'750x1000'};
+  const cv = $(map[kind]);
+  const m = modelFromState();
+  cv.toBlob(blob=>{
+    if(!blob){ toast('PNG 저장에 실패했어요.'); return; }
+    downloadBlob('썸네일_'+label[kind]+'_'+safeName(m.name)+'_'+state.tpl+'.png', blob);
+  }, 'image/png');
+}
+function dlAllThumbs(){
+  const kinds = ['sq','wide','tall'];
+  kinds.forEach((k,i)=>setTimeout(()=>dlThumb(k), i*420));
+  toast('썸네일 3종 PNG를 저장합니다.');
+}
+
+/* ---- 예시 / 초기화 ---- */
+function sampleImage(id){
+  if(!sampleImgCache[id]) sampleImgCache[id] = makeSampleImage(id);
+  return sampleImgCache[id];
+}
+function applySample(i){
+  const s = SAMPLES[i];
+  if(!s) return;
+  state.sampleIdx = i;
+  state.tpl = s.tpl;
+  state.name = s.name;
+  state.price = s.price;
+  state.copy = s.copy;
+  state.feats = s.feats;
+  state.table = s.table;
+  state.ship = s.ship;
+  state.shop = '행복을 나누다';
+  state.img = sampleImage(s.id);
+  renderTplGrid();
+  renderSampleRow();
+  syncFormFromState();
+  thumbImgSrc = '';
+  refresh();
+  fitFrame();
+  toast('예시 '+(i+1)+' · '+s.label+' 상품을 불러왔어요.');
+}
+function clearAll(){
+  state.tpl = 'minimal';
+  state.name = ''; state.price = ''; state.copy = ''; state.feats = ''; state.table = '';
+  state.ship = DEFAULT_SHIP;
+  state.shop = '행복을 나누다';
+  state.img = null; state.sampleIdx = -1;
+  renderTplGrid(); renderSampleRow(); syncFormFromState();
+  thumbImg = null; thumbImgSrc = '';
+  refresh();
+  fitFrame();
+  toast('새 상품을 쓸 준비가 됐어요. 상품명부터 입력해 보세요.');
+  const n = $('#fName'); if(n) n.focus();
+}
+
+/* ---- 탭 ---- */
+function switchTab(tab){
+  state.tab = tab;
+  $all('.tab').forEach(b=>b.classList.toggle('on', b.getAttribute('data-tab')===tab));
+  $all('.tabPanel').forEach(p=>p.classList.toggle('on', p.id==='tab-'+tab));
+  if(tab==='detail') setTimeout(fitFrame, 30);
+  if(tab==='thumb') renderThumbs();
+}
+
+/* ---- 브라우저 저장 ---- */
+function saveLocal(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{
+      localStorage.setItem('detail_maker_v1', JSON.stringify({
+        tpl:state.tpl, name:state.name, price:state.price, copy:state.copy, feats:state.feats,
+        table:state.table, ship:state.ship, shop:state.shop, sampleIdx:state.sampleIdx
+      }));
+    }catch(e){}
+  }, 250);
+}
+function loadLocal(){
+  try{
+    const raw = localStorage.getItem('detail_maker_v1');
+    if(!raw) return false;
+    const o = JSON.parse(raw);
+    if(!o || (!o.name && !o.feats)) return false;
+    Object.keys(o).forEach(k=>{ if(k in state) state[k] = o[k]; });
+    return true;
+  }catch(e){ return false; }
+}
+
+/* ---- 시작 ---- */
+function init(){
+  renderTplGrid();
+  renderSampleRow();
+
+  // 이벤트
+  $('#tplGrid').addEventListener('click', e=>{
+    const b = e.target.closest('.tpl'); if(!b) return;
+    state.tpl = b.getAttribute('data-tpl');
+    renderTplGrid(); scheduleRefresh();
+  });
+  $('#sampleRow').addEventListener('click', e=>{
+    const b = e.target.closest('.smp'); if(!b) return;
+    applySample(Number(b.getAttribute('data-smp')));
+  });
+  $('#btnSample').addEventListener('click', ()=>{
+    const next = (state.sampleIdx + 1 + SAMPLES.length) % SAMPLES.length;
+    applySample(next);
+  });
+  $('#btnClear').addEventListener('click', clearAll);
+
+  ['fName','fPrice','fCopy','fFeat','fTable','fShip','fShop'].forEach(id=>{
+    const el = $('#'+id);
+    el.addEventListener('input', ()=>{
+      if(id==='fName' || id==='fCopy' || id==='fFeat' || id==='fTable' || id==='fShip' || id==='fShop'){
+        if(state.sampleIdx>=0){ state.sampleIdx = -1; renderSampleRow(); }
+      }
+      scheduleRefresh();
+    });
+  });
+  $('#fPrice').addEventListener('blur', ()=>{
+    const n = Number($('#fPrice').value.replace(/[^\d]/g,''));
+    $('#fPrice').value = n ? n.toLocaleString('ko-KR') : '';
+  });
+
+  $('#fImg').addEventListener('change', e=>{
+    handleFile(e.target.files && e.target.files[0]);
+    e.target.value = '';
+  });
+  $('#btnImgDel').addEventListener('click', ()=>{
+    state.img = null; thumbImg = null; thumbImgSrc = '';
+    syncImgUI(); scheduleRefresh();
+  });
+
+  $all('.tab').forEach(b=>b.addEventListener('click', ()=>switchTab(b.getAttribute('data-tab'))));
+
+  $('#btnCopyRich').addEventListener('click', copyRich);
+  $('#btnCopySrc').addEventListener('click', ()=>cachedDetail && copyText(cachedDetail.fragment, '상세페이지 HTML 소스를 복사했어요.'));
+  $('#btnDlHtml').addEventListener('click', dlHtml);
+  $('#btnDlTxt').addEventListener('click', ()=>cachedDetail && copyText(cachedDetail.plain, '텍스트 버전을 복사했어요.'));
+  $('#btnDlAllThumbs').addEventListener('click', dlAllThumbs);
+  $all('.thumbDl').forEach(b=>b.addEventListener('click', ()=>dlThumb(b.getAttribute('data-k'))));
+
+  $('#seoList').addEventListener('click', e=>{
+    const b = e.target.closest('.seoCopy'); if(!b) return;
+    const i = Number(b.getAttribute('data-i'));
+    const v = (window._seoVariants||[])[i];
+    if(v && v.text) copyText(v.text, '상품명 '+(i+1)+'안을 복사했어요.');
+  });
+
+  $('#pvFrame').addEventListener('load', fitFrame);
+  window.addEventListener('resize', ()=>{ fitFrame(); renderThumbs(); });
+
+  // 첫 화면: 저장된 내용이 있으면 이어서, 없으면 예시 1(드레스룸 시공)
+  if(loadLocal()){
+    if(state.sampleIdx>=0 && SAMPLES[state.sampleIdx]) state.img = sampleImage(SAMPLES[state.sampleIdx].id);
+    renderTplGrid(); renderSampleRow(); syncFormFromState();
+    refresh();
+  } else {
+    applySample(0);
+  }
+  setTimeout(fitFrame, 120);
+}
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+</script>
+</body>
+</html>
