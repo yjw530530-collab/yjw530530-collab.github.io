@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>드레스룸·시스템가구 견적 계산기 — 판재·경첩·레일 수량 자동</title>
+<meta name="description" content="드레스룸·붙박이장·신발장 치수만 넣으면 18T 판재 장수, 백판, 경첩·레일·행거봉 수량과 예상 자재비·시공비·견적가를 무료로 계산합니다.">
+<meta property="og:title" content="드레스룸·시스템가구 견적 계산기">
+<meta property="og:description" content="치수만 넣으면 판재 장수·하드웨어 수량·예상 견적가까지. 무료 계산기.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yjw530530-collab.github.io/dressroom.html">
+<link rel="canonical" href="https://yjw530530-collab.github.io/dressroom.html">
+<style>
+  :root{
+    --bg:#f6f7f5; --surface:#fff; --surface2:#eef1ed; --text:#141715; --muted:#5f6a62;
+    --line:rgba(20,23,21,.10); --accent:#0f8f52; --accent2:#0b6b3d; --soft:rgba(15,143,82,.10);
+    --warn:#b45309; --warnbg:rgba(180,83,9,.10); --shadow:0 2px 12px rgba(20,23,21,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1210; --surface:#171b18; --surface2:#212623; --text:#f0f4f0; --muted:#98a29a;
+      --line:rgba(255,255,255,.10); --accent:#34d37d; --accent2:#7ef0af; --soft:rgba(52,211,125,.14);
+      --warn:#f5b041; --warnbg:rgba(245,176,65,.14); --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+  header{padding:8px 0 18px}
+  .kick{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.02em}
+  h1{font-size:25px;line-height:1.25;margin:6px 0 8px;letter-spacing:-.02em}
+  .lead{font-size:14px;line-height:1.6;color:var(--muted);margin:0}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+  .card h2{font-size:15px;margin:0 0 12px}
+  .unit{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:var(--surface2)}
+  .unit-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .unit-head select{flex:1}
+  .unit-head button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:8px 10px;font-size:12px;cursor:pointer}
+  label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+  input[type=number],select{
+    width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);
+    background:var(--surface);color:var(--text);font-size:16px;font-family:inherit}
+  input[type=number]{font-variant-numeric:tabular-nums}
+  .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+  .row2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+  @media (max-width:400px){ .row,.row2{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);padding:6px 0}
+  .chk input{width:20px;height:20px;accent-color:var(--accent)}
+  .btn{display:block;width:100%;padding:15px;border-radius:13px;border:none;background:var(--accent);color:#fff;
+    font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);margin-top:8px}
+  .res-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+  .big{font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .big small{font-size:14px;font-weight:600;color:var(--muted);margin-left:4px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-weight:600;font-size:12px}
+  td.n{font-variant-numeric:tabular-nums;font-weight:600}
+  .note{font-size:12px;line-height:1.6;color:var(--muted);margin:10px 0 0}
+  .badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--accent)}
+  .cta{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+  .cta h3{margin:0 0 6px;font-size:15px}
+  .cta p{margin:0 0 12px;font-size:13px;line-height:1.55;color:var(--muted)}
+  .cta a.go{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:13px 14px;border-radius:12px;background:var(--surface2);color:var(--text);font-weight:700;font-size:14px;margin-bottom:8px}
+  .cta a.go span.price{color:var(--accent);font-weight:800}
+  footer{font-size:12px;color:var(--muted);line-height:1.7;padding-top:8px}
+  .warnbox{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kick">무료 계산기 · 현장용</div>
+    <h1>드레스룸·시스템가구<br>견적 계산기</h1>
+    <p class="lead">치수와 선반·도어·서랍 수만 넣으면 <b>18T 판재 장수</b>, 백판, 경첩·레일·행거봉 수량과 <b>예상 자재비·시공비·견적가</b>까지 바로 나옵니다. 회원가입 없이 무료.</p>
+  </header>
+
+  <section class="card">
+    <h2>① 공간 입력</h2>
+    <div id="units"></div>
+    <button class="btn ghost" id="addUnit" type="button">+ 공간 추가</button>
+    <div style="margin-top:14px">
+      <label class="chk"><input type="checkbox" id="demo" checked> 철거 포함 (기존 붙박이 철거)</label>
+      <label class="chk"><input type="checkbox" id="trans" checked> 운반비 포함 (양주 기준 1회)</label>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="res-head">
+      <div>
+        <div class="kick">예상 견적</div>
+        <div class="big" id="priceBig">—<small>원</small></div>
+      </div>
+      <div class="badge" id="marginBadge">마진 30% 기준</div>
+    </div>
+    <table>
+      <tr><th>부위</th><th>수량</th></tr>
+      <tr><td>18T 판재 (1220×2440)</td><td class="n" id="r18">0장</td></tr>
+      <tr><td>3mm 백판</td><td class="n" id="rback">0장</td></tr>
+      <tr><td>경첩</td><td class="n" id="rhinge">0개</td></tr>
+      <tr><td>3단 볼레일</td><td class="n" id="rrail">0조</td></tr>
+      <tr><td>손잡이</td><td class="n" id="rhandle">0개</td></tr>
+      <tr><td>행거봉 세트</td><td class="n" id="rrod">0세트</td></tr>
+    </table>
+    <table style="margin-top:8px">
+      <tr><th>원가</th><th>금액</th></tr>
+      <tr><td>판재·백판</td><td class="n" id="cMat">0원</td></tr>
+      <tr><td>부자재</td><td class="n" id="cHw">0원</td></tr>
+      <tr><td>시공비 (㎡당 55,000원)</td><td class="n" id="cLabor">0원</td></tr>
+      <tr><td>철거·운반</td><td class="n" id="cEtc">0원</td></tr>
+      <tr><td><b>원가 합계</b></td><td class="n" id="cTotal"><b>0원</b></td></tr>
+    </table>
+    <p class="note">계산 기준: 18T 28,000원/장 · 9T 18,000원/장 · 백판 9,000원/장 · 경첩 3,000원 · 3단 볼레일 12,000원 · 손잡이 3,500원 · 행거봉 6,000원 · 시공 55,000원/㎡ · 철거 30,000원 · 운반 50,000원 · 손실률 10%. 2026-12 서울·경기 기준 <b>예시 단가</b>라 실제와 다를 수 있습니다.</p>
+  </section>
+
+  <section class="cta">
+    <h3>이 계산을 엑셀로 그대로</h3>
+    <p>유닛 10개까지, 견적서·발주서·손익표까지 자동으로 연결되는 엑셀 파일입니다. 단가표만 바꾸면 우리 현장 기준으로 다시 계산됩니다.</p>
+    <a class="go" href="https://md-marketplace.com/products/%EB%93%9C%EB%A0%88%EC%8A%A4%EB%A3%B8%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B0%80%EA%B5%AC-%EA%B2%AC%EC%A0%81%EC%84%9C-%EC%9E%90%EB%8F%99%ED%99%94-%EC%97%91%EC%85%80-%ED%8C%90%EC%9E%AC%EA%B2%BD%EC%B2%A9%EB%A0%88%EC%9D%BC-%EC%88%98%EB%9F%89-%ED%8C%90%EB%A7%A4%EA%B0%80%EB%B0%9C%EC%A3%BC%EC%84%9C-mxsax8pi" target="_blank" rel="noopener">
+      <span>📊 견적서 자동화 엑셀 + 가이드 PDF</span><span class="price">9,900원 →</span></a>
+    <a class="go" href="https://kmong.com/@올인원리모델링" target="_blank" rel="noopener">
+      <span>🛠️ 시공·견적 상담 (크몽)</span><span class="price">→</span></a>
+    <a class="go" href="https://allinonemodeling.upaper.kr/content/1235916" target="_blank" rel="noopener">
+      <span>📘 전자책 「인테리어 견적 손해 안 보는 법」</span><span class="price">9,900원 →</span></a>
+    <a class="go" href="https://yjw530530-collab.github.io/hub.html" target="_blank" rel="noopener">
+      <span>🧭 다른 무료 계산기·템플릿 보기</span><span class="price">허브 →</span></a>
+  </section>
+
+  <footer>
+    <div class="warnbox">이 계산기는 참고용입니다. 실제 판재 장수·단가는 자재 등급(E0/E1), 재단 방식, 지역 인건비에 따라 달라집니다. 계약 전 현장 실측과 자재상 견적을 확인하세요.</div>
+    <p>만든 곳: 딥워크 스튜디오 · <a href="https://yjw530530-collab.github.io/hub.html">통합 허브</a></p>
+  </footer>
+</div>
+
+<script>
+const PRICE = { p18:28000, p9:18000, pback:9000, area:2.9768, hinge:3000, rail:12000, handle:3500, rod:6000, foot:1000, cap:2500, screw:500, labor:55000, demo:30000, trans:50000, loss:0.10, margin:0.30 };
+const PRESET = {
+  dressroom:{name:'드레스룸', w:2400, h:2400, d:600, s:4, dr:3, dw:2, back:true},
+  builtin:{name:'붙박이장', w:1200, h:2400, d:600, s:3, dr:2, dw:0, back:true},
+  shoe:{name:'신발장', w:900, h:1100, d:350, s:2, dr:2, dw:0, back:true},
+  shelf:{name:'책장·수납장', w:1200, h:1800, d:350, s:4, dr:0, dw:0, back:true}
+};
+
+const unitsEl = document.getElementById('units');
+let uid = 0;
+
+function unitHTML(id, p){
+  return `<div class="unit" data-id="${id}">
+    <div class="unit-head">
+      <select class="type">
+        <option value="dressroom">드레스룸</option>
+        <option value="builtin">붙박이장</option>
+        <option value="shoe">신발장</option>
+        <option value="shelf">책장·수납장</option>
+        <option value="etc">기타(직접 입력)</option>
+      </select>
+      <button type="button" class="del">삭제</button>
+    </div>
+    <div class="row">
+      <div><label>가로 W (mm)</label><input type="number" class="w" min="200" step="10" value="${p.w}"></div>
+      <div><label>높이 H (mm)</label><input type="number" class="h" min="200" step="10" value="${p.h}"></div>
+      <div><label>깊이 D (mm)</label><input type="number" class="d" min="150" step="10" value="${p.d}"></div>
+    </div>
+    <div class="row2">
+      <div><label>선반 수</label><input type="number" class="s" min="0" step="1" value="${p.s}"></div>
+      <div><label>도어 수</label><input type="number" class="dr" min="0" step="1" value="${p.dr}"></div>
+      <div><label>서랍 수</label><input type="number" class="dw" min="0" step="1" value="${p.dw}"></div>
+    </div>
+    <label class="chk"><input type="checkbox" class="back" ${p.back?'checked':''}> 백판(뒷판) 포함</label>
+  </div>`;
+}
+
+function addUnit(presetKey){
+  const p = PRESET[presetKey] || PRESET.dressroom;
+  uid += 1;
+  unitsEl.insertAdjacentHTML('beforeend', unitHTML(uid, p));
+  bindUnit(unitsEl.lastElementChild);
+  calc();
+}
+
+function bindUnit(el){
+  el.querySelector('.del').addEventListener('click', () => {
+    if (unitsEl.children.length <= 1) return;
+    el.remove(); calc();
+  });
+  el.querySelector('.type').addEventListener('change', (e) => {
+    const p = PRESET[e.target.value];
+    if (!p) return;
+    el.querySelector('.w').value = p.w;
+    el.querySelector('.h').value = p.h;
+    el.querySelector('.d').value = p.d;
+    el.querySelector('.s').value = p.s;
+    el.querySelector('.dr').value = p.dr;
+    el.querySelector('.dw').value = p.dw;
+    el.querySelector('.back').checked = p.back;
+    calc();
+  });
+  el.querySelectorAll('input').forEach(i => i.addEventListener('input', calc));
+}
+
+const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+const ceil1000 = n => Math.ceil(n / 1000) * 1000;
+
+function calc(){
+  let m18 = 0, mback = 0, hinge = 0, rail = 0, handle = 0, rod = 0, foot = 0, cap = 0, area = 0;
+  [...unitsEl.children].forEach(el => {
+    const W = +el.querySelector('.w').value || 0;
+    const H = +el.querySelector('.h').value || 0;
+    const D = +el.querySelector('.d').value || 0;
+    const S = +el.querySelector('.s').value || 0;
+    const DR = +el.querySelector('.dr').value || 0;
+    const DW = +el.querySelector('.dw').value || 0;
+    const BACK = el.querySelector('.back').checked;
+    if (!W || !H || !D) return;
+    const body = (2 * H * D + 2 * W * D) / 1e6;
+    const shelf = S * ((W - 36) * D) / 1e6;
+    const door = DR ? (W * H) / 1e6 : 0;
+    const draw = DW ? DW * ((W * 150) + 2 * (D * 120) + (W * 120) + (W * D)) / 1e6 : 0;
+    const backA = BACK ? (W * H) / 1e6 : 0;
+    m18 += Math.ceil((body + shelf + door + draw) * (1 + PRICE.loss) / PRICE.area);
+    mback += BACK ? Math.ceil(backA * (1 + PRICE.loss) / PRICE.area) : 0;
+    hinge += DR * (H >= 2200 ? 3 : 2);
+    rail += DW;
+    handle += DR + DW;
+    rod += (W >= 1100 ? 2 : 1);
+    foot += 4; cap += 1;
+    area += (W * H) / 1e6;
+  });
+
+  const mat = m18 * PRICE.p18 + mback * PRICE.pback;
+  const hw = hinge * PRICE.hinge + rail * PRICE.rail + handle * PRICE.handle + rod * PRICE.rod + foot * PRICE.foot + cap * PRICE.cap + m18 * PRICE.screw;
+  const labor = area * PRICE.labor;
+  const demo = document.getElementById('demo').checked ? PRICE.demo : 0;
+  const trans = document.getElementById('trans').checked ? PRICE.trans : 0;
+  const cost = mat + hw + labor + demo + trans;
+  const price = cost > 0 ? ceil1000(cost / (1 - PRICE.margin)) : 0;
+
+  document.getElementById('r18').textContent = m18 + '장';
+  document.getElementById('rback').textContent = mback + '장';
+  document.getElementById('rhinge').textContent = hinge + '개';
+  document.getElementById('rrail').textContent = rail + '조';
+  document.getElementById('rhandle').textContent = handle + '개';
+  document.getElementById('rrod').textContent = rod + '세트';
+  document.getElementById('cMat').textContent = won(mat);
+  document.getElementById('cHw').textContent = won(hw);
+  document.getElementById('cLabor').textContent = won(labor);
+  document.getElementById('cEtc').textContent = won(demo + trans);
+  document.getElementById('cTotal').innerHTML = '<b>' + won(cost) + '</b>';
+  document.getElementById('priceBig').innerHTML = (price ? price.toLocaleString('ko-KR') : '—') + '<small>원</small>';
+}
+
+document.getElementById('addUnit').addEventListener('click', () => addUnit('builtin'));
+document.getElementById('demo').addEventListener('change', calc);
+document.getElementById('trans').addEventListener('change', calc);
+addUnit('dressroom');
+</script>
+</body>
+</html>
