@@ -802,7 +802,7 @@ function buildDetail(m, tpl){
     '</div>';
 
   const fragment =
-    '<div style="max-width:860px;margin:0 auto;background:'+B+';color:'+INK+';font-family:'+FF+';font-size:16px;line-height:1.8;letter-spacing:-0.015em;text-align:left;box-sizing:border-box;word-break:keep-all;overflow-wrap:anywhere;border-radius:2px;">'+
+    '<div style="max-width:860px;margin:0 auto;background:'+B+';color:'+INK+';font-family:'+FF+';font-size:16px;line-height:1.8;letter-spacing:-0.015em;text-align:left;box-sizing:border-box;word-break:keep-all;overflow-wrap:break-word;border-radius:2px;">'+
       hero+painHtml+featsHtml+sceneHtml+compareHtml+tableHtml+shipHtml+cta+footer+
     '</div>';
 
@@ -1607,6 +1607,7 @@ function fitFrame(){
   const avail = Math.max(200, wrap.clientWidth - 28);
   const k = Math.max(0.2, Math.min(1, avail/860));
   f.style.transform = 'scale('+k+')';
+  f.style.marginLeft = Math.max(0, Math.round((avail - 860*k)/2)) + 'px';
   let h = 1400;
   try{
     const d = f.contentDocument;
