@@ -426,7 +426,7 @@ const SAMPLES = [
     pain:
 '앞머리가 자꾸 흘러내려 하루 종일 신경 쓰였어요\n' +
 '금속 핀은 머리에 자국이 남고 아팠어요\n' +
-'가방 속에 넣으면 금방 임어버려요',
+'가방 속에 넣으면 금방 잃어버려요',
     scene:
 '출근 준비 | 쏙 집어 꽂으면 3초 만에 앞머리 정리\n' +
 '시험·업무 중 | 시야를 가리는 머리칼을 깔끔하게 고정\n' +
@@ -930,6 +930,24 @@ function buildSeo(m){
     if(!text) text = compose(d.alts[0]);
     chosen.push(text);
     return {kind:d.kind, rule:d.rule, text:text};
+  });
+  // 같은 문구가 반복되면(긴 상품명·속성 부족) 앞머리를 바꿔 서로 다른 3안으로
+  const extraAlts = [
+    [extras[0], key, qtys[0]],
+    [qtys[0], key, attrs[0]],
+    [attrs[1], key, qtys[0]],
+    [extras[1]||extras[0], key],
+    [qtys[1]||qtys[0], key],
+    [attrs[2], key, extras[0]]
+  ];
+  const seen = [];
+  out.forEach(o=>{
+    if(o.text && seen.indexOf(o.text)<0){ seen.push(o.text); return; }
+    for(const alt of extraAlts){
+      const t = compose(alt);
+      if(t && seen.indexOf(t)<0){ o.text = t; break; }
+    }
+    if(o.text) seen.push(o.text);
   });
   const withMeta = out.map(o=>({kind:o.kind, rule:o.rule, text:o.text, len:o.text.length, over:o.text.length>MAX}));
   return {hits:hits, variants:withMeta, key:key, attrs:attrs, qtys:qtys, extras:extras};
