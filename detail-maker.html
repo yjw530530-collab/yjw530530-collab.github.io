@@ -1156,7 +1156,7 @@ function drawMinimal(T){
   ctx.font = '700 21px '+CFF; ctx.fillStyle = p.accent;
   tracked(ctx, T.shop, M, Math.round(M*0.8)+56, 4);
   const titleTop = Math.round(M*0.8) + 96;
-  const tFit = fitText(ctx, T.name, maxW, land?3:3, land?72:(tall?78:90), 38, 800);
+  const tFit = fitText(ctx, T.name, maxW, land?2:3, land?72:(tall?78:90), 38, 800);
   let y = drawLines(ctx, tFit.lines, M, titleTop, tFit.size, 1.2, p.ink);
   if(T.copy){
     y += 16;
@@ -1208,7 +1208,7 @@ function drawCommerce(T){
   ctx.textBaseline = 'alphabetic';
   const maxW = land ? (blockW - M*2) : (W - M*2);
   const titleTop = M + 46 + 34;
-  const tFit = fitText(ctx, T.name, maxW, land?4:3, land?72:(tall?74:88), 38, 800);
+  const tFit = fitText(ctx, T.name, maxW, land?2:3, land?68:(tall?74:88), 38, 800);
   let y = drawLines(ctx, tFit.lines, M, titleTop, tFit.size, 1.17, '#ffffff');
   if(T.copy){
     y += 12;
@@ -1220,10 +1220,10 @@ function drawCommerce(T){
   const P = land?54:(tall?54:62);
   const priceBase = H - M + 2;
   if(hasPrice){
-    ctx.font = '700 21px '+CFF; ctx.fillStyle = p.sub; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.font = '700 21px '+CFF; ctx.fillStyle = land ? 'rgba(255,255,255,.85)' : p.sub; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.fillText('판매가', M, priceBase - P - 12);
     const pf = fitText(ctx, T.price, (land?blockW:W) - M*2 - 20, 1, P, 28, 800);
-    ctx.fillStyle = p.accent; ctx.font = '800 '+pf.size+'px '+CFF; ctx.fillText(pf.lines[0], M, priceBase);
+    ctx.fillStyle = land ? '#ffffff' : p.accent; ctx.font = '800 '+pf.size+'px '+CFF; ctx.fillText(pf.lines[0], M, priceBase);
   }
   if(land){
     const rx = blockW, rw = W - blockW;
@@ -1277,16 +1277,18 @@ function drawSpec(T){
   // feature rows
   const bottomLimit = H - M - 26;
   let ry = y + 22;
-  const n = Math.min(T.feats.length, land?3:(tall?4:3));
-  if(n && bottomLimit - ry > 90){
-    const rowH = Math.min(land?84:(tall?86:98), (bottomLimit-ry)/n);
+  const avail = bottomLimit - ry;
+  let n = Math.min(T.feats.length, land?3:(tall?4:3));
+  n = Math.min(n, Math.max(0, Math.floor(avail / 58)));
+  if(n > 0){
+    const rowH = Math.min(land?84:(tall?86:98), avail/n);
     for(let i=0;i<n;i++){
       ctx.fillStyle = rgba(p.ink,.14); ctx.fillRect(M, ry, maxW, 1);
       ctx.font = '800 19px '+CFF; ctx.fillStyle = p.accent; ctx.textAlign = 'left'; ctx.textBaseline='alphabetic';
       ctx.fillText('0'+(i+1), M, ry+34);
       const tf = fitText(ctx, T.feats[i], maxW-52, 1, 26, 16, 700);
       ctx.fillStyle = p.ink; ctx.font = '700 '+tf.size+'px '+CFF; ctx.fillText(tf.lines[0], M+48, ry+34);
-      if(T.featsFull[i].desc && rowH>=80){
+      if(T.featsFull[i].desc && rowH>=76){
         const df = fitText(ctx, T.featsFull[i].desc, maxW-52, 1, 19, 13, 400);
         ctx.fillStyle = p.sub; ctx.font = '400 '+df.size+'px '+CFF; ctx.fillText(df.lines[0], M+48, ry+62);
       }
@@ -1338,7 +1340,7 @@ function drawSoft(T){
   ctx.fillStyle = p.accent; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText(T.shop, M+18, M+22);
   ctx.textBaseline='alphabetic';
   const titleTop = M + 42 + 28;
-  const tFit = fitText(ctx, T.name, colW, land?4:(tall?4:3), land?62:(tall?70:82), 36, 800);
+  const tFit = fitText(ctx, T.name, colW, land?2:(tall?4:3), land?62:(tall?70:82), 36, 800);
   let y = drawLines(ctx, tFit.lines, M, titleTop, tFit.size, 1.22, p.ink);
   if(T.copy){
     y += 12;
@@ -1388,7 +1390,7 @@ function drawDark(T){
   ctx.font = '700 20px '+CFF; ctx.fillStyle = p.accent;
   tracked(ctx, T.shop, M, M+10, 5);
   const titleTop = M + 46;
-  const tFit = fitText(ctx, T.name, maxW, land?4:3, land?62:(tall?68:78), 34, 700, CFS);
+  const tFit = fitText(ctx, T.name, maxW, land?2:3, land?62:(tall?68:78), 34, 700, CFS);
   let y = drawLines(ctx, tFit.lines, M, titleTop, tFit.size, 1.34, p.ink);
   if(T.copy){
     y += 12;
@@ -1437,7 +1439,7 @@ function drawNatural(T){
   ctx.font = '800 21px '+CFF; ctx.fillStyle = p.accent;
   tracked(ctx, T.shop, M+26, Math.round(M*0.86)+14, 3.5);
   const titleTop = Math.round(M*0.86) + 54;
-  const tFit = fitText(ctx, T.name, maxW, land?3:3, land?70:(tall?76:88), 38, 800);
+  const tFit = fitText(ctx, T.name, maxW, land?2:3, land?70:(tall?76:88), 38, 800);
   let y = drawLines(ctx, tFit.lines, M, titleTop, tFit.size, 1.22, p.ink);
   if(T.copy){
     y += 14;
