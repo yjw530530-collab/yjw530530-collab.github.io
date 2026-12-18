@@ -274,8 +274,8 @@ footer.site b{color:var(--ink)}
         </div>
         <div class="acts">
           <button id="btnPngFull" class="btn" type="button">🖼 상세페이지 전체 PNG 저장</button>
-          <button id="btnPngKmong" class="btn" type="button">🖼 크몽 652×913 분할 PNG 저장</button>
-          <span class="hint" style="margin:0;align-self:center">폭 860px 기준으로 그리고, 크몽은 652×913px 세로 이미지 여러 장으로 나눠 저장합니다(최대 9장).</span>
+          <button id="btnPngKmong" class="btn" type="button">🖼 크몽 652×913 분할 PNG (ZIP)</button>
+          <span class="hint" style="margin:0;align-self:center">폭 860px 기준으로 그리고, 크몽은 652×913px 세로 이미지 여러 장을 ZIP 하나로 저장합니다(최대 9장).</span>
         </div>
         <div class="frameWrap" id="frameWrap">
           <iframe id="pvFrame" title="상세페이지 미리보기" scrolling="no"></iframe>
@@ -291,7 +291,7 @@ footer.site b{color:var(--ink)}
           <span>1000×1000 정방형 · 1200×628 가로형 · 750×1000 세로형 · 자동 줄바꿈/자동 글자 축소</span>
         </div>
         <div class="acts">
-          <button id="btnDlAllThumbs" class="btn primary" type="button">⬇ 3종 한 번에 PNG 다운로드</button>
+          <button id="btnDlAllThumbs" class="btn primary" type="button">⬇ 3종 한 번에 ZIP 다운로드</button>
           <span class="hint" style="margin:0; align-self:center">상품명이 길어도 영역을 넘치지 않게 글자를 줄이고 줄바꿈합니다.</span>
         </div>
       </div>
@@ -1725,9 +1725,23 @@ function dlThumb(kind){
   }, 'image/png');
 }
 function dlAllThumbs(){
-  const kinds = ['sq','wide','tall'];
-  kinds.forEach((k,i)=>setTimeout(()=>dlThumb(k), i*420));
-  toast('썸네일 3종 PNG를 저장합니다.');
+  const items = [
+    {k:'sq', cv:'#cSq', name:'썸네일_1000x1000.png'},
+    {k:'wide', cv:'#cWide', name:'썸네일_1200x628.png'},
+    {k:'tall', cv:'#cTall', name:'썸네일_750x1000.png'}
+  ];
+  Promise.all(items.map(it=>new Promise(res=>{
+    $(it.cv).toBlob(res, 'image/png');
+  }))).then(async blobs=>{
+    const files = [];
+    for(let i=0;i<items.length;i++){
+      if(blobs[i]) files.push({name:items[i].name, bytes: await blobToBytes(blobs[i])});
+    }
+    if(!files.length){ toast('PNG 저장에 실패했어요.'); return; }
+    const m = modelFromState();
+    downloadBlob('썸네일_3종_'+safeName(m.name)+'_'+state.tpl+'.zip', makeZip(files));
+    toast('썸네일 3종을 ZIP 하나로 저장했어요. (1000×1000 · 1200×628 · 750×1000)');
+  }).catch(e=>toast(e.message || '썸네일 저장에 실패했어요.'));
 }
 
 /* ---- 상세페이지 PNG 저장 (SVG foreignObject → Canvas, 외부 라이브러리 0) ---- */
@@ -1785,17 +1799,71 @@ async function exportPngKmong(){
     const full = await detailToCanvas(W);
     const pages = Math.max(1, Math.ceil(full.height / PH));
     const maxPages = Math.min(pages, 9);
+    const files = [];
     for(let i=0;i<maxPages;i++){
       const c = document.createElement('canvas'); c.width = W; c.height = PH;
       const cx = c.getContext('2d'); cx.fillStyle = '#ffffff'; cx.fillRect(0,0,W,PH);
       cx.drawImage(full, 0, i*PH, W, PH, 0, 0, W, PH);
       const blob = await new Promise(res=>c.toBlob(res, 'image/png'));
-      if(blob) downloadBlob('크몽상세_'+safeName(m.name)+'_'+String(i+1).padStart(2,'0')+'.png', blob);
-      await new Promise(r=>setTimeout(r, 420));
+      if(blob) files.push({name:'크몽상세_'+String(i+1).padStart(2,'0')+'.png', bytes: await blobToBytes(blob)});
     }
-    toast(pages>9 ? ('전체 '+pages+'장 중 크몽 한도(9장)까지 저장했어요.') : ('크몽 규격 '+maxPages+'장을 저장했어요. (652×913)'));
+    files.push({name:'README.txt', bytes: new TextEncoder().encode('크몽 상세 이미지 ('+W+'×'+PH+')\n상품명: '+m.name+'\n'+files.length+'장. 01번부터 순서대로 크몽 상세 이미지(최대 9장 · 세로 3,000px 이하)에 업로드하세요.\n')});
+    downloadBlob('크몽상세_'+safeName(m.name)+'_'+state.tpl+'.zip', makeZip(files));
+    toast(pages>9 ? ('전체 '+pages+'장 중 크몽 한도(9장)까지 ZIP으로 저장했어요.') : ('크몽 규격 '+maxPages+'장을 ZIP 하나로 저장했어요. (652×913)'));
   }catch(e){ toast(e.message || '크몽 이미지 저장에 실패했어요.'); }
   pngBusy = false;
+}
+
+/* ---- ZIP (무압축 store) ---- */
+const CRC_TABLE = (function(){
+  const t = new Uint32Array(256);
+  for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c = (c&1) ? (0xEDB88320 ^ (c>>>1)) : (c>>>1); t[n]=c>>>0; }
+  return t;
+})();
+function crc32(u8){
+  let crc = 0xFFFFFFFF;
+  for(let i=0;i<u8.length;i++) crc = CRC_TABLE[(crc ^ u8[i]) & 0xFF] ^ (crc >>> 8);
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function blobToBytes(blob){
+  return new Promise((res, rej)=>{
+    const fr = new FileReader();
+    fr.onload = ()=>res(new Uint8Array(fr.result));
+    fr.onerror = ()=>rej(new Error('파일 변환에 실패했어요.'));
+    fr.readAsArrayBuffer(blob);
+  });
+}
+function makeZip(files){
+  const enc = new TextEncoder();
+  const localChunks = [], centralChunks = [];
+  let offset = 0;
+  files.forEach(f=>{
+    const name = enc.encode(f.name);
+    const data = f.bytes;
+    const crc = crc32(data);
+    const lh = new Uint8Array(30 + name.length); const dv = new DataView(lh.buffer);
+    dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(6, 0x0800, true);
+    dv.setUint16(8, 0, true); dv.setUint16(10, 0, true); dv.setUint16(12, 0, true);
+    dv.setUint32(14, crc, true); dv.setUint32(18, data.length, true); dv.setUint32(22, data.length, true);
+    dv.setUint16(26, name.length, true); dv.setUint16(28, 0, true);
+    lh.set(name, 30);
+    localChunks.push(lh, data);
+    const ch = new Uint8Array(46 + name.length); const cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true); cv.setUint16(12, 0, true); cv.setUint16(14, 0, true);
+    cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true);
+    cv.setUint16(28, name.length, true); cv.setUint16(30, 0, true); cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true); cv.setUint16(36, 0, true); cv.setUint32(38, 0, true); cv.setUint32(42, offset, true);
+    ch.set(name, 46);
+    centralChunks.push(ch);
+    offset += lh.length + data.length;
+  });
+  const centralSize = centralChunks.reduce((a,c)=>a+c.length, 0);
+  const eocd = new Uint8Array(22); const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true); ev.setUint16(4, 0, true); ev.setUint16(6, 0, true);
+  ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+  ev.setUint32(12, centralSize, true); ev.setUint32(16, offset, true); ev.setUint16(20, 0, true);
+  return new Blob(localChunks.concat(centralChunks, [eocd]), {type:'application/zip'});
 }
 
 /* ---- 예시 / 초기화 ---- */
