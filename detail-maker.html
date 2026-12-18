@@ -226,6 +226,16 @@ footer.site b{color:var(--ink)}
         <div class="hint">한 줄에 하나씩. <b>항목 | 내용</b> 형식이면 항목이 굵게 표시됩니다.</div>
       </div>
       <div class="field">
+        <label for="fPain">문제 제기 · 고객 고민 <span style="font-weight:600">(선택 · 최대 3줄)</span></label>
+        <textarea id="fPain" class="in" style="min-height:74px" placeholder="기성 수납장은 천장 위로 틈이 남아요&#10;붙박이장은 이사 갈 때 두고 가야 해요"></textarea>
+        <div class="hint">비우면 특징에서 “혹시, ○○ 없이 불편하셨나요?” 문장을 자동으로 만듭니다.</div>
+      </div>
+      <div class="field">
+        <label for="fScene">사용 장면 <span style="font-weight:600">(선택 · 최대 3줄)</span></label>
+        <textarea id="fScene" class="in" style="min-height:74px" placeholder="안방 드레스룸 | 3단 구성으로 긴 옷부터 접힌 옷까지&#10;아이 방 수납장 | 낮은 선반에 장난감·책을 아이 손 높이로"></textarea>
+        <div class="hint"><b>상황 | 설명</b> 형식. 비우면 옵션 표(또는 특징)로 자동 구성합니다.</div>
+      </div>
+      <div class="field">
         <label>대표 이미지 <span style="font-weight:600">(선택 · 1장)</span></label>
         <div class="imgDrop" id="imgDrop">
           <img id="imgPrev" alt="대표 이미지 미리보기" hidden>
@@ -245,7 +255,7 @@ footer.site b{color:var(--ink)}
 
   <main class="stage">
     <div class="tabs" role="tablist">
-      <button class="tab on" data-tab="detail" type="button" role="tab">① 상세페이지<span class="cnt">860px HTML</span></button>
+      <button class="tab on" data-tab="detail" type="button" role="tab">① 상세페이지 완성<span class="cnt">HTML · PNG</span></button>
       <button class="tab" data-tab="thumb" type="button" role="tab">② 썸네일 3종<span class="cnt">PNG</span></button>
       <button class="tab" data-tab="seo" type="button" role="tab">③ 상품명 SEO<span class="cnt">3안</span></button>
     </div>
@@ -253,19 +263,24 @@ footer.site b{color:var(--ink)}
     <section class="tabPanel on" id="tab-detail">
       <div class="card">
         <div class="cap">
-          <b>상세페이지 미리보기</b>
-          <span>폭 860px · 인라인 스타일만 사용 · 표는 table 기반</span>
+          <b>상세페이지 미리보기 — 한 장 완성</b>
+          <span>후킹 헤드 → 문제 제기 → 특징/혜택 → 사용 장면 → 비교표 → 옵션·사이즈 → 배송·교환 → CTA</span>
         </div>
         <div class="acts">
           <button id="btnCopyRich" class="btn primary" type="button">📋 에디터에 붙여넣기 복사</button>
           <button id="btnCopySrc" class="btn" type="button">HTML 소스 복사</button>
-          <button id="btnDlHtml" class="btn" type="button">⬇ HTML 파일 다운로드</button>
+          <button id="btnDlHtml" class="btn" type="button">⬇ HTML 파일</button>
           <button id="btnDlTxt" class="btn" type="button">⬇ 텍스트만 복사용</button>
+        </div>
+        <div class="acts">
+          <button id="btnPngFull" class="btn" type="button">🖼 상세페이지 전체 PNG 저장</button>
+          <button id="btnPngKmong" class="btn" type="button">🖼 크몽 652×913 분할 PNG 저장</button>
+          <span class="hint" style="margin:0;align-self:center">폭 860px 기준으로 그리고, 크몽은 652×913px 세로 이미지 여러 장으로 나눠 저장합니다(최대 9장).</span>
         </div>
         <div class="frameWrap" id="frameWrap">
           <iframe id="pvFrame" title="상세페이지 미리보기" scrolling="no"></iframe>
         </div>
-        <div class="hint">스마트스토어·11번가 에디터에서 <b>서식 유지</b>로 붙여넣으려면 첫 번째 버튼(에디터에 붙여넣기 복사)을 누른 뒤 에디터에 Ctrl/Cmd+V 하세요. 에디터가 서식을 지우면 [HTML 파일 다운로드]로 받은 파일을 열어 전체 선택·복사해 붙여넣으세요.</div>
+        <div class="hint">스마트스토어·11번가 에디터에서 <b>서식 유지</b>로 붙여넣으려면 첫 번째 버튼(에디터에 붙여넣기 복사)을 누른 뒤 에디터에 Ctrl/Cmd+V 하세요. 에디터가 서식을 지우면 [HTML 파일]로 받은 파일을 열어 전체 선택·복사해 붙여넣으세요. PNG 저장은 PC 크롬에서 가장 잘 됩니다.</div>
       </div>
     </section>
 
@@ -378,7 +393,15 @@ const SAMPLES = [
 '시공 지역 | 경기도 양주시·의정부·서울 북부 권역 (지역에 따라 추가 비용)\n' +
 '일정 조율 | 주문 후 실측 가능한 날짜를 메시지로 조율합니다\n' +
 '변경·취소 | 실측 전에는 자유롭게 변경·취소할 수 있습니다\n' +
-'비용 안내 | 계단·엘리베이터 사정, 자재 변경에 따라 추가 비용이 생길 수 있습니다'
+'비용 안내 | 계단·엘리베이터 사정, 자재 변경에 따라 추가 비용이 생길 수 있습니다',
+    pain:
+'기성 수납장은 천장 위로 틈이 남아요\n' +
+'붙박이장은 이사 갈 때 두고 가야 해요\n' +
+'시공 후 마감이 엉성하면 다시 뜯어야 해요',
+    scene:
+'안방 드레스룸 | 3단 구성으로 긴 옷부터 접힌 옷까지 한 번에\n' +
+'아이 방 수납장 | 낮은 선반에 장난감·책을 아이 손 높이로\n' +
+'현관·팬트리 | 서랍형으로 잡화와 계절 물건을 깔끔하게'
   },
   {
     id:'clips', label:'집게핀 세트', chip:'집게핀 세트', tpl:'commerce',
@@ -399,7 +422,15 @@ const SAMPLES = [
 '배송 | 결제 후 영업일 1~3일 이내 발송 (택배)\n' +
 '교환·환불 | 상품 수령 후 7일 이내 미사용 상품에 한해 가능\n' +
 '주의 | 단순 변심 반품 시 왕복 배송비는 구매자 부담입니다\n' +
-'포장 | 파손 방지 개별 포장 후 발송합니다'
+'포장 | 파손 방지 개별 포장 후 발송합니다',
+    pain:
+'앞머리가 자꾸 흘러내려 하루 종일 신경 쓰였어요\n' +
+'금속 핀은 머리에 자국이 남고 아팠어요\n' +
+'가방 속에 넣으면 금방 임어버려요',
+    scene:
+'출근 준비 | 쏙 집어 꽂으면 3초 만에 앞머리 정리\n' +
+'시험·업무 중 | 시야를 가리는 머리칼을 깔끔하게 고정\n' +
+'선물·파티 | 5가지 디자인으로 데일리와 포인트를 한 번에'
   },
   {
     id:'lamp', label:'LED 무드등', chip:'LED 무드등', tpl:'dark',
@@ -420,7 +451,15 @@ const SAMPLES = [
 '배송 | 결제 후 영업일 1~3일 이내 발송 (택배)\n' +
 '교환·환불 | 상품 수령 후 7일 이내 미사용 상품에 한해 가능\n' +
 '주의 | 단순 변심 반품 시 왕복 배송비는 구매자 부담입니다\n' +
-'구성품 | 본체 · USB-C 케이블 · 사용 설명서'
+'구성품 | 본체 · USB-C 케이블 · 사용 설명서',
+    pain:
+'전등 스위치가 멀어서 침대에서 일어나기 싫었어요\n' +
+'캠핑장에서 쓸 작은 조명이 필요했어요\n' +
+'한 번 충전하고 금방 꺼져서 불편했어요',
+    scene:
+'침실 취침등 | 웜화이트 모드로 눈부심 없이 은은하게\n' +
+'캠핑 테이블 | 무선이라 어디든 들고 다니며 사용\n' +
+'책상 무드등 | 터치 한 번으로 집중 조명으로 전환'
   }
 ];
 
@@ -472,6 +511,9 @@ function parseShip(text){
     return {label:'', body:l};
   });
 }
+function parseLines(text){
+  return String(text||'').split(/\n/).map(l=>l.trim()).filter(Boolean);
+}
 
 function modelFromState(){
   return {
@@ -481,6 +523,8 @@ function modelFromState(){
     feats: parseFeats(state.feats),
     table: parseTable(state.table),
     ship: parseShip(state.ship),
+    pain: parseLines(state.pain).slice(0,3),
+    scene: parseFeats(state.scene),
     shop: cleanLine(state.shop) || '행복을 나누다',
     img: state.img || null
   };
@@ -503,6 +547,8 @@ function buildDetail(m, tpl){
   const priceH = money(m.price);
   const shopH = esc(m.shop);
   const feats = m.feats;
+  const pain = (m.pain||[]).slice(0,3);
+  const scene = (m.scene||[]).slice(0,3);
 
   const imgTag = (radius) => m.img ? '<img src="'+m.img+'" alt="'+nameH+'" style="display:block;width:100%;height:auto;border-radius:'+radius+'px;border:1px solid '+line+';box-sizing:border-box;">' : '';
 
@@ -578,6 +624,79 @@ function buildDetail(m, tpl){
       (priceH?'<div style="padding-top:20px;border-top:1px solid '+line+';"><span style="font-size:13px;font-weight:700;color:'+SUB+';margin-right:10px;">판매가</span><span style="font-size:36px;font-weight:800;letter-spacing:-1px;color:'+INK+';">'+priceH+'</span></div>':'')+
       (m.img?'<div style="margin-top:32px;">'+imgTag(18)+'</div>':'')+
     '</div>';
+  }
+
+  /* ---- 1-2. 문제 제기 ---- */
+  let painItems = pain.length ? pain : feats.slice(0,3).map(f=>'혹시, '+f.title+' 없이 불편하셨나요?');
+  if(!painItems.length) painItems = ['이런 점이 불편하셨다면 지금 확인해 보세요.'];
+  const painHtml =
+    '<div style="padding:12px 48px 10px;">'+
+      secHead('PROBLEM','이런 고민 있으셨죠?')+
+      '<div style="border-left:3px solid '+AC+';padding:2px 0 2px 22px;">'+
+        painItems.map(t=>'<p style="margin:0 0 12px;font-size:17px;line-height:1.7;color:'+INK+';font-weight:600;">'+esc(t)+'</p>').join('')+
+      '</div>'+
+      '<div style="margin-top:20px;background:'+softTint+';border-radius:14px;padding:18px 22px;font-size:16px;line-height:1.7;">'+
+        '<b style="font-weight:800;color:'+AC+';">이렇게 해결합니다</b> <span style="color:'+INK+';font-weight:600;">'+(copyH||nameH)+'</span>'+
+      '</div>'+
+    '</div>';
+
+  /* ---- 1-3. 사용 장면 ---- */
+  let sceneItems = scene.length ? scene : ((m.table && m.table.rows.length>=2) ? m.table.rows.slice(0,3).map(r=>({title:r[0], desc:r.slice(1).filter(Boolean).join(' · ')})) : feats.slice(0,3).map(f=>({title:f.title, desc:f.desc})));
+  let sceneHtml = '';
+  if(sceneItems.length){
+    const cols = sceneItems.length;
+    const cellW = Math.floor(100/cols);
+    const cards = sceneItems.map((s,i)=>
+      '<td width="'+cellW+'%" style="width:'+cellW+'%;vertical-align:top;padding:'+(i===0?'0 7px 0 0':(i===cols-1?'0 0 0 7px':'0 3px'))+';">'+
+        '<div style="background:'+SF+';border:1px solid '+line+';border-radius:18px;padding:24px 22px;box-sizing:border-box;">'+
+          '<div style="font-size:12px;font-weight:800;letter-spacing:1.6px;color:'+AC+';margin-bottom:10px;">SCENE 0'+(i+1)+'</div>'+
+          '<div style="font-size:18px;font-weight:800;line-height:1.45;color:'+INK+';margin-bottom:8px;">'+esc(s.title)+'</div>'+
+          (s.desc?'<div style="font-size:14.5px;line-height:1.7;color:'+SUB+';">'+esc(s.desc)+'</div>':'')+
+        '</div>'+
+      '</td>').join('');
+    sceneHtml = '<div style="padding:34px 48px 10px;">'+secHead('SCENE','이런 장면에 딱 맞아요')+
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;"><tr>'+cards+'</tr></table></div>';
+  }
+
+  /* ---- 1-4. 비교표 (옵션 표를 뒤집어 한눈에 비교 / 옵션이 없으면 특징 요약) ---- */
+  let cmp = null;
+  if(m.table && m.table.rows.length>=2 && m.table.head && m.table.head.length>=2){
+    const tb = m.table;
+    cmp = {
+      derived: true,
+      optName: tb.head[0] || '옵션',
+      opts: tb.rows.slice(0,4).map(r=>r[0]),
+      rowDefs: (function(){ const arr=[]; for(let ci=1; ci<tb.cols; ci++) arr.push({label: tb.head[ci]||('항목'+ci), cells: tb.rows.slice(0,4).map(r=>r[ci]||'-')}); return arr; })()
+    };
+  } else if(feats.length){
+    cmp = { derived:false, optName:'항목', opts:['내용'], rowDefs: feats.map(f=>({label:f.title, cells:[f.desc||f.title]})) };
+  }
+  let compareHtml = '';
+  if(cmp){
+    let cmpHead, cmpBody;
+    if(cmp.derived){
+      cmpHead = '<tr>'+
+        '<th style="padding:13px 14px;background:'+SF+';color:'+SUB+';font-size:13px;font-weight:800;text-align:left;border-bottom:1px solid '+line+';">'+esc(cmp.optName)+'</th>'+
+        cmp.opts.map(o=>'<th style="padding:13px 12px;background:'+AC+';color:'+onAc+';font-size:13.5px;font-weight:800;text-align:center;border-bottom:1px solid '+line+';">'+esc(o)+'</th>').join('')+
+      '</tr>';
+      cmpBody = cmp.rowDefs.map(rd=>
+        '<tr>'+
+          '<td style="padding:13px 14px;border-top:1px solid '+line+';font-weight:800;color:'+INK+';background:'+SF+';">'+esc(rd.label)+'</td>'+
+          rd.cells.map(c=>'<td style="padding:13px 12px;border-top:1px solid '+line+';color:'+INK+';text-align:center;font-weight:600;">'+esc(c)+'</td>').join('')+
+        '</tr>').join('');
+    } else {
+      cmpHead = '<tr>'+
+        '<th style="padding:13px 14px;background:'+SF+';color:'+INK+';font-size:13px;font-weight:800;text-align:left;border-bottom:1px solid '+line+';">항목</th>'+
+        '<th style="padding:13px 14px;background:'+SF+';color:'+INK+';font-size:13px;font-weight:800;text-align:left;border-bottom:1px solid '+line+';">내용</th>'+
+      '</tr>';
+      cmpBody = cmp.rowDefs.map(rd=>
+        '<tr>'+
+          '<td style="padding:13px 14px;border-top:1px solid '+line+';font-weight:800;color:'+INK+';width:32%;">'+esc(rd.label)+'</td>'+
+          '<td style="padding:13px 14px;border-top:1px solid '+line+';color:'+SUB+';">'+esc(rd.cells[0])+'</td>'+
+        '</tr>').join('');
+    }
+    compareHtml = '<div style="padding:34px 48px 8px;">'+secHead('COMPARE', cmp.derived?'한눈에 비교':'한눈에 정리')+
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;border:1px solid '+line+';font-size:14.5px;line-height:1.6;">'+cmpHead+cmpBody+'</table></div>';
   }
 
   /* ---- 2. FEATURES ---- */
@@ -684,13 +803,15 @@ function buildDetail(m, tpl){
 
   const fragment =
     '<div style="max-width:860px;margin:0 auto;background:'+B+';color:'+INK+';font-family:'+FF+';font-size:16px;line-height:1.8;letter-spacing:-0.015em;text-align:left;box-sizing:border-box;word-break:keep-all;overflow-wrap:anywhere;border-radius:2px;">'+
-      hero+featsHtml+tableHtml+shipHtml+cta+footer+
+      hero+painHtml+featsHtml+sceneHtml+compareHtml+tableHtml+shipHtml+cta+footer+
     '</div>';
 
   const full = '<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+nameH+'</title>\n</head>\n<body style="margin:0;padding:0;background:#ffffff;">\n'+fragment+'\n</body>\n</html>';
 
   const plainLines = [m.name, m.copy, priceH?'판매가 '+priceH:'', '']
+    .concat(painItems.length ? ['[이런 고민 있으셨죠?]'].concat(painItems.map(t=>'· '+t)) : [])
     .concat(feats.map(f=>'· '+f.title+(f.desc?' — '+f.desc:'')))
+    .concat(sceneItems.length ? [''] .concat(['[이런 장면에 딱 맞아요]']).concat(sceneItems.map(s=>(s.desc? s.title+' — '+s.desc : s.title))) : [])
     .concat(m.table ? [''] .concat([m.table.head? m.table.head.join(' | '):null].filter(Boolean)).concat(m.table.rows.map(r=>r.join(' | '))) : [])
     .concat(m.ship.length ? [''] .concat(m.ship.map(it=>(it.label?it.label+' | ':'')+it.body)) : [])
     .concat(['', m.shop]);
@@ -770,15 +891,19 @@ function buildSeo(m){
   function compose(parts){
     let acc = '';
     for(const part of parts){
-      const pc = String(part||'').trim();
-      if(!pc) continue;
-      if(acc.toLowerCase().indexOf(pc.toLowerCase())>=0) continue;
+      const pc0 = String(part||'').trim();
+      if(!pc0) continue;
+      if(acc.toLowerCase().indexOf(pc0.toLowerCase())>=0) continue;
+      const have = acc.toLowerCase().split(/\s+/).filter(Boolean);
+      const words = pc0.split(/\s+/).filter(Boolean);
+      const missing = words.filter(w=>have.indexOf(w.toLowerCase())<0);
+      if(!missing.length) continue;
+      const pc = missing.join(' ');
       const trial = acc ? acc+' '+pc : pc;
       if(trial.length<=MAX){ acc = trial; continue; }
       // 토큰 단위로 채우기
-      for(const w of pc.split(' ')){
+      for(const w of missing){
         if(!w) continue;
-        if(acc.toLowerCase().indexOf(w.toLowerCase())>=0) continue;
         const t2 = acc ? acc+' '+w : w;
         if(t2.length<=MAX) acc = t2;
       }
@@ -1349,7 +1474,7 @@ function $(s){ return document.querySelector(s); }
 function $all(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
 
 const state = {
-  tpl:'minimal', name:'', price:'', copy:'', feats:'', table:'', ship:'',
+  tpl:'minimal', name:'', price:'', copy:'', feats:'', table:'', ship:'', pain:'', scene:'',
   shop:'행복을 나누다', img:null, sampleIdx:-1, tab:'detail'
 };
 let cachedDetail = null;
@@ -1393,6 +1518,8 @@ function syncFormFromState(){
   $('#fFeat').value = state.feats;
   $('#fTable').value = state.table;
   $('#fShip').value = state.ship;
+  $('#fPain').value = state.pain;
+  $('#fScene').value = state.scene;
   $('#fShop').value = state.shop;
   syncImgUI();
 }
@@ -1403,6 +1530,8 @@ function readFormToState(){
   state.feats = $('#fFeat').value;
   state.table = $('#fTable').value;
   state.ship = $('#fShip').value;
+  state.pain = $('#fPain').value;
+  state.scene = $('#fScene').value;
   state.shop = $('#fShop').value;
 }
 function syncImgUI(){
@@ -1600,6 +1729,74 @@ function dlAllThumbs(){
   toast('썸네일 3종 PNG를 저장합니다.');
 }
 
+/* ---- 상세페이지 PNG 저장 (SVG foreignObject → Canvas, 외부 라이브러리 0) ---- */
+function detailToCanvas(targetW){
+  return new Promise((resolve, reject)=>{
+    const f = document.getElementById('pvFrame');
+    const doc = f && f.contentDocument;
+    if(!doc || !doc.body || !doc.body.firstElementChild) return reject(new Error('미리보기가 아직 준비되지 않았어요.'));
+    const root = doc.body.firstElementChild;
+    const W = 860;
+    const H = Math.max(300, Math.ceil(root.getBoundingClientRect().height || doc.documentElement.scrollHeight || 0));
+    const clone = root.cloneNode(true);
+    let xml;
+    try{ xml = new XMLSerializer().serializeToString(clone); }catch(e){ return reject(new Error('상세페이지를 읽지 못했어요.')); }
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+
+      '<foreignObject x="0" y="0" width="'+W+'" height="'+H+'">'+
+        '<div xmlns="http://www.w3.org/1999/xhtml" style="width:'+W+'px;margin:0;padding:0;background:#ffffff;">'+xml+'</div>'+
+      '</foreignObject></svg>';
+    const img = new Image();
+    img.onload = ()=>{
+      try{
+        const cw = targetW || W, ch = Math.round(H*cw/W);
+        const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+        const cx = c.getContext('2d');
+        cx.fillStyle = '#ffffff'; cx.fillRect(0,0,cw,ch);
+        cx.drawImage(img, 0, 0, cw, ch);
+        cx.getImageData(0,0,1,1);
+        resolve(c);
+      }catch(err){
+        reject(new Error('브라우저가 PNG 변환을 막았어요. PC 크롬에서 다시 시도해 주세요.'));
+      }
+    };
+    img.onerror = ()=>reject(new Error('PNG 변환에 실패했어요. PC 크롬에서 다시 시도해 주세요.'));
+    img.src = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  });
+}
+let pngBusy = false;
+async function exportPngFull(){
+  if(pngBusy) return; pngBusy = true;
+  try{
+    toast('상세페이지 PNG를 만드는 중…');
+    const m = modelFromState();
+    const c = await detailToCanvas(860);
+    await new Promise((res, rej)=>c.toBlob(b=>{ if(!b){ rej(new Error('PNG 저장에 실패했어요.')); return; } downloadBlob('상세페이지_전체_'+safeName(m.name)+'_'+state.tpl+'.png', b); res(); }, 'image/png'));
+    toast('상세페이지 전체 PNG('+c.width+'×'+c.height+')를 저장했어요.');
+  }catch(e){ toast(e.message || 'PNG 저장에 실패했어요.'); }
+  pngBusy = false;
+}
+async function exportPngKmong(){
+  if(pngBusy) return; pngBusy = true;
+  try{
+    toast('크몽 652×913 이미지를 만드는 중…');
+    const m = modelFromState();
+    const W = 652, PH = 913;
+    const full = await detailToCanvas(W);
+    const pages = Math.max(1, Math.ceil(full.height / PH));
+    const maxPages = Math.min(pages, 9);
+    for(let i=0;i<maxPages;i++){
+      const c = document.createElement('canvas'); c.width = W; c.height = PH;
+      const cx = c.getContext('2d'); cx.fillStyle = '#ffffff'; cx.fillRect(0,0,W,PH);
+      cx.drawImage(full, 0, i*PH, W, PH, 0, 0, W, PH);
+      const blob = await new Promise(res=>c.toBlob(res, 'image/png'));
+      if(blob) downloadBlob('크몽상세_'+safeName(m.name)+'_'+String(i+1).padStart(2,'0')+'.png', blob);
+      await new Promise(r=>setTimeout(r, 420));
+    }
+    toast(pages>9 ? ('전체 '+pages+'장 중 크몽 한도(9장)까지 저장했어요.') : ('크몽 규격 '+maxPages+'장을 저장했어요. (652×913)'));
+  }catch(e){ toast(e.message || '크몽 이미지 저장에 실패했어요.'); }
+  pngBusy = false;
+}
+
 /* ---- 예시 / 초기화 ---- */
 function sampleImage(id){
   if(!sampleImgCache[id]) sampleImgCache[id] = makeSampleImage(id);
@@ -1616,6 +1813,8 @@ function applySample(i){
   state.feats = s.feats;
   state.table = s.table;
   state.ship = s.ship;
+  state.pain = s.pain || '';
+  state.scene = s.scene || '';
   state.shop = '행복을 나누다';
   state.img = sampleImage(s.id);
   renderTplGrid();
@@ -1630,6 +1829,7 @@ function clearAll(){
   state.tpl = 'minimal';
   state.name = ''; state.price = ''; state.copy = ''; state.feats = ''; state.table = '';
   state.ship = DEFAULT_SHIP;
+  state.pain = ''; state.scene = '';
   state.shop = '행복을 나누다';
   state.img = null; state.sampleIdx = -1;
   renderTplGrid(); renderSampleRow(); syncFormFromState();
@@ -1656,7 +1856,7 @@ function saveLocal(){
     try{
       localStorage.setItem('detail_maker_v1', JSON.stringify({
         tpl:state.tpl, name:state.name, price:state.price, copy:state.copy, feats:state.feats,
-        table:state.table, ship:state.ship, shop:state.shop, sampleIdx:state.sampleIdx
+        table:state.table, ship:state.ship, pain:state.pain, scene:state.scene, shop:state.shop, sampleIdx:state.sampleIdx
       }));
     }catch(e){}
   }, 250);
@@ -1693,10 +1893,10 @@ function init(){
   });
   $('#btnClear').addEventListener('click', clearAll);
 
-  ['fName','fPrice','fCopy','fFeat','fTable','fShip','fShop'].forEach(id=>{
+  ['fName','fPrice','fCopy','fFeat','fTable','fShip','fPain','fScene','fShop'].forEach(id=>{
     const el = $('#'+id);
     el.addEventListener('input', ()=>{
-      if(id==='fName' || id==='fCopy' || id==='fFeat' || id==='fTable' || id==='fShip' || id==='fShop'){
+      if(id==='fName' || id==='fCopy' || id==='fFeat' || id==='fTable' || id==='fShip' || id==='fPain' || id==='fScene' || id==='fShop'){
         if(state.sampleIdx>=0){ state.sampleIdx = -1; renderSampleRow(); }
       }
       scheduleRefresh();
@@ -1722,6 +1922,8 @@ function init(){
   $('#btnCopySrc').addEventListener('click', ()=>cachedDetail && copyText(cachedDetail.fragment, '상세페이지 HTML 소스를 복사했어요.'));
   $('#btnDlHtml').addEventListener('click', dlHtml);
   $('#btnDlTxt').addEventListener('click', ()=>cachedDetail && copyText(cachedDetail.plain, '텍스트 버전을 복사했어요.'));
+  $('#btnPngFull').addEventListener('click', exportPngFull);
+  $('#btnPngKmong').addEventListener('click', exportPngKmong);
   $('#btnDlAllThumbs').addEventListener('click', dlAllThumbs);
   $all('.thumbDl').forEach(b=>b.addEventListener('click', ()=>dlThumb(b.getAttribute('data-k'))));
 
