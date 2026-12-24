@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 검색 노출 진단 — 손님이 AI에 물으면 우리 가게가 나올까?</title>
+<meta name="description" content="업체명·지역·업종을 넣으면 손님이 챗GPT·제미나이·퍼플렉시티·네이버 AI에 실제로 물어볼 질문 10개를 만들어 주고, 각 AI에서 우리 가게가 노출되는지 체크해 점수와 요약을 내주는 무료 진단표. 서버·회원가입 없이 브라우저에서만 동작합니다.">
+<meta property="og:title" content="AI 검색 노출 진단 — 내 가게가 AI 답변에 나오는지 5분 체크">
+<meta property="og:description" content="지역 소상공인·전문직용 AI 검색 노출 자가 진단표. 질문 10개 자동 생성 → 4개 AI에서 노출 체크 → 40점 만점 점수와 고칠 점 요약.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#0f172a; --ink2:#334155; --muted:#64748b; --dim:#94a3b8;
+  --line:#e2e8f0; --line2:#eef2f7; --bg:#f4f6fb; --card:#ffffff;
+  --indigo:#4f46e5; --indigo-d:#3730a3; --indigo-50:#eef2ff; --indigo-100:#e0e7ff; --indigo-200:#c7d2fe;
+  --mint:#059669; --mint-50:#ecfdf5; --mint-200:#a7f3d0;
+  --amber:#d97706; --amber-50:#fffbeb; --amber-200:#fde68a;
+  --rose:#e11d48; --rose-600:#be123c; --rose-50:#fff1f2; --rose-200:#fecdd3;
+  --navy:#0b1224; --navy2:#172554; --violet:#312e81;
+  --radius:20px; --shadow:0 10px 30px rgba(15,23,42,.07); --shadow-lg:0 24px 60px rgba(15,23,42,.14);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all}
+button,input,select{font:inherit}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;letter-spacing:-.02em;text-decoration:none}
+.brand .mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#22d3ee);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;box-shadow:0 6px 16px rgba(79,70,229,.35)}
+.brand small{display:block;font-weight:600;font-size:10.5px;color:var(--muted);letter-spacing:0;margin-top:-3px}
+.topbar nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.topbar nav a{text-decoration:none;color:var(--ink2);font-size:13px;font-weight:600;padding:8px 10px;border-radius:10px}
+.topbar nav a:hover{background:var(--indigo-50);color:var(--indigo-d)}
+.privacy-pill{display:inline-flex;align-items:center;gap:6px;background:var(--mint-50);color:#047857;border:1px solid var(--mint-200);font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
+@media (max-width:720px){.topbar nav{display:none}.topbar .privacy-pill{margin-left:auto;font-size:10.5px;padding:5px 8px}}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(1000px 500px at 80% -10%,rgba(99,102,241,.55),transparent 60%),radial-gradient(800px 400px at -5% 110%,rgba(34,211,238,.25),transparent 55%),linear-gradient(135deg,#0b1224 0%,#172554 55%,#312e81 100%);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(800px 500px at 70% 20%,#000 40%,transparent 100%);pointer-events:none}
+.hero .wrap{position:relative;padding:46px 20px 42px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#c7d2fe;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-size:38px;line-height:1.2;letter-spacing:-.035em;margin:0 0 12px;font-weight:800;max-width:760px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#a5b4fc,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:15.5px;color:#cbd5e1;margin:0 0 20px;max-width:640px}
+.hero .actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;cursor:pointer;font-weight:700;border-radius:12px;padding:11px 17px;font-size:14px;transition:transform .12s ease, box-shadow .12s ease, background .12s ease;text-decoration:none;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;box-shadow:0 10px 24px rgba(79,70,229,.4)}
+.btn-primary:hover{box-shadow:0 14px 30px rgba(79,70,229,.55)}
+.btn-light{background:#fff;color:var(--indigo-d);box-shadow:0 8px 20px rgba(15,23,42,.12)}
+.btn-outline{background:#fff;color:var(--ink2);border:1px solid var(--line)}
+.btn-outline:hover{border-color:var(--indigo-200);background:var(--indigo-50)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn-sm{padding:7px 11px;font-size:12.5px;border-radius:9px}
+@media (max-width:640px){.hero h1{font-size:27px}.hero .wrap{padding:32px 18px 30px}.hero p.lead{font-size:14px}}
+
+/* cards & sections */
+main.wrap{padding:22px 20px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-bottom:18px}
+.card h2{margin:0 0 6px;font-size:21px;letter-spacing:-.025em;font-weight:800}
+.card .sub{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+.step-tag{display:inline-flex;align-items:center;gap:6px;background:var(--indigo-50);color:var(--indigo-d);font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:10px;border:1px solid var(--indigo-100)}
+@media (max-width:640px){main.wrap{padding:14px 12px 50px}.card{padding:18px 15px;border-radius:16px}}
+
+/* form */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.field label .opt{color:var(--dim);font-weight:600;margin-left:3px}
+.field input[type=text],.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15px;background:#fff;color:var(--ink);outline:none}
+.field input[type=text]:focus,.field select:focus{border-color:var(--indigo);box-shadow:0 0 0 4px rgba(79,70,229,.12)}
+.field .hint{font-size:11.5px;color:var(--dim);margin-top:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);background:#fff;color:var(--ink2);font-size:13px;font-weight:600;padding:8px 12px;border-radius:999px;transition:all .12s}
+.chip input:checked+span{background:var(--indigo-50);border-color:var(--indigo);color:var(--indigo-d)}
+.chip input:focus-visible+span{box-shadow:0 0 0 3px rgba(79,70,229,.25)}
+.chip-hint{font-size:11.5px;color:var(--dim);margin-top:6px}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.form-error{color:var(--rose-600);font-size:12.5px;font-weight:700;display:none}
+.form-error.show{display:block}
+
+/* recap + summary */
+.recap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--indigo-50);border:1px solid var(--indigo-100);border-radius:14px;padding:12px 14px;font-size:13.5px;margin-bottom:16px}
+.recap b{color:var(--indigo-d)}
+.recap .dot{color:var(--indigo-200)}
+.score-panel{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:center;background:linear-gradient(135deg,#0b1224,#172554);color:#fff;border-radius:18px;padding:22px;margin-bottom:16px}
+.score-big{text-align:center}
+.score-big .num{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.score-big .num small{font-size:20px;font-weight:700;color:#a5b4fc;margin-left:2px}
+.score-big .cap{font-size:12px;color:#c7d2fe;margin-top:8px}
+.score-big .grade{display:inline-block;margin-top:10px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.bars{display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:104px 1fr 62px;gap:10px;align-items:center;font-size:12.5px}
+.bar-row .nm{font-weight:700;color:#e0e7ff}
+.bar-row .track{height:10px;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden}
+.bar-row .fill{height:100%;background:linear-gradient(90deg,#818cf8,#67e8f9);border-radius:999px;transition:width .35s ease;width:0}
+.bar-row .val{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;color:#fff}
+.bar-row .val small{color:#94a3b8;font-weight:600}
+.summary-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.summary-box .big{font-size:16.5px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+.summary-box .desc{font-size:13.5px;color:var(--ink2);margin:0}
+.summary-box .meta{font-size:11.5px;color:var(--dim);margin-top:8px}
+.fixes{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.fixes li{position:relative;padding:10px 12px 10px 34px;background:var(--amber-50);border:1px solid var(--amber-200);border-radius:12px;font-size:13.5px;color:#78350f}
+.fixes li::before{content:"→";position:absolute;left:13px;top:10px;font-weight:800;color:var(--amber)}
+.fixes li.ok{background:var(--mint-50);border-color:var(--mint-200);color:#065f46}
+.fixes li.ok::before{content:"✓";color:var(--mint)}
+@media (max-width:720px){.score-panel{grid-template-columns:1fr;gap:14px}.score-big .num{font-size:44px}}
+
+/* question list */
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.qhead h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--muted);align-items:center}
+.legend i{display:inline-flex;width:11px;height:11px;border-radius:4px;margin-right:4px;vertical-align:-1px}
+.lg-hit{background:#10b981}.lg-miss{background:#fb7185}.lg-none{background:#cbd5e1}
+.qlist{display:grid;gap:10px}
+.qitem{border:1px solid var(--line);border-radius:15px;padding:13px 14px;background:#fff;transition:border-color .15s}
+.qitem:hover{border-color:var(--indigo-200)}
+.qtop{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.qnum{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--indigo-50);color:var(--indigo-d);display:grid;place-items:center;font-size:12.5px;font-weight:800;margin-top:1px}
+.qtext{flex:1;font-size:15.5px;font-weight:700;letter-spacing:-.015em;line-height:1.4;word-break:keep-all}
+.qtools{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.tool{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:#f8fafc;color:var(--ink2);font-size:11.5px;font-weight:700;padding:5px 8px;border-radius:8px;text-decoration:none;cursor:pointer}
+.tool:hover{border-color:var(--indigo-200);background:var(--indigo-50);color:var(--indigo-d)}
+.toggles{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.tg{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:8px 6px;cursor:pointer;text-align:center;font-size:12px;font-weight:700;color:var(--muted);transition:all .12s;user-select:none;line-height:1.25}
+.tg small{display:block;font-size:10px;font-weight:600;color:var(--dim);margin-top:1px}
+.tg:hover{border-color:var(--indigo-200)}
+.tg[data-state="1"]{background:var(--mint-50);border-color:#34d399;color:#047857}
+.tg[data-state="1"] small{color:#059669}
+.tg[data-state="-1"]{background:var(--rose-50);border-color:#fda4af;color:var(--rose-600)}
+.tg[data-state="-1"] small{color:#e11d48}
+@media (max-width:640px){
+  .toggles{grid-template-columns:repeat(2,1fr)}
+  .qtext{font-size:14.5px}
+  .qtools .tool{padding:6px 8px}
+}
+
+/* guide */
+.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.gcard .n{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#6366f1,#22d3ee);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;margin-bottom:10px}
+.gcard h3{margin:0 0 6px;font-size:15px;font-weight:800}
+.gcard p{margin:0;font-size:13px;color:var(--ink2)}
+@media (max-width:720px){.guide{grid-template-columns:1fr}}
+.note{font-size:12px;color:var(--muted);background:#f8fafc;border:1px dashed var(--line);border-radius:12px;padding:12px 14px;margin-top:14px}
+footer{font-size:12px;color:var(--dim);padding:22px 20px 40px;text-align:center}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#0b1224;color:#fff;font-size:13px;font-weight:700;padding:11px 16px;border-radius:12px;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:all .2s;z-index:99}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* print */
+#printArea{display:none}
+@media print{
+  body{background:#fff}
+  .topbar,.hero,main .card.no-print,#printArea~*,footer,.toast,.qtools,.toggles,.qhead .legend,.score-panel{display:none !important}
+  .card{border:0;box-shadow:none;padding:0;margin:0}
+  #printArea{display:block;padding:10px 6px;color:#111}
+  #printArea h1{font-size:22px;margin:0 0 4px}
+  #printArea .pmeta{font-size:12px;color:#555;margin-bottom:18px}
+  #printArea .pscore{font-size:30px;font-weight:800;border:2px solid #111;border-radius:10px;padding:10px 14px;display:inline-block;margin-bottom:14px}
+  #printArea table{width:100%;border-collapse:collapse;margin-top:12px;font-size:11.5px}
+  #printArea th,#printArea td{border:1px solid #999;padding:6px 7px;text-align:left;vertical-align:top}
+  #printArea th{background:#f1f5f9}
+  #printArea .ph{font-size:14px;font-weight:800;margin:18px 0 6px}
+  #printArea ul{margin:6px 0 0;padding-left:18px;font-size:12px}
+  #printArea .pnote{margin-top:18px;font-size:10.5px;color:#555}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="mark">AI</span>
+      <span>AI 검색 노출 진단<small>지역 가게 · AI 추천 점유 셀프 체크</small></span>
+    </a>
+    <nav>
+      <a href="#step1">진단 시작</a>
+      <a href="#step2">질문·체크</a>
+      <a href="#guide">어떻게 쓰나요</a>
+    </nav>
+    <span class="privacy-pill">🔒 서버 없음 · 무료 · 입력은 이 브라우저에만</span>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow">챗GPT · 제미나이 · 퍼플렉시티 · 네이버 AI 대응</span>
+    <h1>손님이 AI에 <em>“양주 야간 진료 한의원”</em>이라고 물으면,<br>우리 가게가 나올까요?</h1>
+    <p class="lead">업체명·지역·업종만 넣으면 손님이 실제로 AI에 물어볼 질문 10개가 만들어집니다. 네 곳의 AI에 같은 질문을 물어보고 “나옴 / 안 나옴”만 체크하면 <b>40점 만점 점수</b>와 <b>요약·고칠 점</b>이 바로 나옵니다. 회원가입이나 API 키 없이 0원으로 씁니다.</p>
+    <div class="actions">
+      <a class="btn btn-light" href="#step1">내 가게 질문 10개 만들기 ↓</a>
+      <a class="btn btn-ghost" href="#guide">어떻게 하는 건가요?</a>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- STEP 1 -->
+  <section class="card no-print" id="step1">
+    <span class="step-tag">STEP 1 · 우리 가게 정보</span>
+    <h2>가게 정보를 넣고 질문 10개를 만들어 보세요</h2>
+    <p class="sub">입력한 내용은 서버로 전송되지 않고 이 브라우저에만 저장됩니다. (지금 화면을 다시 열어도 유지)</p>
+
+    <div class="grid3">
+      <div class="field">
+        <label for="fName">업체명 <span class="opt">(선택)</span></label>
+        <input type="text" id="fName" placeholder="예: 소나무한의원" autocomplete="off">
+        <div class="hint">질문에는 쓰지 않고, 점수표 제목에만 씁니다.</div>
+      </div>
+      <div class="field">
+        <label for="fRegion">지역 <span class="opt">(시·군·구)</span></label>
+        <input type="text" id="fRegion" placeholder="예: 양주" autocomplete="off" list="regionList">
+        <datalist id="regionList">
+          <option value="양주"><option value="의정부"><option value="파주"><option value="동두천"><option value="포천"><option value="고양"><option value="연천">
+        </datalist>
+        <div class="hint">손님이 검색할 때 쓰는 짧은 이름이 좋습니다. “양주시”보다 “양주”.</div>
+      </div>
+      <div class="field">
+        <label for="fDong">동·읍·면 <span class="opt">(선택)</span></label>
+        <input type="text" id="fDong" placeholder="예: 덕정동, 옥정동, 운정" autocomplete="off">
+        <div class="hint">넣으면 “양주 덕정동 한의원” 같은 질문이 하나 더 생깁니다.</div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="field">
+        <label for="fInd">업종</label>
+        <select id="fInd"></select>
+        <div class="hint">업종마다 손님이 자주 묻는 질문 모양이 달라서 질문을 바꿔 만듭니다.</div>
+      </div>
+      <div class="field" id="customIndWrap" style="display:none">
+        <label for="fIndCustom">업종 직접 입력</label>
+        <input type="text" id="fIndCustom" placeholder="예: 꽃집, 세탁소, 태권도" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:14px">
+      <label>우리 가게의 강점 <span class="opt">(최대 3개 · 질문에 반영됩니다)</span></label>
+      <div class="chips" id="chipBox"></div>
+      <div class="chip-hint" id="chipHint">2개까지 고르는 걸 권합니다. 고르지 않으면 업종 기본 강점으로 질문이 만들어집니다.</div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" id="btnGenerate" type="button">질문 10개 만들기 →</button>
+      <button class="btn btn-outline btn-sm" id="btnReset" type="button">처음부터 (저장값 지우기)</button>
+      <span class="form-error" id="formError">지역을 먼저 넣어 주세요.</span>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="card no-print" id="step2" hidden>
+    <span class="step-tag">STEP 2 · AI에 물어보고 체크</span>
+    <h2>질문 10개를 네 AI에 각각 물어보고 체크하세요</h2>
+    <p class="sub">각 질문 옆의 <b>챗GPT · 제미나이 · 퍼플렉시티 · 네이버</b> 버튼을 누르면 질문이 채워진 채로 열립니다(제미나이는 질문 복사 후 붙여넣기). 답변에 <b>우리 가게 이름이 나오면 한 번</b>(초록), <b>안 나오면 두 번</b>(빨강) 누르세요. 세 번 누르면 초기화.</p>
+
+    <div class="recap" id="recap"></div>
+
+    <div class="score-panel">
+      <div class="score-big">
+        <div class="num"><span id="scoreTotal">0</span><small>/ 40</small></div>
+        <div class="cap">4개 AI × 10개 질문 중 노출된 횟수</div>
+        <div class="grade" id="gradeLabel">진단 전</div>
+      </div>
+      <div class="bars" id="bars"></div>
+    </div>
+
+    <div class="summary-box" id="summaryBox">
+      <p class="big" id="summaryBig">아직 측정 전입니다.</p>
+      <p class="desc" id="summaryDesc">질문을 만들어 열고, AI에 물어본 뒤 결과를 체크하면 여기에 요약이 나옵니다.</p>
+      <p class="meta" id="summaryMeta"></p>
+      <ul class="fixes" id="fixList"></ul>
+    </div>
+
+    <div class="qhead">
+      <h3>질문 10개 · 체크 표</h3>
+      <div class="legend">
+        <span><i class="lg-none"></i>아직</span>
+        <span><i class="lg-hit"></i>나옴 (1번 클릭)</span>
+        <span><i class="lg-miss"></i>안 나옴 (2번 클릭)</span>
+      </div>
+    </div>
+    <div class="qlist" id="qlist"></div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary btn-sm" id="btnPrint" type="button">🖨️ 리포트 PDF로 저장 / 인쇄</button>
+      <button class="btn btn-outline btn-sm" id="btnCopyAll" type="button">전체 질문 복사</button>
+      <button class="btn btn-outline btn-sm" id="btnCopySummary" type="button">결과 요약 복사</button>
+    </div>
+
+    <div class="note">
+      ※ AI 답변은 질문하는 사람·기기·시점·로그인 상태에 따라 달라지고, 같은 질문도 매번 조금씩 바뀝니다. 이 진단표는 <b>“오늘 이 질문에서 나오는지”를 사실대로 기록</b>하는 도구이며, 어떤 AI든 노출을 100% 보장할 수는 없습니다. 챗GPT·퍼플렉시티는 로그인 계정이 있어야 답변을 볼 수 있는 경우가 있습니다.
+    </div>
+  </section>
+
+  <!-- GUIDE -->
+  <section class="card no-print" id="guide">
+    <span class="step-tag">안내</span>
+    <h2>왜 이게 필요한가요? 어떻게 쓰면 되나요?</h2>
+    <div class="guide">
+      <div class="gcard">
+        <div class="n">1</div>
+        <h3>손님이 AI에게 물어요</h3>
+        <p>“양주 야간 진료 한의원”, “의정부 임플란트 잘하는 치과”처럼 물으면 챗GPT·네이버 AI가 몇 곳을 추천합니다. 그 목록에 없으면, 검색 1등이어도 손님에게 이야기될 기회가 줄어듭니다.</p>
+      </div>
+      <div class="gcard">
+        <div class="n">2</div>
+        <h3>질문 10개 × AI 4개 = 40칸</h3>
+        <p>업종별로 손님이 실제로 칠 법한 질문 10개를 만들고, 네 AI에 같은 질문을 던져 우리 가게가 나오는지만 셉니다. 숫자가 작으면 나쁜 게 아니라 <b>고칠 곳이 분명하다</b>는 뜻입니다.</p>
+      </div>
+      <div class="gcard">
+        <div class="n">3</div>
+        <h3>고친 뒤 같은 질문으로 재측정</h3>
+        <p>네이버 플레이스 정보·사진·리뷰 답글, 홈페이지·블로그의 소개글을 정리한 뒤 2~4주 간격으로 같은 질문으로 다시 잽니다. 늘어난 숫자가 성과 보고서가 됩니다.</p>
+      </div>
+    </div>
+    <div class="note">
+      <b>공정한 안내</b> · 이 페이지는 무료 자가 진단 도구입니다. 어떤 업체·상품과도 연결되어 있지 않으며, 특정 업체를 추천하지 않습니다. AI 결과를 인용할 때는 “2026-00-00 기준, 질문 10개 중 O회”처럼 <b>측정 시점과 방법을 함께</b> 적어 주세요.
+    </div>
+  </section>
+
+</main>
+
+<div id="printArea"></div>
+<footer>AI 검색 노출 진단 · 무료 셀프 체크 · 파일 하나로 동작(서버 없음)</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------------- 업종별 설정 ---------------- */
+const IND = {
+  '한의원': { icon:'🌿', f1:'야간 진료', f2:'주말 진료',
+    chips:['야간 진료','주말 진료','추나요법','교통사고 후유증','다이어트','소아 성장','주차 가능','예약'],
+    q:['{region} 한의원 추천','{region} 한의원 잘하는 곳','{dongOrRegion} 한의원','{region} {f1} 한의원','{region} {f2} 한의원','{region} 한의원 진료비','{region} 한의원 후기','{region} 한의원 예약','{region} 추나 잘하는 한의원','{region} 한의원 주차'] },
+  '치과': { icon:'🦷', f1:'임플란트', f2:'토요일 진료',
+    chips:['임플란트','교정','충치 치료','사랑니','야간 진료','토요일 진료','주차 가능','보철 전문의'],
+    q:['{region} 치과 추천','{region} 임플란트 잘하는 치과','{dongOrRegion} 치과','{region} {f1} 치과','{region} 임플란트 비용','{region} 치과 후기','{region} 치과 예약','{region} {f2} 치과','{region} 교정 잘하는 치과','{region} 치과 주차'] },
+  '미용실': { icon:'✂️', f1:'여자 컷트', f2:'펌',
+    chips:['여자 컷트','남자 커트','펌','염색','클리닉','주말 영업','주차 가능','예약제'],
+    q:['{region} 미용실 추천','{region} 머리 잘하는 미용실','{dongOrRegion} 미용실','{region} {f1} 잘하는 미용실','{region} {f2} 잘하는 미용실','{region} 미용실 가격','{region} 미용실 후기','{region} 미용실 예약','{region} 펌 잘하는 미용실','{region} 미용실 주차'] },
+  '네일·속눈썹': { icon:'💅', f1:'네일아트', f2:'속눈썹 연장',
+    chips:['네일아트','속눈썹 펌','속눈썹 연장','젤네일','예약제','주차 가능','야간'],
+    q:['{region} 네일샵 추천','{region} 속눈썹 잘하는 곳','{dongOrRegion} 네일샵','{region} {f1} 잘하는 네일샵','{region} {f2} 잘하는 곳','{region} 네일 가격','{region} 네일샵 후기','{region} 네일 예약','{region} 속눈썹펌 잘하는 곳','{region} 네일샵 주차'] },
+  '병원(내과·피부과 등)': { icon:'🏥', f1:'피부과', f2:'야간 진료',
+    chips:['피부과','내과','소아과','정형외과','이비인후과','산부인과','야간 진료','토요일 진료','주차 가능'],
+    q:['{region} {f1} 추천','{region} {f1} 잘하는 곳','{dongOrRegion} {f1}','{region} {f1} 잘하는 병원','{region} {f2} {f1}','{region} {f1} 진료비','{region} {f1} 후기','{region} {f1} 예약','{region} {f1} 야간 진료','{region} {f1} 주차'] },
+  '학원': { icon:'📚', f1:'수학', f2:'중등',
+    chips:['수학','영어','국어','내신 대비','초등','중등','고등','소수정예','셔틀'],
+    q:['{region} {f1} 학원 추천','{region} {f1} 잘 가르치는 곳','{dongOrRegion} {f1} 학원','{region} {f2} {f1} 학원','{region} {f1} 내신 대비','{region} {f1} 학원비','{region} {f1} 학원 후기','{region} {f1} 학원 상담','{region} 소수정예 {f1} 학원','{region} {f1} 학원 셔틀'] },
+  '세무·노무·법무': { icon:'📑', f1:'세무사', f2:'기장',
+    chips:['세무사','노무사','법무사','세무상담','기장','소득세','부가세','무료 상담'],
+    q:['{region} {f1} 추천','{region} {f1} 잘하는 곳','{dongOrRegion} {ind}','{region} {f2} {f1}','{region} {f1} 상담비','{region} {f1} 후기','{region} {f1} 예약','{region} 소상공인 {f1}','{region} {f1} 세금 신고','{region} {f1} 주차'] },
+  '식당·맛집': { icon:'🍽️', f1:'고기', f2:'한식',
+    chips:['한식','중식','일식','양식','회','고기','국밥','주차 가능','단체석','예약'],
+    q:['{region} 맛집 추천','{region} {f1} 맛집','{dongOrRegion} 맛집','{region} {f1} 잘하는 맛집','{region} {f2} 맛집','{region} 맛집 가격','{region} 맛집 후기','{region} 맛집 예약','{region} 가족모임 맛집','{region} 맛집 주차'] },
+  '카페': { icon:'☕', f1:'디저트', f2:'브런치',
+    chips:['디저트','브런치','분위기','조용한','반려동물 동반','주차 가능','야간','베이커리'],
+    q:['{region} 카페 추천','{region} {f1} 카페','{dongOrRegion} 카페','{region} {f1} 잘하는 카페','{region} {f2} 카페','{region} 카페 가격','{region} 카페 후기','{region} 카페 예약','{region} 조용한 카페','{region} 카페 주차'] },
+  '부동산': { icon:'🏠', f1:'매매', f2:'전세',
+    chips:['매매','전세','월세','상가','토지','아파트','무료 상담','주차'],
+    q:['{region} 부동산 추천','{region} {f1} 잘하는 부동산','{dongOrRegion} 부동산','{region} {f1} 부동산','{region} {f2} 부동산','{region} 부동산 수수료','{region} 부동산 후기','{region} 부동산 상담','{region} 아파트 부동산','{region} 부동산 주차'] },
+  '헬스·필라테스': { icon:'💪', f1:'헬스', f2:'필라테스',
+    chips:['헬스','필라테스','요가','PT','크로스핏','주차 가능','야간','첫달 할인'],
+    q:['{region} 헬스장 추천','{region} 필라테스 추천','{dongOrRegion} 헬스장','{region} {f1} 잘하는 곳','{region} {f2} 추천','{region} 헬스장 가격','{region} 헬스장 후기','{region} 필라테스 예약','{region} PT 잘하는 곳','{region} 헬스장 주차'] },
+  '반려동물': { icon:'🐾', f1:'동물병원', f2:'미용',
+    chips:['동물병원','미용','호텔','유치원','야간','주차 가능'],
+    q:['{region} 동물병원 추천','{region} {f1} 잘하는 곳','{dongOrRegion} 동물병원','{region} {f2} 잘하는 곳','{region} 반려동물 병원','{region} 동물병원 진료비','{region} 동물병원 후기','{region} 동물병원 예약','{region} 야간 동물병원','{region} 동물병원 주차'] },
+  '기타(직접 입력)': { icon:'⭐', f1:'', f2:'',
+    chips:['예약제','주차 가능','야간','주말 영업','무료 상담','친절한'],
+    q:['{region} {ind} 추천','{region} {ind} 잘하는 곳','{dongOrRegion} {ind}','{region} {f1} {ind}','{region} {f2} {ind}','{region} {ind} 가격','{region} {ind} 후기','{region} {ind} 예약','{region} {ind} 주차','{region} {ind} 영업시간'] }
+};
+
+const AI = [
+  { key:'gpt', name:'챗GPT', short:'챗GPT', cls:'gpt', link:q=>'https://chatgpt.com/?q='+encodeURIComponent(q) },
+  { key:'gem', name:'제미나이', short:'제미나이', cls:'gem', link:q=>'https://gemini.google.com/app' },
+  { key:'per', name:'퍼플렉시티', short:'퍼플렉시티', cls:'per', link:q=>'https://www.perplexity.ai/search?q='+encodeURIComponent(q) },
+  { key:'nav', name:'네이버 AI', short:'네이버 AI', cls:'nav', link:q=>'https://search.naver.com/search.naver?ssc=tab.ait.all&sm=tab_jum&dtm_source=search&dtm_medium=tab&query='+encodeURIComponent(q) }
+];
+
+const STORAGE_KEY = 'aiSearchCheck.v1';
+const MAX_CHIPS = 3;
+
+const $ = id => document.getElementById(id);
+let state = { name:'', region:'', dong:'', ind:'한의원', customInd:'', chips:[], questions:[], checks:{} };
+
+/* ---------------- init ---------------- */
+function init(){
+  const sel = $('fInd');
+  Object.keys(IND).forEach(k=>{
+    const o = document.createElement('option'); o.value = k;
+    o.textContent = IND[k].icon + ' ' + k; sel.appendChild(o);
+  });
+  const saved = load();
+  if(saved){ state = Object.assign(state, saved); }
+  sel.value = Object.keys(IND).includes(state.ind) ? state.ind : '한의원';
+  $('fName').value = state.name || '';
+  $('fRegion').value = state.region || '';
+  $('fDong').value = state.dong || '';
+  $('fIndCustom').value = state.customInd || '';
+  syncIndustryUI(false);
+  bindEvents();
+  if(state.questions && state.questions.length === 10){
+    $('step2').hidden = false;
+    renderAll();
+  }
+}
+
+function load(){
+  try{ const raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : null; }catch(e){ return null; }
+}
+function save(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+function syncIndustryUI(resetChips){
+  const key = $('fInd').value;
+  const cfg = IND[key];
+  $('customIndWrap').style.display = key === '기타(직접 입력)' ? '' : 'none';
+  if(resetChips){ state.chips = []; }
+  // chips
+  const box = $('chipBox'); box.innerHTML = '';
+  cfg.chips.forEach(c=>{
+    const id = 'chip_' + Math.random().toString(36).slice(2,8);
+    const lab = document.createElement('label'); lab.className = 'chip';
+    const cb = document.createElement('input'); cb.type='checkbox'; cb.value=c; cb.id=id;
+    cb.checked = state.chips.includes(c);
+    cb.addEventListener('change', ()=>{
+      const cur = getCheckedChips();
+      if(cur.length > MAX_CHIPS){ cb.checked = false; toast('강점은 최대 ' + MAX_CHIPS + '개까지 고를 수 있어요.'); return; }
+      state.chips = getCheckedChips(); save();
+    });
+    const sp = document.createElement('span'); sp.textContent = c;
+    lab.appendChild(cb); lab.appendChild(sp); box.appendChild(lab);
+  });
+  $('chipHint').textContent = cfg.f1
+    ? ("고르지 않으면 ‘" + cfg.f1 + "’, ‘" + cfg.f2 + "’으로 질문을 만듭니다. 2개까지 고르는 걸 권합니다.")
+    : '고르지 않으면 업종에 맞는 기본 질문으로 만들어집니다. 2개까지 고르는 걸 권합니다.';
+}
+function getCheckedChips(){
+  return [...$('chipBox').querySelectorAll('input:checked')].map(x=>x.value);
+}
+
+function bindEvents(){
+  $('fInd').addEventListener('change', ()=>{
+    state.ind = $('fInd').value; state.chips = []; save(); syncIndustryUI(true);
+  });
+  ['fName','fRegion','fDong','fIndCustom'].forEach(id=>{
+    $(id).addEventListener('input', ()=>{
+      state.name = $('fName').value.trim();
+      state.region = $('fRegion').value.trim();
+      state.dong = $('fDong').value.trim();
+      state.customInd = $('fIndCustom').value.trim();
+      save();
+    });
+  });
+  $('btnGenerate').addEventListener('click', generate);
+  $('btnReset').addEventListener('click', ()=>{
+    if(!confirm('저장된 가게 정보와 체크 내용을 모두 지울까요?')) return;
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+    location.reload();
+  });
+  $('btnPrint').addEventListener('click', printReport);
+  $('btnCopyAll').addEventListener('click', ()=>copyText(state.questions.join('\n')));
+  $('btnCopySummary').addEventListener('click', ()=>copyText(buildSummaryText()));
+}
+
+/* ---------------- 질문 생성 ---------------- */
+function generate(){
+  const region = $('fRegion').value.trim();
+  const dong = $('fDong').value.trim();
+  const key = $('fInd').value;
+  const cfg = IND[key];
+  state.name = $('fName').value.trim();
+  state.region = region;
+  state.dong = dong;
+  state.ind = key;
+  state.customInd = $('fIndCustom').value.trim();
+  state.chips = getCheckedChips();
+  $('formError').classList.remove('show');
+  if(!region){ $('formError').classList.add('show'); $('fRegion').focus(); return; }
+  let ind = key === '기타(직접 입력)' ? (state.customInd || '가게') : key;
+  if(key === '병원(내과·피부과 등)') ind = state.chips[0] || cfg.f1;
+  let f1 = state.chips[0] || cfg.f1 || '';
+  let f2 = state.chips[1] || state.chips[0] || cfg.f2 || '';
+  // 약업종별 f2가 f1과 같아지지 않게
+  if(f2 === f1 && state.chips.length > 1) f2 = state.chips[1];
+  if(!f1) f1 = '';
+  if(!f2) f2 = f1;
+  const dongOrRegion = dong ? region + ' ' + dong : region;
+  const vars = { region, dong, dongOrRegion, ind, f1, f2 };
+
+  const qs = [];
+  cfg.q.forEach(t=>{
+    let s = t.replace(/\{(\w+)\}/g, (m,k)=> vars[k] !== undefined ? vars[k] : m).replace(/\s+/g,' ').trim();
+    if(!qs.includes(s)) qs.push(s);
+  });
+  // 10개 보장: 부족하면 보충, 넘치면 자름
+  const extra = ['{region} {ind} 어디가 좋아','{region} {ind} 추천 순위','{region} {ind} 영업시간','{region} {ind} 전화번호','{region} {ind} 리뷰 좋은 곳'];
+  let ei = 0;
+  while(qs.length < 10 && ei < extra.length){
+    const s = extra[ei++].replace(/\{(\w+)\}/g,(m,k)=>vars[k]||'');
+    if(!qs.includes(s)) qs.push(s.replace(/\s+/g,' ').trim());
+  }
+  const newQuestions = qs.slice(0,10);
+  if(JSON.stringify(newQuestions) !== JSON.stringify(state.questions || [])) state.checks = {};
+  state.questions = newQuestions;
+  state.checks = state.checks || {};
+  state.questions.forEach((q,i)=>{ if(!state.checks[i]) state.checks[i] = { gpt:0, gem:0, per:0, nav:0 }; });
+  save();
+  $('step2').hidden = false;
+  renderAll();
+  $('step2').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ---------------- 렌더 ---------------- */
+function renderAll(){
+  renderRecap();
+  renderQuestions();
+  renderScore();
+}
+
+function renderRecap(){
+  const cfg = IND[state.ind] || { icon:'⭐' };
+  const indLabel = state.ind === '기타(직접 입력)' ? (state.customInd || '기타') : state.ind;
+  const parts = [];
+  if(state.name) parts.push('<b>' + esc(state.name) + '</b>');
+  parts.push('📍 ' + esc(state.region) + (state.dong ? ' ' + esc(state.dong) : ''));
+  parts.push(cfg.icon + ' ' + esc(indLabel));
+  if(state.chips && state.chips.length) parts.push('강점: ' + state.chips.map(esc).join(', '));
+  $('recap').innerHTML = parts.join(' <span class="dot">·</span> ') +
+    ' <button class="tool" style="margin-left:auto" id="btnEditInfo" type="button">정보 수정</button>';
+  const be = $('btnEditInfo');
+  if(be) be.addEventListener('click', ()=>{ $('step1').scrollIntoView({behavior:'smooth', block:'start'}); });
+}
+
+function renderQuestions(){
+  const box = $('qlist'); box.innerHTML = '';
+  state.questions.forEach((q,i)=>{
+    const item = document.createElement('div'); item.className = 'qitem';
+    const top = document.createElement('div'); top.className = 'qtop';
+    const num = document.createElement('div'); num.className = 'qnum'; num.textContent = i+1;
+    const qt = document.createElement('div'); qt.className = 'qtext'; qt.textContent = q;
+    top.appendChild(num); top.appendChild(qt);
+    item.appendChild(top);
+
+    const tools = document.createElement('div'); tools.className = 'qtools';
+    AI.forEach(a=>{
+      const link = document.createElement('a');
+      link.className = 'tool'; link.href = a.link(q); link.target = '_blank'; link.rel = 'noopener';
+      link.textContent = '↗ ' + a.short;
+      link.title = a.name + '에서 이 질문 열기';
+      tools.appendChild(link);
+    });
+    const cp = document.createElement('button'); cp.type='button'; cp.className='tool'; cp.textContent='📋 질문 복사';
+    cp.addEventListener('click', ()=>copyText(q));
+    tools.appendChild(cp);
+    item.appendChild(tools);
+
+    const tgs = document.createElement('div'); tgs.className = 'toggles';
+    AI.forEach(a=>{
+      const b = document.createElement('button'); b.type='button'; b.className='tg';
+      b.dataset.q = i; b.dataset.ai = a.key;
+      b.innerHTML = esc(a.short) + '<small></small>';
+      b.addEventListener('click', ()=>cycle(i, a.key));
+      tgs.appendChild(b);
+    });
+    item.appendChild(tgs);
+    box.appendChild(item);
+  });
+  syncToggles();
+}
+
+function syncToggles(){
+  document.querySelectorAll('.tg').forEach(b=>{
+    const i = +b.dataset.q, k = b.dataset.ai;
+    const v = (state.checks[i] && state.checks[i][k]) || 0;
+    b.dataset.state = v;
+    const sm = b.querySelector('small');
+    sm.textContent = v === 1 ? '✓ 나옴' : v === -1 ? '✗ 안 나옴' : '미체크';
+  });
+}
+
+function cycle(i, k){
+  state.checks[i] = state.checks[i] || { gpt:0, gem:0, per:0, nav:0 };
+  const cur = state.checks[i][k] || 0;
+  state.checks[i][k] = cur === 0 ? 1 : cur === 1 ? -1 : 0;
+  save();
+  syncToggles();
+  renderScore();
+}
+
+function computeScores(){
+  const res = { perAi:{}, total:0, measured:0, hitQuestions:0, missQuestions:0, partialQuestions:0 };
+  AI.forEach(a=>{
+    let hits=0, measured=0;
+    state.questions.forEach((_,i)=>{
+      const v = (state.checks[i] && state.checks[i][a.key]) || 0;
+      if(v === 1) hits++;
+      if(v !== 0) measured++;
+    });
+    res.perAi[a.key] = { hits, measured };
+    res.total += hits;
+    res.measured += measured;
+  });
+  state.questions.forEach((_,i)=>{
+    const vals = AI.map(a=>(state.checks[i] && state.checks[i][a.key]) || 0).filter(v=>v!==0);
+    const hit = AI.some(a=>((state.checks[i] && state.checks[i][a.key]) || 0) === 1);
+    const miss = AI.some(a=>((state.checks[i] && state.checks[i][a.key]) || 0) === -1);
+    if(hit) res.hitQuestions++;
+    if(hit && miss) res.partialQuestions++;
+    if(!hit && miss) res.missQuestions++;
+  });
+  return res;
+}
+
+function renderScore(){
+  const sc = computeScores();
+  $('scoreTotal').textContent = sc.total;
+  // bars
+  const bars = $('bars'); bars.innerHTML = '';
+  AI.forEach(a=>{
+    const p = sc.perAi[a.key];
+    const row = document.createElement('div'); row.className = 'bar-row';
+    row.innerHTML = '<span class="nm">' + esc(a.name) + '</span>' +
+      '<span class="track"><span class="fill" style="width:' + (p.hits*10) + '%"></span></span>' +
+      '<span class="val">' + p.hits + '<small>/10</small></span>';
+    bars.appendChild(row);
+  });
+  // grade
+  const g = grade(sc.total);
+  $('gradeLabel').textContent = g.label;
+  // summary
+  $('summaryBig').textContent = g.big;
+  $('summaryDesc').textContent = g.desc;
+  $('summaryMeta').textContent = sc.measured === 0
+    ? '아직 체크된 칸이 없습니다. 40칸 중 ' + sc.measured + '칸 측정.'
+    : ('40칸 중 ' + sc.measured + '칸 측정 · 노출 ' + sc.total + '칸 · 노출된 질문 ' + sc.hitQuestions + '/10' + (sc.partialQuestions ? ' (AI별로 갈린 질문 ' + sc.partialQuestions + ')' : ''));
+  renderFixes(sc);
+  buildPrintArea(sc, g);
+}
+
+function grade(total){
+  if(total === 0) return {
+    label:'노출 0',
+    big:'지금은 AI가 우리 가게를 전혀 추천하지 않습니다.',
+    desc:'나쁜 게 아니라 시작점이 0이라는 뜻입니다. 네이버 플레이스·소개글을 정리한 뒤 같은 질문으로 다시 재면 숫자가 변화로 보입니다.'
+  };
+  if(total <= 5) return {
+    label:'매우 낮음',
+    big:'AI가 우리 가게를 거의 언급하지 않습니다.',
+    desc:'몇몇 특정 질문에서만 이름이 보입니다. “지역 + 업종 + 강점”이 들어간 소개글과 리뷰·사진 정리가 먼저입니다.'
+  };
+  if(total <= 12) return {
+    label:'낮음',
+    big:'일부 질문에서만 우리 가게가 보입니다.',
+    desc:'손님이 자주 묻는 질문 중 대부분은 다른 가게가 추천되고 있습니다. 강점 키워드가 들어간 콘텐츠와 플레이스 정보를 보강하세요.'
+  };
+  if(total <= 22) return {
+    label:'보통',
+    big:'절반 가까이 노출되고 있지만, 빈 곳이 더 큽니다.',
+    desc:'잘 나오는 질문의 특징을 찾아 다른 질문에도 적용해 보세요. AI가 인용할 수 있는 일관된 정보(시간·위치·전문분야·가격)가 중요합니다.'
+  };
+  if(total <= 32) return {
+    label:'높음',
+    big:'많은 질문에서 우리 가게가 추천되고 있습니다.',
+    desc:'지금 잘 나오는 이유를 유지하면서, 약한 AI와 약한 질문 몇 개만 집중적으로 보강하면 됩니다.'
+  };
+  return {
+    label:'매우 높음',
+    big:'AI가 우리 가게를 적극적으로 추천하고 있습니다.',
+    desc:'이 수준을 유지하려면 정보(영업시간·가격·후기)가 바뀔 때마다 즉시 업데이트하고, 같은 질문으로 매월 다시 측정하세요.'
+  };
+}
+
+function renderFixes(sc){
+  const ul = $('fixList'); ul.innerHTML = '';
+  if(sc.measured === 0){
+    ul.innerHTML = '<li>질문 옆 <b>↗ 챗GPT · 제미나이 · 퍼플렉시티 · 네이버</b> 버튼으로 하나씩 열어 보고, 답변에 우리 가게 이름이 있는지 체크하세요.</li>' +
+      '<li>딱 10개 질문만 하면 됩니다. 모든 질문을 다 할 필요 없이, 먼저 1~3번 같은 대표 질문부터 해 보세요.</li>';
+    return;
+  }
+  const items = [];
+  const gpt = sc.perAi.gpt, gem = sc.perAi.gem, per = sc.perAi.per, nav = sc.perAi.nav;
+  if(nav.measured > 0 && nav.hits <= 3){
+    items.push('<b>네이버 AI가 약합니다.</b> 네이버 플레이스의 영업시간·진료과목/메뉴·편의시설·최근 사진·리뷰 답글을 최신으로 정리하고, 소개문 첫 줄에 “지역+업종+강점”을 넣으세요.');
+  }
+  if((gpt.measured > 0 && gpt.hits <= 3) || (per.measured > 0 && per.hits <= 3)){
+    items.push('<b>챗GPT·퍼플렉시티가 약합니다.</b> 홈페이지·블로그·지역 커뮤니티에 ‘어디에(위치)·무엇을(진료/시술)·누구에게·얼마에·언제’가 한눈에 들어가는 소개글 1장과 FAQ를 만들어 두세요. AI는 여러 곳에서 일관되게 반복되는 정보를 인용합니다.');
+  }
+  if(gem.measured > 0 && gem.hits <= 3){
+    items.push('<b>제미나이가 약합니다.</b> 제미나이는 구글 지도·구글 비즈니스 프로필을 자주 참고합니다. 구글 지도에 영업시간·사진·소개·리뷰를 똑같이 등록해 주세요.');
+  }
+  if(sc.hitQuestions === 0){
+    items.push('<b>업체명이 들어간 기본 소개 페이지 1장</b>부터 만드세요. 상호·주소·전화·영업시간·전문분야·가격·주차를 텍스트로 적어 두는 것이 시작입니다.');
+  } else if(sc.hitQuestions <= 4){
+    items.push('노출되는 질문 ' + sc.hitQuestions + '개의 공통점(지역명? 강점 키워드?)을 찾아, 노출 안 되는 질문에도 같은 표현을 넣으세요.');
+  }
+  if(items.length === 0){
+    items.push('지금 잘 나오는 상태입니다. 영업시간·가격·전문분야가 바뀌면 즉시 수정하고, 4주 뒤 같은 질문으로 다시 측정해 비교하세요.');
+  }
+  items.push('고친 뒤 <b>같은 질문 10개</b>로 2~4주 간격으로 다시 측정하세요. 측정일과 횟수를 함께 적으면 그 자체가 성과 보고서가 됩니다. (노출 보장 아님)');
+  items.forEach(html=>{
+    const li = document.createElement('li');
+    if(html.indexOf('지금 잘 나오는 상태') === 0) li.className = 'ok';
+    li.innerHTML = html; ul.appendChild(li);
+  });
+}
+
+/* ---------------- 복사 / 인쇄 ---------------- */
+function buildSummaryText(){
+  const sc = computeScores(); const g = grade(sc.total);
+  const indLabel = state.ind === '기타(직접 입력)' ? (state.customInd || '기타') : state.ind;
+  const lines = [];
+  lines.push('[AI 검색 노출 진단 요약] ' + new Date().toLocaleDateString('ko-KR'));
+  lines.push('업체: ' + (state.name || '(이름 미입력)') + ' · 지역: ' + state.region + (state.dong ? ' ' + state.dong : '') + ' · 업종: ' + indLabel);
+  lines.push('');
+  lines.push('40칸(질문 10개 × AI 4개) 중 노출 ' + sc.total + '칸 (' + sc.measured + '칸 측정)');
+  AI.forEach(a=>{ const p = sc.perAi[a.key]; lines.push('- ' + a.name + ': ' + p.hits + '/10 (측정 ' + p.measured + ')'); });
+  lines.push('');
+  lines.push('요약: ' + g.big + ' ' + g.desc);
+  lines.push('');
+  lines.push('질문:');
+  state.questions.forEach((q,i)=>lines.push((i+1) + '. ' + q));
+  lines.push('');
+  lines.push('※ AI 답변은 질문·시점·계정에 따라 달라질 수 있으며 노출을 보장하지 않습니다.');
+  return lines.join('\n');
+}
+
+function buildPrintArea(sc, g){
+  const indLabel = state.ind === '기타(직접 입력)' ? (state.customInd || '기타') : state.ind;
+  const today = new Date().toLocaleDateString('ko-KR');
+  let h = '';
+  h += '<h1>AI 검색 노출 진단 리포트</h1>';
+  h += '<div class="pmeta">' + esc(state.name || '(업체명 미입력)') + ' · ' + esc(state.region) + (state.dong ? ' ' + esc(state.dong) : '') + ' · ' + esc(indLabel) + ' · 측정일 ' + today + '</div>';
+  h += '<div class="pscore">' + sc.total + ' / 40</div>';
+  h += '<div style="font-size:13px;font-weight:700;margin-bottom:4px">' + esc(g.big) + '</div>';
+  h += '<div style="font-size:12px;color:#333">' + esc(g.desc) + '</div>';
+  h += '<div class="ph">AI별 결과</div>';
+  h += '<table><tr><th>AI</th><th>노출</th><th>측정한 질문</th></tr>';
+  AI.forEach(a=>{ const p = sc.perAi[a.key]; h += '<tr><td>' + esc(a.name) + '</td><td>' + p.hits + ' / 10</td><td>' + p.measured + ' / 10</td></tr>'; });
+  h += '</table>';
+  h += '<div class="ph">질문별 체크 결과</div>';
+  h += '<table><tr><th>#</th><th>질문</th>' + AI.map(a=>'<th>' + esc(a.short) + '</th>').join('') + '</tr>';
+  state.questions.forEach((q,i)=>{
+    h += '<tr><td>' + (i+1) + '</td><td>' + esc(q) + '</td>';
+    AI.forEach(a=>{
+      const v = (state.checks[i] && state.checks[i][a.key]) || 0;
+      h += '<td>' + (v === 1 ? '노출' : v === -1 ? '안 나옴' : '-') + '</td>';
+    });
+    h += '</tr>';
+  });
+  h += '</table>';
+  h += '<div class="ph">다음에 고칠 것</div><ul>';
+  document.querySelectorAll('#fixList li').forEach(li=>{ h += '<li>' + li.innerHTML.replace(/<[^>]+>/g,'') + '</li>'; });
+  h += '</ul>';
+  h += '<div class="pnote">측정 방법: 위 질문 10개를 각 AI에 그대로 입력해 답변에 업체명이 나오는지 확인. AI 답변은 질문·시점·계정 상태에 따라 달라지며 노출을 보장하지 않습니다. 측정일 ' + today + '.</div>';
+  $('printArea').innerHTML = h;
+}
+
+function printReport(){
+  if(!state.questions || !state.questions.length){ toast('먼저 질문 10개를 만들어 주세요.'); return; }
+  const sc = computeScores(); buildPrintArea(sc, grade(sc.total));
+  window.print();
+}
+
+function copyText(text){
+  if(!text) return;
+  const done = ()=>toast('복사했어요.');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text, done));
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done){
+  const ta = document.createElement('textarea'); ta.value = text;
+  ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); done(); }catch(e){ toast('복사가 안 되면 직접 선택해 주세요.'); }
+  document.body.removeChild(ta);
+}
+let toastTimer = null;
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), 2000);
+}
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+</body>
+</html>
