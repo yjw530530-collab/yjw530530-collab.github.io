@@ -496,9 +496,9 @@ function generate(){
   let ind = key === '기타(직접 입력)' ? (state.customInd || '가게') : key;
   if(key === '병원(내과·피부과 등)') ind = state.chips[0] || cfg.f1;
   let f1 = state.chips[0] || cfg.f1 || '';
-  let f2 = state.chips[1] || state.chips[0] || cfg.f2 || '';
+  let f2 = state.chips[1] || cfg.f2 || '';
   // 약업종별 f2가 f1과 같아지지 않게
-  if(f2 === f1 && state.chips.length > 1) f2 = state.chips[1];
+  if(f2 === f1 && cfg.chips){ f2 = cfg.chips.find(c=>c !== f1) || f1; }
   if(!f1) f1 = '';
   if(!f2) f2 = f1;
   const dongOrRegion = dong ? region + ' ' + dong : region;
